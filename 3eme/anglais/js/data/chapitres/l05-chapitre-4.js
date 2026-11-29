@@ -40,7 +40,7 @@ const AF = (ch) => `Animal Farm, ch. ${ch}`;
 // ═══ Séance 1 — La nouvelle se répand ═════════════════════════════════════
 
 const voisins = [
-  mot('c4-t-taproom', 'taproom', '(noun) a room in a pub where drinks are served', 'la salle (du bar) d\'un pub', {
+  mot('c4-t-taproom', 'taproom', '(noun) the part of a pub where drinks are served at the bar', 'la salle (du bar) d\'un pub', {
     src: AF(4), accepte: ['tap room', 'tap-room', 'taprooms'],
     pieges: [{ si: 'tavern', resultat: 'presque', message: 'A tavern (liste 1) = le pub lui-même. La salle où l\'on sert à boire : the taproom.' }],
   }),
@@ -48,10 +48,13 @@ const voisins = [
     src: AF(4), accepte: ['properties'],
     pieges: [{ si: 'prosperity', message: 'Prosperity (liste 3) = la prospérité, la richesse. Ce qu\'on possède, la propriété : property.' }],
   }),
-  mot('c4-t-adjoined', 'adjoined', '(verb, past) was next to, or joined to, something', 'jouxtait, était voisin de', {
+  mot('c4-t-adjoined', 'adjoined', '(verb, past) was right next to something, touching it', 'jouxtait, était voisin de', {
     src: AF(4), accepte: ['adjoin', 'adjoins', 'adjoining'],
   }),
-  mot('c4-t-woodland', 'woodland', '(noun) land covered with trees', 'les bois, une région boisée', { src: AF(4), accepte: ['woodlands'] }),
+  mot('c4-t-woodland', 'woodland', '(noun) an area covered with trees; a small forest', 'les bois, une région boisée', {
+    src: AF(4), accepte: ['woodlands'],
+    pieges: [{ si: ['woods', 'wood', 'forest', 'forests'], resultat: 'presque', message: 'C\'est bien l\'idée ; le mot du livre : woodland.' }],
+  }),
   mot('c4-t-perpetually', 'perpetually', '(adv.) always, continuously, never stopping', 'perpétuellement, sans cesse', {
     src: AF(4),
     pieges: [{ si: 'perpetual', resultat: 'presque', message: 'Perpetual est l\'adjectif. L\'adverbe : perpetually.' }],
@@ -69,7 +72,7 @@ const voisins = [
   },
   {
     id: 'c4-c-adjoined', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 4, Foxwood and Pinchfield are the two farms that ___ Animal Farm: they are right next to it.',
+    phrase: 'In chapter 4, Foxwood and Pinchfield were the two farms that ___ Animal Farm: they were right next to it.',
     options: ['adjoined', 'butted', 'alighted'], attendu: 'adjoined',
     explication: 'Adjoin = être voisin de, toucher.',
   },
@@ -170,10 +173,10 @@ const attaque = [
   mot('c4-t-recapture', 'recapture', '(verb / noun) to take something back after losing it', 'reprendre, reconquérir ; la reprise', {
     src: AF(4), accepte: ['recaptured', 'recaptures', 'recapturing'],
   }),
-  mot('c4-t-hobnailed', 'hobnailed', '(adj.) said of heavy boots with short metal nails in their soles', 'ferré, clouté (des chaussures)', {
+  mot('c4-t-hobnailed', 'hobnailed', '(adj.) said of heavy boots with short metal studs hammered into their soles', 'ferré, clouté (des chaussures)', {
     src: AF(4), accepte: ['hobnail', 'hob-nailed', 'hobnailed boots', 'hobnails'],
   }),
-  mot('c4-t-skirmishing', 'skirmishing', '(verb / adj.) fighting in small, short battles', 'escarmouche, accrochage', {
+  mot('c4-t-skirmishing', 'skirmishing', '(verb / adj.) fighting in small, short battles', 'faire des escarmouches ; une escarmouche', {
     src: AF(4), accepte: ['skirmish', 'skirmishes', 'skirmished'],
   }),
   mot('c4-t-manoeuvre', 'manoeuvre', '(noun) a planned movement or action, especially in a battle', 'une manœuvre', {
@@ -224,7 +227,7 @@ const bataille = [
     pieges: [{ si: ['goad', 'goaded'], resultat: 'presque', message: 'Goad (liste 1) = pousser avec un bâton pointu, pour faire avancer. Piquer, pousser du bout : prod, prodded.' }],
   }),
   mot('c4-t-rear', 'rear', '(verb) to stand up on the back legs, like a horse — (noun) the back part: to attack "in the …"', 'se cabrer ; l\'arrière', {
-    src: AF(4), accepte: ['reared', 'rearing', 'rears'],
+    src: AF(4), accepte: ['reared', 'rearing', 'rears', 'rear up', 'reared up', 'rearing up', 'rears up'],
     pieges: [{ si: 'hind', message: 'Hind (liste 4) = de derrière, seulement devant legs : the hind legs. Se cabrer, ou l\'arrière : rear.' }],
   }),
   mot('c4-t-stallion', 'stallion', '(noun) an adult male horse', 'un étalon', {
@@ -236,7 +239,7 @@ const bataille = [
   }),
   mot('c4-t-stable-lad', 'stable-lad', '(noun) a boy or young man who looks after horses', 'un garçon d\'écurie, un lad', {
     src: AF(4), accepte: ['stablelad', 'stable-lads'],
-    pieges: [{ si: ['stable boy', 'stableboy'], resultat: 'presque', message: 'Stable boy veut dire la même chose ; le mot du livre : stable-lad.' }],
+    pieges: [{ si: ['stable boy', 'stableboy', 'groom'], resultat: 'presque', message: 'C\'est bien l\'idée ; le mot du livre : stable-lad.' }],
   }),
   mot('c4-t-pawing', 'pawing', '(verb) scraping or striking the ground, or something on it, with a hoof or a foot', 'frapper du sabot, gratter le sol', {
     src: AF(4), accepte: ['paw', 'pawed', 'paws'],
@@ -261,7 +264,7 @@ const bataille = [
   },
   {
     id: 'c4-c-rear', type: 'choix', consigne: CHOIX,
-    phrase: 'In chapter 4, the most terrifying sight is Boxer "rearing up" on his hind legs. He…',
+    phrase: 'In chapter 4, the most terrifying sight is Boxer "rearing up". He…',
     options: ['stands up on his back legs', 'lies down in the mud', 'runs away from the men'], attendu: 'stands up on his back legs',
     explication: 'Rear up = se cabrer.',
   },
@@ -287,7 +290,10 @@ const fin = [
     pieges: [{ si: 'sentimental', resultat: 'presque', message: 'Sentimental est l\'adjectif. Le nom : sentimentality.' }],
   }),
   mot('c4-t-ignominious', 'ignominious', '(adj.) shameful; bringing public disgrace', 'honteux, ignominieux', { src: AF(4) }),
-  mot('c4-t-manger', 'manger', '(noun) a long open box from which horses or cattle eat', 'la mangeoire', { src: AF(4), accepte: ['mangers'] }),
+  mot('c4-t-manger', 'manger', '(noun) a long open box from which horses or cattle eat', 'la mangeoire', {
+    src: AF(4), accepte: ['mangers'],
+    pieges: [{ si: 'manager', message: 'A manager = un directeur, un gérant. La mangeoire : manger, sans a au milieu.' }],
+  }),
   mot('c4-t-impromptu', 'impromptu', '(adj.) done without planning or preparation', 'impromptu, improvisé', {
     src: AF(4),
     pieges: [{ si: 'preliminary', message: 'Preliminary (liste 3) = préparé avant. Sans rien préparer : impromptu.' }],
@@ -315,7 +321,7 @@ const fin = [
   },
   {
     id: 'c4-c-impromptu', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 4, an ___ celebration of the victory is held at once, without any preparation.',
+    phrase: 'In chapter 4, the celebration of the victory is held at once: nobody prepared it, it is ___.',
     options: ['impromptu', 'preliminary', 'ignominious'], attendu: 'impromptu',
     explication: 'Impromptu = improvisé. Preliminary (liste 3) = préparé avant.',
   },
@@ -514,7 +520,7 @@ export default {
           type: 'piege',
           lignes: [
             'La liste dit **sprung** « jumped suddenly ». Dans le livre, c\'est l\'embuscade qui *had been sprung* : déclenchée. Les deux sens comptent.',
-            '**rear** a deux sens dans le chapitre : Boxer *rearing up* (se cabrer), et les cochons qui surgissent *in their rear* (par derrière).',
+            '**rear** a deux sens dans le chapitre : Boxer *rearing up* (se cabrer), et les chevaux, les vaches et le reste des cochons qui surgissent de l\'étable *in their rear*, dans le dos des hommes.',
             '**a stallion** : l\'étalon ; **a mare** (liste 2) : la jument ; **a foal** : le poulain.',
           ],
         },

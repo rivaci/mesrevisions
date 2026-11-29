@@ -144,8 +144,10 @@ dans le texte) :
   sont les *hind legs*, les pattes de derrière.
 - **implemented** : le livre dit *implements*, les outils. Les deux sens sont
   donnés, les deux formes acceptées.
-- **threshed** « can also mean beaten badly » : c'est *thrashed* (liste 3).
-  Les deux se reconnaissent et s'expliquent.
+- **threshed** « can also mean beaten badly » : ce sens existe pour *thresh*,
+  mais il est rare ; d'ordinaire c'est *thrashed* (liste 3). Dans le livre,
+  *thresh* veut seulement dire battre le grain. Les deux mots se
+  reconnaissent et s'expliquent.
 - **sprung** « jumped suddenly » : dans le livre, c'est l'embuscade qui est
   déclenchée. **treat** est un nom dans la liste, un verbe dans le livre.
   Les deux sens sont donnés.

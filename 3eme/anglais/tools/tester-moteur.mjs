@@ -122,7 +122,16 @@ for (const [c, MOTS, n] of SUITE) {
   verifier(`liste ${c.numero} : ses ${n} mots, chacun une fois`, MOTS.length === n && mots.length === n
     && MOTS.every((m) => mots.filter((x) => x === m).length === 1));
   verifier(`liste ${c.numero} : chaque mot a son sens en français et sa source dans Animal Farm`, termesC.every((i) => i.fr && /^Animal Farm, ch\. [1-4]/.test(i.src)));
-  verifier(`liste ${c.numero} : aucune définition ne contient le mot à trouver`, termesC.every((i) => !normaliser(i.definition).split(' ').includes(normaliser(i.attendu).split(' ')[0])));
+  // Ni le mot, ni un morceau : « leg » souffle foreleg, « bars » five-barred.
+  // Les « … » d'une expression à compléter ne comptent pas.
+  const VIDES = new Set(['and', 'the', 'for', 'with', 'that', 'out', 'one', 'off', 'not', 'are', 'its', 'his', 'her', 'who', 'all']);
+  const fuites = termesC.filter((i) => {
+    const parts = normaliser(i.attendu).split(' ').filter((p) => p.length >= 3 && !VIDES.has(p));
+    const mots = normaliser(i.definition.replace(/"[^"]*…[^"]*"/g, '')).split(' ').map((w) => w.replace(/[^a-z]/g, ''))
+      .filter((w) => w.length >= 3 && !VIDES.has(w));
+    return mots.some((w) => parts.some((p) => p.includes(w) || w.includes(p) || (w.length >= 5 && w.slice(0, 5) === p.slice(0, 5))));
+  }).map((i) => i.attendu);
+  verifier(`liste ${c.numero} : aucune définition ne contient le mot à trouver, ni un morceau${fuites.length ? ` (${fuites.join(', ')})` : ''}`, fuites.length === 0);
 }
 {
   const avant = [...FEUILLE, ...GLOSSAIRE];

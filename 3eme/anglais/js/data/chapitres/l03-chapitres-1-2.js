@@ -46,7 +46,7 @@ const ferme = [
   mot('c12-t-scullery', 'scullery', '(noun) a small room next to the kitchen, for washing dishes', 'l\'arrière-cuisine', {
     src: `${AF(1)} ; ${AF(2)}`, accepte: ['sculleries'],
   }),
-  mot('c12-t-window-sills', 'window-sills', '(noun) the ledges at the bottom of windows', 'les rebords de fenêtre', {
+  mot('c12-t-window-sills', 'window-sills', '(noun) the flat ledges at the bottom of the openings that let light into a house', 'les rebords de fenêtre', {
     src: AF(1), accepte: ['window sills', 'windowsills', 'window-sill', 'windowsill'],
   }),
   mot('c12-t-stall', 'stall', '(noun) a separate area in a stable, for one animal', 'la stalle, le box', {
@@ -54,7 +54,7 @@ const ferme = [
     pieges: [{ si: 'stale', message: 'Stale (liste 1) = rassis, rebattu. Le box d\'un animal à l\'écurie : a stall, avec deux l.' }],
   }),
   mot('c12-t-cud', 'cud', '(noun) food that cows bring back up from the stomach to chew again — they "chew the …"', 'le bol alimentaire ; chew the cud = ruminer', { src: AF(1) }),
-  mot('c12-t-foreleg', 'foreleg', '(noun) the front leg of a four-legged animal', 'la patte avant', {
+  mot('c12-t-foreleg', 'foreleg', '(noun) one of the two front limbs of an animal that walks on four feet', 'la patte avant', {
     src: AF(1), accepte: ['forelegs', 'fore-leg', 'fore leg'],
     pieges: [
       { si: ['hind leg', 'hind legs', 'hind'], message: 'The hind legs (liste 4) = les pattes de derrière. Celle de devant : the foreleg.' },
@@ -99,12 +99,13 @@ const major = [
       { si: ['prosperous', 'prosper'], resultat: 'presque', message: 'La même famille. Le nom, la prospérité : prosperity.' },
     ],
   }),
-  mot('c12-t-tyranny', 'tyranny', '(noun) cruel and unfair rule, or control by a leader', 'la tyrannie', {
+  mot('c12-t-tyranny', 'tyranny', '(noun) cruel and unfair rule or control by a leader', 'la tyrannie', {
     src: AF(1),
     pieges: [{ si: ['tyrant', 'tyrants'], resultat: 'presque', message: 'A tyrant, c\'est le tyran. Le pouvoir cruel lui-même : tyranny.' }],
   }),
   mot('c12-t-astray', 'astray', '(adv.) away from the correct path; lost — to "lead someone …"', 'égaré ; mener sur la mauvaise voie', {
     src: AF(1), accepte: ['go astray', 'lead astray', 'led astray'],
+    pieges: [{ si: 'stray', resultat: 'presque', message: 'Stray = errant, égaré (a stray dog). L\'adverbe, « lead someone … » : astray.' }],
   }),
   mot('c12-t-dung', 'dung', '(noun) solid waste from animals; manure', 'le fumier, la bouse', { src: `${AF(1)} ; ${AF(4)}` }),
   mot('c12-t-sturdy', 'sturdy', '(adj.) strong and solidly built', 'robuste, vigoureux', {
@@ -173,11 +174,10 @@ const chant = [
     explication: 'Whine = gémir, comme un chien. Un whir (liste 2) est le bourdonnement d\'une machine.',
   },
   {
-    id: 'c12-c-tune', type: 'choix', consigne: CHOIX,
-    phrase: 'In chapter 4, when the animals do not starve, Frederick and Pilkington "change their tune". They…',
-    options: ['start saying different things about Animal Farm', 'learn a new song', 'sell their farms'],
-    attendu: 'start saying different things about Animal Farm',
-    explication: 'Change your tune = changer de discours.',
+    id: 'c12-c-tune', type: 'choix', consigne: MOT,
+    phrase: 'In chapter 1, Old Major remembers an old song: his mother and the other sows knew only its ___ and the first three words.',
+    options: ['tune', 'cud', 'dung'], attendu: 'tune',
+    explication: 'The tune = l\'air, la mélodie. Au chapitre 4, Frederick et Pilkington « change their tune » : ils changent de discours.',
   },
 ];
 
@@ -185,17 +185,21 @@ const cochons = [
   mot('c12-t-pre-eminent', 'pre-eminent', '(adj.) more important, or better, than all the others', 'prééminent, le premier de tous', {
     src: AF(2), accepte: ['preeminent'],
   }),
-  mot('c12-t-nimble', 'nimble', '(adj.) quick and light in movement', 'agile, leste', { src: AF(2) }),
+  mot('c12-t-nimble', 'nimble', '(adj.) quick and light in movement', 'agile, leste', {
+    src: AF(2),
+    pieges: [{ si: 'nibble', message: 'Nibble = grignoter. Agile, leste : nimble, avec un m.' }],
+  }),
   mot('c12-t-vivacious', 'vivacious', '(adj.) full of energy and enthusiasm; lively', 'plein de vivacité, enjoué', { src: AF(2) }),
   mot('c12-t-persuasive', 'persuasive', '(adj.) good at convincing people', 'persuasif, convaincant', {
     src: AF(2),
-    pieges: [{ si: ['persuade', 'persuaded'], resultat: 'presque', message: 'Persuade est le verbe. L\'adjectif, convaincant : persuasive.' }],
+    pieges: [{ si: ['persuade', 'persuaded', 'persuasion'], resultat: 'presque', message: 'La même famille : persuade est le verbe, persuasion le nom. L\'adjectif, convaincant : persuasive.' }],
   }),
-  mot('c12-t-counteract', 'counteract', '(verb) to act against something to reduce its effect', 'contrecarrer, neutraliser', {
+  mot('c12-t-counteract', 'counteract', '(verb) to work against something, to reduce or cancel its effect', 'contrecarrer, neutraliser', {
     src: AF(2), accepte: ['counteracted', 'counteracts', 'counteracting'],
   }),
   mot('c12-t-lounge', 'lounge', '(verb) to stand, sit or lie in a lazy, relaxed way', 'se prélasser, paresser', {
     src: AF(2), accepte: ['lounged', 'lounges', 'lounging'],
+    pieges: [{ si: 'lunge', message: 'Lunge = se jeter en avant. Se prélasser : lounge.' }],
   }),
   mot('c12-t-disheartened', 'disheartened', '(adj.) having lost hope or confidence', 'découragé, abattu', { src: AF(2), accepte: ['dishearten'] }),
   {
@@ -250,14 +254,14 @@ const rebellion = [
     src: `${AF(2)} ; ${AF(4)}`, accepte: ['triumphs', 'in triumph'],
     pieges: [{ si: ['triumphant', 'triumphantly'], resultat: 'presque', message: 'La même famille. Le nom, le triomphe : triumph.' }],
   }),
-  mot('c12-t-five-barred', 'five-barred', '(adj.) said of a farm gate with as many horizontal bars as you have fingers on one hand', 'à cinq barreaux (la barrière)', {
+  mot('c12-t-five-barred', 'five-barred', '(adj.) said of a farm gate with as many horizontal rails as you have fingers on one hand', 'à cinq barreaux (la barrière)', {
     src: `${AF(2)} ; ${AF(4)}`, accepte: ['fivebarred', 'five-bar', 'five-barred gate', '5-barred'],
   }),
   mot('c12-t-tarred', 'tarred', '(adj. / verb) covered with a black, sticky substance made from coal or wood', 'goudronné', {
     src: AF(2), accepte: ['tar', 'tarring'],
   }),
   mot('c12-t-unanimously', 'unanimously', '(adv.) with everyone agreeing', 'à l\'unanimité', {
-    src: `${AF(2)} ; ${AF(4)}`,
+    src: `${AF(4)} (ch. 2 : a unanimous resolution)`,
     pieges: [{ si: 'unanimous', resultat: 'presque', message: 'Unanimous est l\'adjectif. L\'adverbe : unanimously.' }],
   }),
   {
@@ -280,7 +284,7 @@ const rebellion = [
   },
   {
     id: 'c12-c-unanimously', type: 'choix', consigne: CHOIX,
-    phrase: 'In chapter 2, the animals decide "unanimously" to keep the farmhouse as a museum. This means that…',
+    phrase: 'In chapter 2, the animals pass a unanimous resolution: they decide "unanimously" to keep the farmhouse as a museum. This means that…',
     options: ['they all agree', 'most of them disagree', 'only the pigs vote'], attendu: 'they all agree',
     explication: 'Unanimously = à l\'unanimité : tout le monde est d\'accord.',
   },
@@ -301,7 +305,7 @@ const libres = [
   }),
   {
     id: 'c12-c-gambolled', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 2, the morning after the Rebellion, the animals are so happy that they ___ round and round and leap in the air.',
+    phrase: 'In chapter 2, the morning after the Rebellion, the animals were so happy that they ___ round and round and leapt in the air.',
     options: ['gambolled', 'trooped', 'butted'], attendu: 'gambolled',
     explication: 'Gambol = gambader.',
   },
@@ -313,7 +317,7 @@ const libres = [
   },
   {
     id: 'c12-c-trooped', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 2, Snowball says that the hay is waiting. So the animals ___ down to the hayfield together.',
+    phrase: 'In chapter 2, Napoleon said that the hay was waiting. So the animals ___ down to the hayfield together.',
     options: ['trooped', 'butted', 'tarred'], attendu: 'trooped',
     explication: 'Troop = marcher en groupe, en troupe.',
   },
@@ -547,7 +551,7 @@ export default {
           indices: ['Jones and his men on the road', 'the morning after the Rebellion', 'the farmhouse', 'a great victory', 'jumped playfully', 'everyone agrees'],
           consigne: ECRIRE,
           titreModele: MODELE,
-          modele: 'The animals chase Jones and his men down the road in triumph. The next morning, the animals are so happy that they gambolled round and round the pasture. The animals decide unanimously to keep the farmhouse as a museum: nobody disagrees.',
+          modele: 'The animals chased Jones and his men down the road in triumph. The next morning, the animals were so happy that they gambolled round and round the pasture. The animals decided unanimously to keep the farmhouse as a museum: nobody disagreed.',
           criteres: [
             { id: 'triumph', texte: 'triumph, employé avec son sens (le triomphe, une grande victoire), dans une phrase qui le montre' },
             { id: 'gambolled', texte: 'gambolled (ou gambol), employé avec son sens (gambader, sauter de joie), dans une phrase qui le montre' },

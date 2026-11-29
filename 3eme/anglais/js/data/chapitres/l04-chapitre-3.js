@@ -13,7 +13,8 @@
 //   - treat : la liste donne le nom (une gâterie). Dans le livre, le verbe :
 //     les animaux sauvages « treated with generosity » ;
 //   - threshed et threshing ne font qu'un mot. La liste ajoute à threshed
-//     « can also mean beaten badly » : c'est thrash (liste 3), qu'elle confond ;
+//     « can also mean beaten badly » : un sens rare, d'ordinaire c'est thrash
+//     (liste 3). Dans le livre, thresh veut seulement dire battre le grain ;
 //   - horse-rake, flagstaff, wastage, stray grains : la définition de la liste
 //     contenait le mot.
 //
@@ -54,10 +55,10 @@ const outils = [
       { si: 'rear', message: 'Rear (liste 5) = l\'arrière, ou se cabrer. Les pattes de derrière : the hind legs.' },
     ],
   }),
-  mot('c3-t-cutter', 'cutter', '(noun) a tool or machine used for cutting — on the farm, the mowing machine', 'la faucheuse (une machine à couper)', {
+  mot('c3-t-cutter', 'cutter', '(noun) a tool or machine with a blade — on the farm, the mowing machine', 'la faucheuse (une machine à couper)', {
     src: AF(3), accepte: ['cutters'],
   }),
-  mot('c3-t-horse-rake', 'horse-rake', '(noun) a big farm tool with long teeth, pulled by an animal, that gathers the cut hay', 'le râteau à cheval, la faneuse', {
+  mot('c3-t-horse-rake', 'horse-rake', '(noun) a big farm tool with long teeth, pulled by an animal, that gathers the cut hay', 'le râteau à cheval', {
     src: AF(3), accepte: ['horserake', 'horse-rakes'],
   }),
   mot('c3-t-bits', 'bits', '(noun) the metal pieces put in a horse\'s mouth, attached to the reins', 'les mors', {
@@ -99,6 +100,7 @@ const foin = [
   }),
   mot('c3-t-mowing', 'mowing', '(verb) cutting grass or crops with a blade or a machine', 'faucher', {
     src: AF(3), accepte: ['mow', 'mowed', 'mows', 'mown'],
+    pieges: [{ si: ['moving', 'move'], message: 'Moving = bouger. Faucher : mowing, avec un w.' }],
   }),
   mot('c3-t-raking', 'raking', '(verb) gathering, or smoothing, with a long-handled tool with teeth', 'ratisser, râteler', {
     src: AF(3), accepte: ['rake', 'raked', 'rakes'],
@@ -127,7 +129,7 @@ const foin = [
   {
     id: 'c3-c-wisps', type: 'choix', consigne: MOT,
     phrase: 'In chapter 3, even the ducks and the hens help: they carry tiny ___ of hay in their beaks.',
-    options: ['wisps', 'bits', 'reins'], attendu: 'wisps',
+    options: ['wisps', 'reins', 'cutter'], attendu: 'wisps',
     explication: 'Wisps = des brins.',
   },
   {
@@ -138,7 +140,7 @@ const foin = [
   },
   {
     id: 'c3-c-wastage', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 3, the hens and ducks pick up every grain: there is no ___ at all.',
+    phrase: 'In chapter 3, at the hay harvest, the hens and ducks gather up every last stalk: there is no ___ at all.',
     options: ['wastage', 'cutter', 'motto'], attendu: 'wastage',
     explication: 'Wastage = le gaspillage, les pertes.',
   },
@@ -150,9 +152,12 @@ const grain = [
   mot('c3-t-chaff', 'chaff', '(noun) the dry husks of grain, separated from the seed', 'la balle (l\'enveloppe du grain)', { src: AF(3) }),
   mot('c3-t-threshing', 'threshing', '(noun / verb) separating the grain from the stalks by beating it — a "… machine"', 'le battage (du grain) ; battre le blé', {
     src: `${AF(3)} ; ${AF(4)}`, accepte: ['thresh', 'threshed', 'threshes'],
-    pieges: [{ si: ['thrashing', 'thrash', 'thrashed'], resultat: 'presque', message: 'Thrashing (liste 3), avec un a : rouer de coups. Battre le grain : threshing, avec un e. La liste les mélange.' }],
+    pieges: [{ si: ['thrashing', 'thrash', 'thrashed'], resultat: 'presque', message: 'Thrashing (liste 3), avec un a : rouer de coups. Battre le grain : threshing, avec un e.' }],
   }),
-  mot('c3-t-bushels', 'bushels', '(noun) old units for measuring grain (about 35 litres)', 'des boisseaux', { src: AF(3), accepte: ['bushel'] }),
+  mot('c3-t-bushels', 'bushels', '(noun) old units for measuring grain (about 35 litres)', 'des boisseaux', {
+    src: AF(3), accepte: ['bushel'],
+    pieges: [{ si: ['bushes', 'bush'], message: 'Bushes = des buissons. L\'ancienne mesure de grain : bushels, avec un l.' }],
+  }),
   mot('c3-t-stray-grains', 'stray grains', '(noun) seeds of corn that have fallen and lie scattered, away from the main heap', 'des grains épars, égarés', {
     src: AF(3), accepte: ['stray grain'],
     pieges: [{ si: ['stray', 'grains'], resultat: 'presque', message: 'Il manque un mot : stray grains, les grains égarés.' }],
@@ -244,7 +249,7 @@ const caracteres = [
   },
   {
     id: 'c3-c-grumbled', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 3, everyone is happy with the food: nobody ___ about the rations.',
+    phrase: 'In chapter 3, everyone was happy with the food: nobody ___ about the rations.',
     options: ['grumbled', 'whelped', 'trooped'], attendu: 'grumbled',
     explication: 'Grumble = ronchonner, se plaindre.',
   },
@@ -294,7 +299,7 @@ const dimanche = [
   {
     id: 'c3-c-treat', type: 'choix', consigne: CHOIX,
     phrase: 'In chapter 3, the wild animals are "treated with generosity", but they simply take advantage of it. They are…',
-    options: ['behaved towards with kindness', 'punished severely', 'chased away from the farm'], attendu: 'behaved towards with kindness',
+    options: ['dealt with kindly', 'punished severely', 'chased away from the farm'], attendu: 'dealt with kindly',
     explication: 'Treat someone with generosity = traiter quelqu\'un avec générosité.',
   },
 ];
@@ -313,7 +318,7 @@ const chiots = [
     pieges: [{ si: 'rafters', message: 'Rafters (liste 2) = les poutres du toit. La pièce sous le toit : a loft.' }],
   }),
   mot('c3-t-seclusion', 'seclusion', '(noun) the state of being alone and away from other people', 'l\'isolement', { src: AF(3) }),
-  mot('c3-t-windfalls', 'littered with windfalls', '(phrase) covered with fruit that has fallen from the trees by itself', 'jonché de fruits tombés', {
+  mot('c3-t-windfalls', 'littered with windfalls', '(phrase) covered with apples or pears that have dropped from the trees by themselves', 'jonché de fruits tombés', {
     src: AF(3), accepte: ['littered with windfall', 'covered with windfalls'],
     pieges: [{ si: ['windfalls', 'windfall', 'littered'], resultat: 'presque', message: 'Presque : l\'herbe du verger est « littered with windfalls », couverte de fruits tombés.' }],
   }),
@@ -325,7 +330,7 @@ const chiots = [
   },
   {
     id: 'c3-c-weaned', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 3, as soon as the puppies are ___, Napoleon takes them away from their mothers.',
+    phrase: 'In chapter 3, as soon as the puppies are ___ and no longer drink their mothers\' milk, Napoleon takes them away.',
     options: ['weaned', 'whelped', 'hoisting'], attendu: 'weaned',
     explication: 'Weaned = sevrés : ils ne boivent plus le lait de leur mère.',
   },
@@ -462,7 +467,7 @@ export default {
         {
           type: 'piege',
           lignes: [
-            '**threshing** (avec un e) : battre le grain ; **thrashing** (avec un a, liste 3) : rouer de coups. La liste donne à *threshed* le sens de *thrashed* : ne les mélange pas.',
+            '**threshing** (avec un e) : battre le grain ; **thrashing** (avec un a, liste 3) : rouer de coups. La liste donne aussi à *threshed* le sens de « battre, rosser » : il existe, mais il est rare (on dit *thrashed*), et dans le livre *thresh* veut seulement dire battre le grain.',
             '**dole out** = distribuer au compte-gouttes ; **grudging** = à contrecœur.',
           ],
         },
