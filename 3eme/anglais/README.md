@@ -1,0 +1,106 @@
+# Anglais 3<sup>e</sup> — les listes de vocabulaire
+
+Evan révise ses **listes de vocabulaire d'anglais** (langue et littérature
+britanniques, section internationale), une liste par contrôle : trois
+**séances**, à faire d'affilée ou une par jour, puis un **contrôle blanc**.
+
+C'est le moteur de sa littérature ([`3eme/litterature/`](../litterature/)),
+lui-même repris de sa technologie, de sa physique-chimie, de sa SVT, de son
+histoire et de son espagnol. C'en est la dixième copie : l'extraction du
+moteur dans [`commun/`](../../commun/) est due, mais elle touche toutes ces
+applis. Elle se fera hors d'une période de contrôles.
+
+## Liste 1 · Animal Farm, The Internationale, Mother
+
+Pour le contrôle de vocabulaire sur *Animal Farm* (chapitres 1 à 4),
+*L'Internationale* et l'extrait de *Mother* de Gorki. Le contrôle porte sur
+**la feuille d'Evan, et rien d'autre** : les 50 mots de « Revision
+Vocabulary — English », doublons fondus.
+
+| Séance | Étape | Les mots | Durée |
+|---|---|---|---|
+| 1 · People | What people are like | tractable, stern, shrewd, peevish, complacent, condescending, belligerent | 5 min |
+| | Trust, hatred, harm | count on, deceive, treacherous, enmity, malice, prejudice, meddle, commiseration | 5 min |
+| | Use them! | trois phrases avec shrewd, belligerent, enmity, corrigées par Merlin | 3 min |
+| 2 · Sounds and moods | Voices and shivers | bellowed, shrill, hoarse, shudder | 3 min |
+| | In the mind | perceived, perplexed, incredulously, apprehension, thrall, sheer | 4 min |
+| | Dark, dirty, miserable | sombre, dismal, wretched, stale, begrimed, blotted out, overgrown | 4 min |
+| | Use them! | perplexed, shudder, wretched | 3 min |
+| 3 · Work | Work, or not | idle, shirk, shirker, languidly, vigour, hasten, linger, burden, naught, foreman | 6 min |
+| | On the farm | paddock, harness, harvest, reap, knacker, goad, lash, tavern | 5 min |
+| | Use them! | shirker, linger, burden | 3 min |
+| Contrôle blanc | | 21 questions, trois par étape de vocabulaire, sans indice | 9 min |
+
+Chaque mot se retrouve **d'après sa définition**, en anglais comme sur la
+feuille. Au contrôle blanc, le premier mot tiré de chaque étape est posé à
+l'envers : le mot, et trois définitions au choix. Des QCM le replacent dans
+une phrase, souvent tirée de l'histoire. La fiche donne, pour chaque mot, sa
+définition, d'où il vient et son sens en français.
+
+### La feuille et ses erreurs
+
+La feuille a été recopiée avec des erreurs. Les définitions de l'appli
+suivent le [Cambridge Dictionary](https://dictionary.cambridge.org/), et
+les erreurs deviennent des **pièges** : tapées par Evan, elles sont
+reconnues et expliquées.
+
+- **Des définitions fausses** : *shirker* et *sheer* « ready to fight »
+  (c'est *belligerent*), *belligerent* « talks very loudly », *shrewd*
+  « always involved in conflicts » (c'est ce qu'Orwell dit de Frederick juste
+  après *shrewd*), *perplexed* « annoyed », *shudder* « covered in unwanted
+  plants » (c'est *overgrown*), *linger* « let go of ».
+- **Des mots mal recopiés** : *Cavern* pour **tavern**, *Believe* pour
+  **deceive**, *Luncheon* pour **knacker**, *Blotched* pour **blotted out**
+  (dans *Mother*, la journée est « effacée »).
+- **Trois mots laissés de côté**, faute de sens connu qui corresponde et
+  absents des trois textes : *Rater* (to hurry), *Mole-begotten* (very busy),
+  *Razor* (somebody with a lot of energy). À ajouter si la feuille du
+  professeur les confirme.
+
+### Les textes
+
+Chaque mot porte sa source quand elle est vérifiée dans les textes :
+*Animal Farm*, chapitres 1 à 4 ; le chapitre 1 de *Mother* dans la
+traduction de 1907 (d'où *somber* et *vigor*, acceptés comme *sombre* et
+*vigour*) ; *L'Internationale*. Les phrases sont écrites pour l'appli, sans
+recopier les livres, et **rien n'est cité de la chanson**.
+
+**Pas de « spoiler »** : Evan n'a lu *Animal Farm* que jusqu'au chapitre 4.
+Les phrases s'y arrêtent, Merlin a la même consigne, et les tests refusent
+toute mention d'un chapitre plus loin ou des événements qui suivent.
+
+### Merlin
+
+À la fin de chaque séance, Evan écrit trois phrases, une par mot, qui
+montrent ce qu'il veut dire. Merlin juge chaque mot — employé avec son sens,
+absent, ou employé de travers (les erreurs de la feuille sont dans ses
+consignes) — et rend les phrases corrigées. Sa clé se règle sur la page
+commune [`commun/merlin.html`](../../commun/merlin.html), par le lien en bas
+de l'accueil ; sans clé, Evan compare avec l'exemple. Le copier-coller est
+refusé.
+
+## Ce qui est propre à l'anglais
+
+- Les **articles** et le **« to »** de l'infinitif ne comptent pas : *the
+  harvest*, *to hasten* sont justes.
+- Une lettre de travers rend « presque » (*begrimmed*), mais un autre mot de la
+  liste n'est jamais accepté pour un autre : *cavern* pour *tavern* est faux,
+  et dit pourquoi. Les tests le vérifient pour chaque paire de mots.
+- Les confusions sont prévues dans les deux sens : *shrill* et *hoarse*,
+  *goad* et *lash*, *enmity* et *malice*, *shirk* et *shirker*, *reap* et
+  *harvest* ; *hoarse* n'est pas *horse*, *idle* n'est pas *idol*.
+
+La progression est rangée sous `anglais3e.progres.v1` ; les identifiants
+d'items ne se renumérotent jamais.
+
+## Ajouter une liste
+
+1. Écrire `js/data/chapitres/lNN-titre.js` sur le modèle de la liste 1 (la
+   fonction `mot()` fait la question et la ligne de la fiche), et l'ajouter à
+   `CHAPITRES` dans `js/data/chapitres/index.js`.
+2. Vérifier :
+
+```
+node tools/verifier-contenu.mjs
+node tools/tester-moteur.mjs
+```
