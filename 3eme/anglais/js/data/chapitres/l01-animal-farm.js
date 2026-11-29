@@ -65,7 +65,10 @@ const caractere = [
     src: AF(4),
     pieges: [{ si: ['thrall', 'in thrall'], message: 'In thrall = completely under someone\'s power. Easy to control, docile: tractable.' }],
   }),
-  mot('ca-t-stern', 'stern', '(adj.) serious, strict and severe', 'sévère, austère', { src: MOTHER }),
+  mot('ca-t-stern', 'stern', '(adj.) serious, strict and severe', 'sévère, austère', {
+    src: MOTHER,
+    pieges: [{ si: 'staid', message: 'Staid (liste 2) = posé, rangé. Sévère, strict : stern.' }],
+  }),
   mot('ca-t-shrewd', 'shrewd', '(adj.) clever and good at judging situations, so hard to fool', 'malin, perspicace, avisé', {
     src: AF(4),
     pieges: [{ si: 'shrew', resultat: 'presque', message: 'A shrew = une musaraigne (ou une mégère). Malin, perspicace : shrewd, avec un d.' }],
@@ -337,7 +340,10 @@ const travail = [
   }),
   mot('tr-t-languidly', 'languidly', '(adv.) slowly, without energy or effort', 'mollement, avec langueur', {
     src: MOTHER,
-    pieges: [{ si: 'languid', resultat: 'presque', message: 'Languid est l\'adjectif. Le mot de la liste est l\'adverbe : languidly.' }],
+    pieges: [
+      { si: 'languid', resultat: 'presque', message: 'Languid est l\'adjectif. Le mot de la liste est l\'adverbe : languidly.' },
+      { si: 'idly', message: 'Idly (liste 2) = sans rien faire d\'utile. Lentement, sans énergie : languidly.' },
+    ],
   }),
   mot('tr-t-vigour', 'vigour', '(noun) strength and energy', 'la vigueur', { src: `${MOTHER} (écrit vigor)`, accepte: ['vigor'] }),
   mot('tr-t-hasten', 'hasten', '(verb) to hurry, to go or to act quickly', 'se hâter, se presser', { src: MOTHER, accepte: ['hastened', 'hastens', 'hastening'] }),
@@ -406,7 +412,10 @@ const ferme = [
   }),
   mot('fe-t-goad', 'goad', '(verb) to push an animal on with a pointed stick; to push someone into acting', 'aiguillonner ; pousser à', {
     src: MOTHER, accepte: ['goaded', 'goading', 'goads'],
-    pieges: [{ si: 'lash', message: 'Lash = hit with a whip. With a pointed stick, to push forward: goad.' }],
+    pieges: [
+      { si: 'lash', message: 'Lash = hit with a whip. With a pointed stick, to push forward: goad.' },
+      { si: 'spur', resultat: 'presque', message: 'Spur (liste 2) est proche : l\'éperon du cavalier. Le bâton pointu du bouvier : goad.' },
+    ],
   }),
   mot('fe-t-lash', 'lash', '(verb) to hit hard with a whip', 'fouetter, cingler', {
     src: `${AF(2)} ; ${AF(4)} ; ${MOTHER}`, accepte: ['lashed', 'lashes', 'lashing'],

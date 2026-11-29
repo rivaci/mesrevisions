@@ -2,9 +2,9 @@
 // d'Evan.
 //
 // Denis a transmis, pour le même contrôle (Animal Farm ch. 1 à 4, The
-// Internationale, Mother), un glossaire imprimé d'environ 80 mots, avec leur
-// nature et leur définition. Une trentaine sont déjà dans la liste 1 ; ce
-// sont les 45 autres. Les définitions suivent celles du glossaire, puisque
+// Internationale, Mother), un glossaire imprimé de 66 mots, avec leur nature
+// et leur définition. 20 sont déjà dans la liste 1, perched est fondu dans
+// perch : ce sont les 45 autres. Les définitions suivent celles du glossaire, puisque
 // c'est sans doute lui que reprendra le contrôle.
 //
 // D'où vient chaque mot (vérifié dans les textes) :
@@ -58,7 +58,7 @@ const animaux = [
   }),
   mot('gl-t-sows', 'sows', '(noun) adult female pigs', 'des truies', { src: AF(1), accepte: ['sow'] }),
   mot('gl-t-hens', 'hens', '(noun) female chickens', 'des poules', { src: AF(1), accepte: ['hen'] }),
-  mot('gl-t-brood', 'brood', '(noun) a family of young birds hatched together — (verb) to think deeply and gloomily', 'une couvée ; ruminer, broyer du noir', { src: AF(1) }),
+  mot('gl-t-brood', 'brood', '(noun) a family of young birds hatched together — (verb) to think deeply and gloomily', 'une couvée ; ruminer, broyer du noir', { src: AF(1), accepte: ['brooding', 'brooded', 'broods'] }),
   mot('gl-t-tusks', 'tusks', '(noun) long pointed teeth that stick out of the mouth, as on a boar', 'des défenses (d\'un sanglier)', {
     src: `${AF(1)} (le livre écrit tushes)`, accepte: ['tusk', 'tushes', 'tush'],
   }),
@@ -81,7 +81,7 @@ const animaux = [
   },
   {
     id: 'gl-c-brood', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 1, a ___ of ducklings that have lost their mother come into the barn.',
+    phrase: 'In chapter 1, a ___ of ducklings that has lost its mother comes into the barn.',
     options: ['brood', 'perch', 'whir'], attendu: 'brood',
     explication: 'A brood = une couvée, des petits nés ensemble.',
   },
@@ -104,14 +104,15 @@ const grange = [
   }),
   mot('gl-t-rafters', 'rafters', '(noun) the sloping wooden beams that hold up a roof', 'les chevrons, la charpente', { src: AF(1), accepte: ['rafter'] }),
   mot('gl-t-nestled', 'nestled', '(verb) curled up or settled snugly and comfortably', 'blotti, pelotonné', {
-    src: AF(1), accepte: ['nestle', 'nestling', 'nestles'],
+    src: AF(1), accepte: ['nestle', 'nestling', 'nestles', 'nestled down', 'nestle down'],
     pieges: [{ si: 'ensconced', resultat: 'presque', message: 'Ensconced est proche, mais c\'est bien installé, solidement. Blotti, pelotonné : nestled.' }],
   }),
   mot('gl-t-fluttering', 'fluttering', '(adj. / verb) flapping wings, or moving lightly and quickly in the air', 'qui bat des ailes, qui volette', {
     src: AF(1), accepte: ['flutter', 'fluttered', 'flutters'],
   }),
-  mot('gl-t-trodden', 'trodden', '(verb, past participle of tread) walked or stepped on', 'piétiné, foulé', {
-    src: AF(1), accepte: ['trodden on', 'trod', 'tread'],
+  mot('gl-t-trodden', 'trodden', '(verb, past participle) walked or stepped on', 'piétiné, foulé', {
+    src: AF(1), accepte: ['trodden on', 'trod', 'trod on'],
+    pieges: [{ si: ['tread', 'tread on'], resultat: 'presque', message: 'Tread est la base du verbe (tread, trod, trodden). Le mot de la liste, le participe : trodden.' }],
   }),
   mot('gl-t-lurched', 'lurched', '(verb) moved suddenly and unsteadily, like a drunk man', 'tituba, avança en titubant', { src: AF(1), accepte: ['lurch', 'lurches', 'lurching'] }),
   mot('gl-t-pellets', 'pellets', '(noun) small, hard, round balls — the shot from a gun, or animal feed', 'des plombs ; des granulés', { src: AF(1), accepte: ['pellet'] }),
@@ -172,14 +173,15 @@ const caracteres = [
     pieges: [{ si: 'respite', resultat: 'presque', message: 'A respite = un court répit, une pause dans quelque chose de pénible. Le temps libre en général : leisure.' }],
   }),
   mot('gl-t-bargain', 'drive a hard bargain', '(idiom) to negotiate toughly and demand strict terms to get the best deal', 'être dur en affaires', {
-    src: AF(4), accepte: ['drives a hard bargain', 'driving a hard bargain', 'driving hard bargains', 'drive hard bargains', 'a hard bargain'],
+    src: AF(4), accepte: ['drives a hard bargain', 'driving a hard bargain', 'driving hard bargains', 'drive hard bargains', 'a hard bargain',
+      'drove a hard bargain', 'drives hard bargains', 'driven a hard bargain', 'drove hard bargains'],
   }),
   mot('gl-t-confinements', 'confinements', '(noun) times of giving birth (old use); also, times of being shut in', 'des mises bas, des accouchements ; des enfermements', {
     src: AF(1), accepte: ['confinement'],
   }),
   mot('gl-t-spur', 'spur', '(noun) a sharp device on a rider\'s heel, to urge a horse on — (verb) to urge on', 'un éperon ; pousser, stimuler', {
-    src: `${AF(1)} ; ${MOTHER}`, accepte: ['spurs', 'spurred', 'spurring'],
-    pieges: [{ si: ['goad', 'goading'], resultat: 'presque', message: 'Goad est proche (un bâton pointu, pousser à agir). L\'éperon du cavalier : a spur.' }],
+    src: `${AF(1)} ; ${MOTHER}`, accepte: ['spurs', 'spurred', 'spurring', 'spur on', 'spurs on', 'spurred on', 'spurring on'],
+    pieges: [{ si: ['goad', 'goading', 'goaded', 'goads'], resultat: 'presque', message: 'Goad est proche (un bâton pointu, pousser à agir). L\'éperon du cavalier : a spur.' }],
   }),
   {
     id: 'gl-c-benevolent', type: 'choix', consigne: CHOIX,
@@ -218,18 +220,18 @@ const caracteres = [
 
 const internationale = [
   mot('gl-t-condemnation', 'condemnation', '(noun) strong public disapproval or blame', 'la condamnation, le blâme', { src: INTER }),
-  mot('gl-t-disgorge', 'disgorge', '(verb) to force out, or to give up something taken (often money or goods)', 'rendre gorge, régurgiter', { src: INTER, accepte: ['disgorged', 'disgorges'] }),
+  mot('gl-t-disgorge', 'disgorge', '(verb) to force out, or to give up something taken (often money or goods)', 'rendre gorge, régurgiter', { src: INTER, accepte: ['disgorged', 'disgorges', 'disgorging'] }),
   mot('gl-t-drain', 'drain someone\'s blood', '(idiom) to exhaust someone completely, or to exploit their energy, resources or life', 'saigner quelqu\'un à blanc, l\'épuiser', {
-    src: INTER, accepte: ['drain someones blood', 'drain their blood', 'drain the blood', 'drain blood', 'drains someone\'s blood', 'drain the workers\' blood'],
+    src: INTER, accepte: ['drain someones blood', 'drain somebody\'s blood', 'drain somebodys blood', 'drain their blood', 'drain the blood', 'drain blood', 'drains someone\'s blood', 'drain the workers\' blood'],
   }),
   mot('gl-t-plundered', 'plundered', '(verb) robbed or looted goods or wealth, especially by force or in war', 'pillé', {
-    src: INTER, accepte: ['plunder', 'plunders'],
+    src: INTER, accepte: ['plunder', 'plunders', 'plundering'],
     pieges: [{ si: ['disgorged', 'disgorge'], message: 'Disgorge, c\'est rendre ce qu\'on a pris. Prendre par la force : plunder.' }],
   }),
   mot('gl-t-restitution', 'restitution', '(noun) giving back something lost or stolen, or paying for damage or harm', 'la restitution, le dédommagement', { src: INTER }),
   mot('gl-t-languish', 'languish', '(verb) to grow weak, tired or unhappy in hard or restricted conditions', 'languir, dépérir', {
     src: INTER, accepte: ['languished', 'languishes', 'languishing'],
-    pieges: [{ si: ['languidly', 'languid'], resultat: 'presque', message: 'Languidly (liste 1) = mollement, sans énergie : la même famille. Le verbe, dépérir : languish.' }],
+    pieges: [{ si: ['languidly', 'languid'], message: 'Languidly (liste 1) = mollement, sans énergie : la même famille, un autre mot. Le verbe, dépérir : languish.' }],
   }),
   mot('gl-t-toil', 'toil', '(noun / verb) hard, exhausting physical work; to work very hard', 'le dur labeur ; trimer', {
     src: `${INTER} ; ${AF(1)} ; ${MOTHER}`, accepte: ['toiled', 'toils', 'toiling'],
@@ -255,9 +257,9 @@ const internationale = [
   },
   {
     id: 'gl-c-drain', type: 'choix', consigne: CHOIX,
-    phrase: 'The Internationale accuses the rich of "draining the workers\' blood". It means that they…',
-    options: ['exploit the workers until they are exhausted', 'give the workers medical care', 'pay the workers well'],
-    attendu: 'exploit the workers until they are exhausted',
+    phrase: 'In The Internationale, wage slavery drains the workers\' blood. This means that it…',
+    options: ['exploits the workers until they are exhausted', 'gives the workers medical care', 'pays the workers well'],
+    attendu: 'exploits the workers until they are exhausted',
     explication: 'Drain someone\'s blood = l\'exploiter jusqu\'à l\'épuiser.',
   },
 ];
@@ -268,11 +270,11 @@ const usine = [
   mot('gl-t-atmosphere', 'atmosphere', '(noun) the general mood or feeling of a place; also the air around it', 'l\'atmosphère, l\'ambiance', { src: MOTHER }),
   mot('gl-t-suburb', 'suburb', '(noun) a residential area on the edge of a town or city', 'une banlieue, un faubourg', { src: MOTHER, accepte: ['suburbs'] }),
   mot('gl-t-whir', 'whir', '(noun / verb) a low, continuous humming or buzzing sound', 'un ronronnement, un vrombissement', {
-    src: MOTHER, accepte: ['whirr', 'whirring', 'whirs'],
+    src: MOTHER, accepte: ['whirr', 'whirring', 'whirs', 'whirred', 'whirrs'],
     pieges: [{ si: 'snort', message: 'A snort = le bruit d\'un souffle par le nez. Un bourdonnement continu : a whir.' }],
   }),
   mot('gl-t-snort', 'snort', '(noun / verb) a sharp sound made by forcing air out through the nose', 'un ébrouement ; renâcler', {
-    src: MOTHER, accepte: ['snorts', 'snorted'],
+    src: MOTHER, accepte: ['snorts', 'snorted', 'snorting'],
     pieges: [{ si: ['whir', 'whirr'], message: 'A whir = un bourdonnement continu. Le souffle brusque par le nez : a snort.' }],
   }),
   mot('gl-t-illumining', 'illumining', '(verb) lighting up; making something clear', 'éclairant, illuminant', {
@@ -282,7 +284,7 @@ const usine = [
   mot('gl-t-radiating', 'radiating', '(verb) sending out light, heat, warmth or a strong feeling in all directions', 'qui rayonne, qui dégage', {
     src: MOTHER, accepte: ['radiate', 'radiated', 'radiates'],
   }),
-  mot('gl-t-scores', 'scores', '(noun) large numbers: "scores of" means many (a score = twenty)', 'des dizaines (a score = une vingtaine)', { src: MOTHER, accepte: ['scores of', 'a score'] }),
+  mot('gl-t-scores', 'scores', '(noun) large numbers — one of them is twenty; "… of people" means many people', 'des dizaines (a score = une vingtaine)', { src: MOTHER, accepte: ['scores of', 'a score'] }),
   {
     id: 'gl-c-whir', type: 'choix', consigne: MOT,
     phrase: 'In Mother, the factory greets the workers with the heavy ___ of machinery.',
@@ -293,7 +295,7 @@ const usine = [
     id: 'gl-c-snort', type: 'choix', consigne: MOT,
     phrase: 'A horse makes this sound by forcing air out through its nose: a ___.',
     options: ['snort', 'perch', 'brood'], attendu: 'snort',
-    explication: 'A snort = un ébrouement. Dans Mother, la vapeur de l\'usine « snorts ».',
+    explication: 'A snort = un ébrouement. Dans Mother : « the snort of steam », le souffle de la vapeur.',
   },
   {
     id: 'gl-c-suburb', type: 'choix', consigne: MOT,
@@ -317,7 +319,10 @@ const ouvriers = [
   mot('gl-t-duly', 'duly', '(adv.) properly, at the right time, or as expected', 'dûment, comme il se doit', { src: MOTHER }),
   mot('gl-t-idly', 'idly', '(adv.) lazily, aimlessly, without doing anything useful', 'sans rien faire, oisivement', {
     src: MOTHER,
-    pieges: [{ si: 'idle', resultat: 'presque', message: 'Idle (liste 1) est l\'adjectif. Le mot demandé est l\'adverbe : idly.' }],
+    pieges: [
+      { si: 'idle', resultat: 'presque', message: 'Idle (liste 1) est l\'adjectif. Le mot demandé est l\'adverbe : idly.' },
+      { si: 'languidly', message: 'Languidly (liste 1) = mollement, sans énergie. Sans rien faire d\'utile : idly.' },
+    ],
   }),
   mot('gl-t-stiff', 'stiff', '(adj.) rigid, not bending easily; also formal, cold or tense', 'raide, courbaturé ; guindé', {
     src: MOTHER,
@@ -330,11 +335,14 @@ const ouvriers = [
   mot('gl-t-gladness', 'gladness', '(noun) a feeling of joy, happiness or pleasure', 'la joie, l\'allégresse', { src: MOTHER }),
   mot('gl-t-wearisome', 'wearisome', '(adj.) tiring and boring, because it goes on too long', 'lassant, fastidieux', {
     src: `${MOTHER} (le glossaire écrit weirsome)`,
-    pieges: [{ si: 'weirsome', resultat: 'presque', message: 'Le glossaire écrit « weirsome », mais le mot de Mother est wearisome (de weary, fatigué).' }],
+    pieges: [
+      { si: 'weirsome', resultat: 'presque', message: 'Le glossaire écrit « weirsome », mais le mot de Mother est wearisome (de weary, fatigué).' },
+      { si: 'stale', message: 'Stale (liste 1) = plus frais, ou usé, rebattu. Fatigant et ennuyeux parce que ça dure : wearisome.' },
+    ],
   }),
   {
     id: 'gl-c-staid', type: 'choix', consigne: CHOIX,
-    phrase: 'In Mother, on holidays, the "staid" married people put on their best clothes. Staid means…',
+    phrase: 'In Mother, on holidays, the "staid" and married people put on their best clothes. Staid means…',
     options: ['serious, respectable and settled', 'young and wild', 'poor and hungry'],
     attendu: 'serious, respectable and settled',
     explication: 'Staid = posé, rangé.',
@@ -395,8 +403,8 @@ export default {
     + 'connaît le loisir, la résolution ne doit jamais faiblir ; chapitre 4 : Frederick, dur en affaires. Mother, chapitre 1 : '
     + 'l\'atmosphère enfumée de la banlieue ouvrière, le bourdonnement des machines, le souffle de la vapeur, les fenêtres qui '
     + 'éclairent la boue, les muscles raides, les gens posés et mariés en habits du dimanche, le répit du soir, la joie '
-    + 'quand le travail finit, les conversations lassantes. The Internationale : le dur labeur des travailleurs, les riches '
-    + 'qui pillent et les épuisent, qui doivent rendre ce qu\'ils ont pris.',
+    + 'quand le travail finit, les conversations lassantes. The Internationale : le dur labeur des travailleurs, le salariat '
+    + '(wage slavery) qui les saigne, les puissants qui ont pillé leur travail et doivent rendre ce qu\'ils ont pris.',
 
   seances: [
     { numero: 1, partie: 'Animal Farm', titre: 'The animals, and the barn' },
@@ -583,7 +591,7 @@ export default {
           indices: ['the married workers on holidays', 'the evening, after the factory', 'their conversations', 'serious and settled', 'a short break', 'tiring and boring'],
           consigne: ECRIRE,
           titreModele: MODELE,
-          modele: 'On holidays, the staid married workers put on their best clothes. In the evening, after a long day at the factory, supper at home gives the workers a short respite. Their conversations are wearisome: they always talk about the same things.',
+          modele: 'On holidays, the staid and married workers put on their best clothes. In the evening, after a long day at the factory, supper at home gives the workers a short respite. Their conversations are wearisome: they always talk about the same things.',
           criteres: [
             { id: 'staid', texte: 'staid, employé avec son sens (posé, rangé, sérieux), dans une phrase qui le montre' },
             { id: 'respite', texte: 'respite, employé avec son sens (un court répit, une pause dans quelque chose de pénible), dans une phrase qui le montre' },

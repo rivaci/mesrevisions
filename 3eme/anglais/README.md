@@ -83,9 +83,9 @@ refusé.
 
 ## Liste 2 · le glossaire, 45 mots de plus
 
-Pour le même contrôle, Denis a transmis un glossaire imprimé d'environ 80 mots
-(mot, nature, définition). Une trentaine sont déjà dans la liste 1 ; la liste
-2 reprend les 45 autres, avec les définitions du glossaire, que le contrôle
+Pour le même contrôle, Denis a transmis un glossaire imprimé de 66 mots (mot,
+nature, définition). 20 sont déjà dans la liste 1, et *perched* est fondu dans
+*perch* ; la liste 2 reprend les 45 autres, avec les définitions du glossaire, que le contrôle
 reprendra sans doute.
 
 | Séance | Étape | Les mots | Durée |
