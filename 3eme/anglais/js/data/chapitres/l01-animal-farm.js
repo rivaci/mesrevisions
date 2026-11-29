@@ -287,7 +287,7 @@ const grisaille = [
   mot('so-t-stale', 'stale', '(adj.) no longer fresh (bread, air); boring because always the same', 'rassis ; usé, rebattu', {
     pieges: [{ si: ['stall', 'stalls'], message: 'A stall (liste 3) = le box d\'un animal à l\'écurie. Plus frais, rebattu : stale.' }],
   }),
-  mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or grime', 'crasseux, noirci', { src: MOTHER }),
+  mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or grime', 'crasseux, noirci', { src: MOTHER, accepte: ['smoke-begrimed'] }),
   mot('so-t-blotted-out', 'blotted', '(adj. / verb) covered, stained or hidden from view by marks, ink or darkness — in Mother, the day is "… out"', 'taché, caché ; effacé (blotted out)', {
     src: MOTHER, accepte: ['blotted out', 'blot', 'blot out', 'blots out'],
     pieges: [{ si: ['blotched', 'blotch'], message: 'La feuille dit « Blotched » : c\'est un autre mot (couvert de taches). Dans Mother, la journée est « blotted out » : effacée.' }],
