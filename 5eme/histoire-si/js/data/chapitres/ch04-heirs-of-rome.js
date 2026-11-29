@@ -116,13 +116,16 @@ export default {
       items: [
         {
           id: 'h4-t-heir', type: 'terme', fr: 'un héritier', attendu: 'heir', accepte: ['an heir', 'heirs', 'a heir'],
-          pieges: [{ si: ['hair', 'air'], resultat: 'presque', message: 'Ça se prononce pareil, mais ça s\'écrit heir, avec un e et un h muet.' }],
+          pieges: [
+            { si: 'air', resultat: 'presque', message: 'Ça se prononce pareil, mais ça s\'écrit heir, avec un h muet.' },
+            { si: 'hair', resultat: 'presque', message: 'Hair, ce sont les cheveux ! L\'héritier : heir, avec un e (et le h ne se prononce pas).' },
+          ],
         },
         {
           id: 'h4-t-barbarians', type: 'terme', fr: 'les attaques barbares', attendu: 'barbarian attacks',
           accepte: ['barbarian attack', 'barbarians attacks', 'barbarian invasions', 'the barbarian attacks', 'barbarian raids'],
         },
-        { id: 'h4-t-split', type: 'terme', fr: 'diviser, partager', attendu: 'split', accepte: ['to split', 'divide', 'to divide', 'split in two'] },
+        { id: 'h4-t-split', type: 'terme', fr: 'diviser, partager', attendu: 'split', accepte: ['to split', 'divide', 'to divide', 'split in two', 'split up', 'to split up'] },
         { id: 'h4-t-throne', type: 'terme', fr: 'le trône', attendu: 'throne', accepte: ['the throne'] },
         {
           id: 'h4-t-capital', type: 'terme', fr: 'la capitale', attendu: 'capital', accepte: ['the capital', 'capital city'],
@@ -130,7 +133,7 @@ export default {
         },
         { id: 'h4-t-trade', type: 'terme', fr: 'les routes commerciales', attendu: 'trade routes', accepte: ['trade route', 'commercial routes', 'trading routes', 'overland trade routes'] },
         {
-          id: 'h4-t-craft', type: 'terme', fr: 'l\'artisanat', attendu: 'craftsmanship', accepte: ['crafts', 'craft', 'handicraft', 'handicrafts', 'craftmanship'],
+          id: 'h4-t-craft', type: 'terme', fr: 'l\'artisanat', attendu: 'craftsmanship', accepte: ['crafts', 'craft', 'handicraft', 'handicrafts'],
         },
         { id: 'h4-t-wealth', type: 'terme', fr: 'la richesse', attendu: 'wealth', accepte: ['riches', 'richness'] },
       ],
@@ -198,19 +201,19 @@ export default {
         },
         {
           id: 'h4-395', type: 'reponse', question: 'In which year was the Roman Empire split in two?',
-          attendu: '395', accepte: ['in 395', 'AD 395', '395 AD', 'in AD 395'],
+          attendu: '395', accepte: ['in 395', 'AD 395', '395 AD', 'in AD 395', 'in 395 AD'],
           explication: '395: the Western and the Eastern Roman Empires.',
           pieges: [{ si: ['330', 'in 330'], message: '330, c\'est Constantinople, la nouvelle capitale. La division en deux : 395.' }],
         },
         {
-          id: 'h4-thrones', type: 'choix', consigne: BLOC, phrase: 'After the split, where were the two thrones?',
+          id: 'h4-thrones', type: 'choix', consigne: BLOC, phrase: 'According to your course, where were the two thrones after the split?',
           options: ['West: Rome — East: Constantinople', 'West: Constantinople — East: Rome', 'West: Rome — East: Athens'],
           attendu: 'West: Rome — East: Constantinople',
           explication: 'The Western Roman Empire in Rome, the Eastern Roman Empire in Constantinople.',
         },
         {
           id: 'h4-330', type: 'reponse', question: 'In which year did Constantine move the capital of the empire to Byzantium?',
-          attendu: '330', accepte: ['in 330', 'AD 330', '330 AD', 'in AD 330'],
+          attendu: '330', accepte: ['in 330', 'AD 330', '330 AD', 'in AD 330', 'in 330 AD'],
           explication: '330: Byzantium becomes Constantinople.',
           pieges: [{ si: ['395', 'in 395'], message: '395, c\'est la division de l\'empire en deux. Constantinople : 330.' }],
         },
@@ -218,7 +221,7 @@ export default {
           id: 'h4-renamed', type: 'reponse', question: 'What new name did Constantine give to the city of Byzantium?',
           attendu: 'Constantinople', accepte: ['Constantinopolis'],
           explication: 'Constantinople: the city of Constantine.',
-          pieges: [{ si: ['Istanbul'], resultat: 'presque', message: 'Istanbul, c\'est son nom aujourd\'hui. En 330, Constantine l\'appelle Constantinople.' }],
+          pieges: [{ si: ['Istanbul'], message: 'Istanbul, c\'est son nom aujourd\'hui. En 330, Constantine l\'appelle Constantinople.' }],
         },
         {
           id: 'h4-institutions', type: 'choix', consigne: BLOC, phrase: 'Which Roman institutions were moved to Constantinople?',
@@ -279,9 +282,12 @@ export default {
       items: [
         {
           id: 'h4-theocracy', type: 'reponse', question: 'What do we call a form of government based on religion?',
-          attendu: 'theocracy', accepte: ['a theocracy', 'theocratic', 'theocratie'],
+          attendu: 'theocracy', accepte: ['a theocracy', 'theocratic', 'theocratic government', 'a theocratic government'],
           explication: 'Theocracy: from the Greek theos, god, and kratos, power.',
-          pieges: [{ si: ['despotic', 'despotism', 'a despotic government'], message: 'Despotic : le pouvoir est entre les mains de l\'empereur seul. Fondé sur la religion : theocracy.' }],
+          pieges: [
+            { si: ['despotic', 'despotism', 'a despotic government'], message: 'Despotic : le pouvoir est entre les mains de l\'empereur seul. Fondé sur la religion : theocracy.' },
+            { si: ['theocratie', 'théocratie'], resultat: 'presque', message: 'C\'est le mot français. En anglais : theocracy.' },
+          ],
         },
         {
           id: 'h4-theocracy-why', type: 'choix', consigne: BLOC, phrase: 'Why is the Byzantine Empire considered a theocracy?',
@@ -291,9 +297,12 @@ export default {
         },
         {
           id: 'h4-despotic', type: 'reponse', question: 'Power was centralised and entirely controlled by the emperor: what kind of government was it?',
-          attendu: 'despotic', accepte: ['a despotic government', 'despotic government', 'despotism', 'a despotism'],
+          attendu: 'despotic', accepte: ['a despotic government', 'despotic government', 'despotism', 'a despotism', 'despotic power', 'a despotic regime', 'despotic regime'],
           explication: 'Despotic: one man holds all the power.',
-          pieges: [{ si: ['theocracy', 'a theocracy'], message: 'Theocracy : un pouvoir fondé sur la religion. Tout le pouvoir aux mains de l\'empereur : despotic.' }],
+          pieges: [
+            { si: ['theocracy', 'a theocracy'], message: 'Theocracy : un pouvoir fondé sur la religion. Tout le pouvoir aux mains de l\'empereur : despotic.' },
+            { si: ['autocratic', 'autocracy', 'an autocracy'], resultat: 'presque', message: 'Les historiens disent aussi autocracy. Le mot du cours : despotic.' },
+          ],
         },
         {
           id: 'h4-despotic-def', type: 'choix', consigne: BLOC, phrase: 'A despotic government means that…',
@@ -303,7 +312,7 @@ export default {
         },
         {
           id: 'h4-basileus', type: 'reponse', question: 'What was the title of the Eastern Roman emperor?',
-          attendu: 'basileus', accepte: ['the basileus', 'basilius'],
+          attendu: 'basileus', accepte: ['the basileus'],
           explication: 'Basileus: the Greek word for "king".',
           pieges: [{ si: ['emperor', 'the emperor', 'king'], resultat: 'presque', message: 'C\'est le sens, mais le cours demande son titre grec : basileus.' }],
         },
@@ -363,7 +372,7 @@ export default {
         },
         {
           id: 'h4-c-413', type: 'reponse', question: 'Doc 1: when was Theodosius\'s wall built?',
-          attendu: '413', accepte: ['in 413', 'AD 413'],
+          attendu: '413', accepte: ['in 413', 'AD 413', '413 AD', 'in AD 413', 'in 413 AD'],
           explication: 'In 413, further west than Constantine\'s wall (330): the city had grown.',
           pieges: [{ si: ['330', 'in 330'], message: '330, c\'est la muraille de Constantin. Celle de Théodose : 413.' }],
         },
@@ -425,7 +434,7 @@ export default {
       ],
       items: [
         {
-          id: 'h4-w-constantinople', type: 'decrire', sujet: 'Why did Constantinople become the most important city in Europe?', emoji: '🏛️',
+          id: 'h4-w-constantinople', type: 'decrire', sujet: 'Constantinople: how it became a capital, why it was so rich, and who ruled it', emoji: '🏛️',
           indices: ['330', 'Constantine', 'institutions', '395', 'Eastern Roman Empire', 'trade routes', 'Europe, Asia and Africa', 'craftsmanship', 'basileus'],
           consigne: 'En anglais, écris trois ou quatre phrases : la capitale (avec une date), la richesse (avec un exemple), le pouvoir de l\'empereur.',
           titreModele: 'An example',
@@ -465,18 +474,21 @@ export default {
       ],
       items: [
         { id: 'h4-t-franks', type: 'terme', fr: 'les Francs', attendu: 'the Franks', accepte: ['Franks', 'the Frank'] },
-        { id: 'h4-t-dynasty', type: 'terme', fr: 'une dynastie', attendu: 'dynasty', accepte: ['a dynasty', 'dinasty'] },
-        { id: 'h4-t-depose', type: 'terme', fr: 'déposer (un roi)', attendu: 'depose', accepte: ['to depose', 'deposed', 'overthrow', 'to overthrow'] },
+        { id: 'h4-t-dynasty', type: 'terme', fr: 'une dynastie', attendu: 'dynasty', accepte: ['a dynasty'] },
+        { id: 'h4-t-depose', type: 'terme', fr: 'déposer (un roi)', attendu: 'depose', accepte: ['to depose', 'deposed', 'overthrow', 'to overthrow', 'dethrone', 'to dethrone'] },
         { id: 'h4-t-pope', type: 'terme', fr: 'le pape', attendu: 'the Pope', accepte: ['Pope', 'a pope'] },
         {
           id: 'h4-t-crown', type: 'terme', fr: 'couronner', attendu: 'crown', accepte: ['to crown', 'crowned'],
           pieges: [{ si: ['coronation'], resultat: 'presque', message: 'Coronation, c\'est le nom (le couronnement). Le verbe : to crown.' }],
         },
         {
-          id: 'h4-t-coronation', type: 'terme', fr: 'un couronnement, un sacre', attendu: 'coronation', accepte: ['a coronation', 'the coronation', 'crowning'],
+          id: 'h4-t-coronation', type: 'terme', fr: 'un couronnement, un sacre', attendu: 'coronation', accepte: ['a coronation', 'the coronation', 'crowning', 'consecration'],
           pieges: [{ si: ['crown', 'a crown'], message: 'A crown, c\'est la couronne (l\'objet), ou le verbe couronner. Le couronnement : a coronation.' }],
         },
-        { id: 'h4-t-christianity', type: 'terme', fr: 'le christianisme', attendu: 'Christianity', accepte: ['christianism', 'the Christian religion'] },
+        {
+          id: 'h4-t-christianity', type: 'terme', fr: 'le christianisme', attendu: 'Christianity', accepte: ['the Christian religion'],
+          pieges: [{ si: ['christianism', 'christianisme'], resultat: 'presque', message: 'C\'est calqué sur le français. En anglais : Christianity.' }],
+        },
         { id: 'h4-t-church', type: 'terme', fr: 'l\'Église catholique', attendu: 'the Catholic Church', accepte: ['Catholic Church', 'the Church', 'the catholic church'] },
       ],
     },
@@ -522,7 +534,7 @@ export default {
         },
         {
           id: 'h4-clovis', type: 'reponse', question: 'Under which king did the kingdom of the Franks become a big power?',
-          attendu: 'Clovis I', accepte: ['Clovis', 'King Clovis', 'Clovis the First', 'Clovis 1st', 'Clovis Ier'],
+          attendu: 'Clovis I', accepte: ['Clovis', 'King Clovis', 'King Clovis I', 'Clovis the First', 'Clovis 1st', 'Clovis Ier', 'Clovis 1er'],
           explication: 'Clovis I, the first great Merovingian king.',
           pieges: [
             { si: ['Charlemagne', 'Charles'], message: 'Charlemagne vient bien plus tard (couronné en 800). La puissance des Francs commence avec Clovis I.' },
@@ -531,7 +543,7 @@ export default {
         },
         {
           id: 'h4-750', type: 'reponse', question: 'According to your course, the Merovingian dynasty ruled from 476 until which year?',
-          attendu: '750', accepte: ['in 750', 'until 750', '750 AD', 'AD 750'],
+          attendu: '750', accepte: ['in 750', 'until 750', '750 AD', 'AD 750', 'in AD 750', 'in 750 AD'],
           explication: '750, according to your course, when Pippin III the Short deposed the last Merovingian king.',
           pieges: [
             { si: ['751', 'in 751', 'until 751'], resultat: 'presque', message: 'Les historiens disent 751, mais ton cours dit 750 : au contrôle, écris 750.' },
@@ -558,16 +570,16 @@ export default {
         },
         {
           id: 'h4-800', type: 'reponse', question: 'In which year was Charles crowned emperor?',
-          attendu: '800', accepte: ['in 800', 'AD 800', '800 AD', 'in AD 800', '25 December 800', 'Christmas 800', 'on Christmas Day 800'],
+          attendu: '800', accepte: ['in 800', 'AD 800', '800 AD', 'in AD 800', '25 December 800', 'Christmas 800', 'on Christmas Day 800', 'in 800 AD', 'Christmas Day 800', 'on 25 December 800', 'December 25, 800'],
           explication: '800, on Christmas Day, in Rome.',
           pieges: [
-            { si: ['814', 'in 814'], message: '814, c\'est la fin de la renaissance carolingienne (la mort de Charlemagne). Le couronnement : 800.' },
+            { si: ['814', 'in 814'], message: '814, c\'est la mort de Charlemagne (la fin de la renaissance carolingienne, d\'après ton cours). Le couronnement : 800.' },
             { si: ['750', 'in 750'], message: '750, c\'est la fin des Mérovingiens. Le couronnement : 800.' },
           ],
         },
         {
-          id: 'h4-leo', type: 'reponse', question: 'Which Pope crowned him?',
-          attendu: 'Leo III', accepte: ['Pope Leo III', 'Leo', 'Pope Leo', 'Leo the Third', 'Leo 3rd', 'Léon III'],
+          id: 'h4-leo', type: 'reponse', question: 'Which Pope crowned Charles emperor in 800?',
+          attendu: 'Leo III', accepte: ['Pope Leo III', 'Leo', 'Pope Leo', 'Leo the Third', 'Pope Leo the Third', 'Leo 3rd', 'Léon III'],
           explication: 'Pope Leo III, in the Basilica of Saint Peter in Rome.',
         },
       ],
@@ -593,7 +605,7 @@ export default {
           titre: 'Doc 2 — The imperial coronation of Charlemagne',
           lignes: [
             '**Nature**: a **biographical note** on Pope Leo III (a text). **Source**: the ***Liber Pontificalis*** (the **Book of the Popes**). **Date**: **800**. **Author**: **not named**. **Theme**: the **imperial coronation of Charlemagne**.',
-            'What it tells: on **Christmas Day**, in the **Basilica of Saint Peter in Rome**, **Pope Leo III** crowns King Charles; the Romans acclaim him as **"Augustus"**, a great and peaceful **emperor**; the Pope anoints Charles and his son **Louis** with **holy oil**.',
+            'What it tells: on **Christmas Day**, in the **Basilica of Saint Peter in Rome**, **Pope Leo III** crowns King Charles; the Romans acclaim him as **"Augustus"**, a great and peaceful **emperor**; the Pope anoints Charles and his son with **holy oil**.',
             'Its meaning: Charlemagne becomes **emperor** — a **new Western Roman Empire**, allied with the **Church**.',
           ],
         },
@@ -636,7 +648,7 @@ export default {
         },
         {
           id: 'h4-d-date', type: 'reponse', question: 'Doc 2: what is the date of the document?',
-          attendu: '800', accepte: ['in 800', 'AD 800', '800 AD'],
+          attendu: '800', accepte: ['in 800', 'AD 800', '800 AD', 'in AD 800', 'in 800 AD', 'Christmas Day 800', 'on Christmas Day 800', '25 December 800', 'on 25 December 800', 'December 25, 800', 'Christmas 800'],
           explication: '800, the year of the coronation.',
         },
         {
@@ -656,12 +668,17 @@ export default {
           attendu: 'in the Basilica of Saint Peter in Rome',
           accepte: ['the Basilica of Saint Peter in Rome', 'Basilica of Saint Peter', 'the Basilica of Saint Peter', 'Saint Peter\'s Basilica', 'St Peter\'s Basilica',
             'St. Peter\'s Basilica', 'Saint Peter\'s Basilica in Rome', 'St Peter\'s Basilica in Rome', 'in Saint Peter\'s Basilica', 'in Rome', 'Rome',
-            'in the Basilica of Saint Peter', 'Saint Peter in Rome', 'basilica of St Peter', 'in the basilica of St Peter in Rome'],
+            'in the Basilica of Saint Peter', 'Saint Peter in Rome', 'basilica of St Peter', 'in the basilica of St Peter in Rome',
+            'Basilica of Saint Peter, Rome', 'St Peter\'s Basilica, Rome', 'In Rome, in the Basilica of Saint Peter', 'at Saint Peter\'s Basilica in Rome',
+            'at St Peter\'s Basilica in Rome', 'Saint Peter\'s', 'in St Peter\'s', 'in Saint Peter\'s', 'St Peter\'s in Rome'],
           explication: 'In the Basilica of Saint Peter, in Rome.',
-          pieges: [{ si: ['Constantinople', 'in Constantinople'], message: 'Constantinople, c\'est la capitale de l\'empereur d\'Orient. Charlemagne est couronné à Rome, dans la basilique Saint-Pierre.' }],
+          pieges: [
+            { si: ['Constantinople', 'in Constantinople'], message: 'Constantinople, c\'est la capitale de l\'empereur d\'Orient. Charlemagne est couronné à Rome, dans la basilique Saint-Pierre.' },
+            { si: ['basilique Saint-Pierre', 'la basilique Saint-Pierre', 'basilique Saint-Pierre de Rome'], resultat: 'presque', message: 'C\'est ça, mais en anglais : in the Basilica of Saint Peter, in Rome.' },
+          ],
         },
         {
-          id: 'h4-d-when', type: 'choix', consigne: DOC2, phrase: 'On which day was he crowned?',
+          id: 'h4-d-when', type: 'choix', consigne: DOC2, phrase: 'On which day was Charlemagne crowned?',
           options: ['On Christmas Day (the Nativity)', 'On Easter Day', 'On New Year\'s Day'],
           attendu: 'On Christmas Day (the Nativity)',
           explication: '"On the day of the Nativity of our Lord": Christmas Day, 800.',
@@ -705,9 +722,9 @@ export default {
           titreModele: 'An example',
           modele: 'This document is a biographical note on Pope Leo III, taken from the Liber Pontificalis, the Book of the Popes; it dates from 800 and its author is not named. Its theme is the imperial coronation of Charlemagne. On Christmas Day 800, Pope Leo III crowned Charles in the Basilica of Saint Peter in Rome, and the Romans acclaimed him as Augustus and emperor. It means that Charlemagne became the emperor of a new Western Roman Empire, allied with the Church.',
           criteres: [
-            { id: 'presentation', texte: 'La présentation : au moins trois des cinq éléments justes (nature : une notice biographique ; source : le Liber Pontificalis ; date : 800 ; auteur : non nommé ; thème : le couronnement impérial de Charlemagne)' },
+            { id: 'presentation', texte: 'La présentation : au moins trois des cinq éléments justes (nature : une notice biographique ; source : le Liber Pontificalis ; date : 800 ; auteur : non nommé, inconnu ou anonyme ; thème : le couronnement impérial de Charlemagne)' },
             { id: 'faits', texte: 'Par qui, où, quand : le pape Léon III, dans la basilique Saint-Pierre de Rome, en 800 (le jour de Noël)' },
-            { id: 'sens', texte: 'Le sens : Charlemagne devient empereur, un nouvel Empire romain d\'Occident, allié à l\'Église' },
+            { id: 'sens', texte: 'Le sens : Charlemagne devient empereur, à la tête d\'un nouvel Empire romain d\'Occident (l\'alliance avec l\'Église n\'est pas exigée)' },
           ],
         },
       ],
@@ -737,7 +754,7 @@ export default {
         {
           type: 'piege',
           lignes: [
-            '**a count** = un comte (pas un compte !) ; **a counsellor** = un conseiller (*councillor* en anglais américain : les deux sont justes).',
+            '**a count** = un comte (pas un compte !) ; **a counsellor** = un conseiller (*counselor* en anglais américain) ; *councillor*, un membre d\'un conseil, se prononce pareil.',
           ],
         },
       ],
@@ -746,7 +763,7 @@ export default {
         { id: 'h4-t-bishops', type: 'terme', fr: 'les évêques', attendu: 'bishops', accepte: ['the bishops', 'a bishop', 'bishop'] },
         { id: 'h4-t-counsellors', type: 'terme', fr: 'les conseillers', attendu: 'counsellors', accepte: ['counselors', 'councillors', 'councilors', 'counsellor', 'advisers', 'advisors', 'the counsellors'] },
         { id: 'h4-t-convert', type: 'terme', fr: 'convertir', attendu: 'convert', accepte: ['to convert', 'converted'] },
-        { id: 'h4-t-nobles', type: 'terme', fr: 'les nobles locaux, les seigneurs', attendu: 'local nobles', accepte: ['nobles', 'the local nobles', 'lords', 'local lords', 'noblemen'] },
+        { id: 'h4-t-nobles', type: 'terme', fr: 'les nobles locaux, les seigneurs', attendu: 'local nobles', accepte: ['nobles', 'the local nobles', 'lords', 'local lords', 'noblemen', 'local noblemen', 'nobility', 'the nobility'] },
         { id: 'h4-t-feudalism', type: 'terme', fr: 'la féodalité', attendu: 'feudalism', accepte: ['the feudal system', 'feudal system'] },
       ],
     },
@@ -762,7 +779,7 @@ export default {
           type: 'regle',
           titre: '3. The Carolingian Renaissance (800–814, according to your course)',
           lignes: [
-            'Charlemagne **conquers neighbouring lands** and **centralises power**: he names **local nobles** (such as **counts** and **bishops**) his **counsellors**, so they are under his **direct authority**.',
+            '**Conquests** of neighbouring lands, a **centralised** power: **local nobles** — **counts**, **bishops** — become his **counsellors**, under his **direct authority**.',
             'He develops **education** (for **young boys**) and makes **Latin** the empire\'s **official language**.',
             '**Christianity** is **imposed** as the official religion: the populations are **converted**.',
             'Thanks to this political and economic reorganisation, **productivity** and **trade** grow significantly.',
@@ -774,7 +791,7 @@ export default {
           lignes: [
             'After Charlemagne\'s death, his empire is **split among his grandsons**, who **cannot agree** on who should be his successor. (In fact, his son **Louis the Pious** reigned first; the grandsons divided the empire in **843**, at the **Treaty of Verdun**. Your course goes straight to the grandsons.)',
             'Power is **fragmented**: **local nobles** become **more and more powerful**.',
-            'Together with the spread of **slave labour**, this is the **basis of feudalism**.',
+            'Together with the spread of **slave labour** (your course; historians speak rather of **serfs**, peasants bound to the land), this is the **basis of feudalism**.',
           ],
         },
         {
@@ -787,7 +804,7 @@ export default {
       items: [
         {
           id: 'h4-r-dates', type: 'reponse', question: 'According to your course, what are the dates of the Carolingian Renaissance?',
-          attendu: '800-814', accepte: ['800–814', 'from 800 to 814', '800 to 814', 'between 800 and 814', '800 - 814'],
+          attendu: '800-814', accepte: ['800–814', 'from 800 to 814', '800 to 814', 'between 800 and 814', '800 - 814', 'from 800 until 814'],
           explication: '800–814, according to your course: from the coronation to Charlemagne\'s death.',
         },
         {
@@ -797,7 +814,7 @@ export default {
           explication: 'Counts and bishops, under his direct authority.',
         },
         {
-          id: 'h4-r-authority', type: 'choix', consigne: BLOC, phrase: 'Why did he make them his counsellors?',
+          id: 'h4-r-authority', type: 'choix', consigne: BLOC, phrase: 'Why did Charlemagne make local nobles his counsellors?',
           options: ['So that they were under his direct authority', 'So that they could choose the next emperor', 'So that they could leave the empire'],
           attendu: 'So that they were under his direct authority',
           explication: 'A centralised power: everyone answers to the emperor.',
@@ -821,7 +838,7 @@ export default {
           explication: 'Christianity became the official religion.',
         },
         {
-          id: 'h4-r-trade', type: 'choix', consigne: BLOC, phrase: 'Thanks to the political and economic reorganisation…',
+          id: 'h4-r-trade', type: 'choix', consigne: BLOC, phrase: 'Thanks to Charlemagne\'s political and economic reorganisation…',
           options: ['productivity and trade grew significantly', 'the empire became poorer', 'trade stopped completely'],
           attendu: 'productivity and trade grew significantly',
           explication: 'More production, more commercial activity.',
@@ -833,19 +850,19 @@ export default {
           explication: 'His grandsons divided it (at the Treaty of Verdun, in 843).',
         },
         {
-          id: 'h4-l-why', type: 'choix', consigne: BLOC, phrase: 'Why was the empire split?',
+          id: 'h4-l-why', type: 'choix', consigne: BLOC, phrase: 'Why was Charlemagne\'s empire split?',
           options: ['His grandsons could not agree on who should be his successor', 'The Pope ordered it', 'The barbarians conquered half of it'],
           attendu: 'His grandsons could not agree on who should be his successor',
           explication: 'No agreement on the succession: the empire was divided.',
         },
         {
-          id: 'h4-l-fragmentation', type: 'choix', consigne: BLOC, phrase: 'What did this situation produce?',
+          id: 'h4-l-fragmentation', type: 'choix', consigne: BLOC, phrase: 'What did the split of Charlemagne\'s empire produce?',
           options: ['A fragmentation of power: local nobles became more and more powerful', 'A stronger emperor than ever', 'A new capital in Constantinople'],
           attendu: 'A fragmentation of power: local nobles became more and more powerful',
           explication: 'Power passed from the emperor to the local nobles.',
         },
         {
-          id: 'h4-l-feudalism', type: 'reponse', question: 'Local nobles gaining more and more power, together with slave labour: this was the basis of…?',
+          id: 'h4-l-feudalism', type: 'reponse', question: 'According to your course, local nobles gaining more and more power, together with slave labour, was the basis of…?',
           attendu: 'feudalism', accepte: ['the feudal system', 'feudal system', 'the feudalism'],
           explication: 'Feudalism: the lords hold power locally.',
         },
@@ -868,7 +885,7 @@ export default {
             '**476**: the fall of Rome — the Merovingian dynasty begins (your course: 476–750).',
             '**750**: Pippin III the Short deposes the last Merovingian king (your course; historians say 751).',
             '**800**: Pope Leo III crowns Charlemagne emperor.',
-            '**814**: the end of the Carolingian Renaissance — Charlemagne\'s death.',
+            '**814**: Charlemagne\'s death — the end of the Carolingian Renaissance, according to your course.',
           ],
         },
       ],
@@ -881,12 +898,12 @@ export default {
             { texte: 'The fall of Rome: the Merovingian dynasty begins', date: '476' },
             { texte: 'Pippin III the Short deposes the last Merovingian king', date: '750' },
             { texte: 'Pope Leo III crowns Charlemagne emperor', date: '800' },
-            { texte: 'Charlemagne dies: the end of the Carolingian Renaissance', date: '814' },
+            { texte: 'Charlemagne dies: the end of the Carolingian Renaissance (your course)', date: '814' },
           ],
         },
         {
           id: 'h4-476', type: 'reponse', question: 'According to your course, in which year did the Merovingian dynasty begin, after the fall of Rome?',
-          attendu: '476', accepte: ['in 476', 'AD 476', '476 AD'],
+          attendu: '476', accepte: ['in 476', 'AD 476', '476 AD', 'in AD 476', 'in 476 AD'],
           explication: '476: the fall of Rome, the end of the Western Roman Empire.',
           pieges: [{ si: ['395', 'in 395'], message: '395, c\'est la division de l\'empire en deux. La chute de Rome : 476.' }],
         },
@@ -916,9 +933,9 @@ export default {
           indices: ['conquered', 'centralised', 'counts and bishops', 'counsellors', 'education', 'Latin', 'Christianity', 'grandsons', 'local nobles', 'feudalism'],
           consigne: 'En anglais, écris trois ou quatre phrases : comment Charlemagne gouverne, ce qu\'est la renaissance carolingienne (un exemple), et ce qui se passe après sa mort.',
           titreModele: 'An example',
-          modele: 'Charlemagne conquered neighbouring lands and centralised power: he named local nobles, such as counts and bishops, his counsellors, so they were under his direct authority. During the Carolingian Renaissance, he developed education for young boys, made Latin the official language and imposed Christianity. After his death, his empire was split among his grandsons, who could not agree on his successor. Local nobles became more and more powerful: this was the basis of feudalism.',
+          modele: 'Charlemagne made his empire bigger by conquering the lands around it, and he kept power in his own hands: counts and bishops became his counsellors and answered directly to him. During the Carolingian Renaissance, he developed education for young boys, made Latin the official language and imposed Christianity. When he died, his grandsons could not agree on who would succeed him, so the empire was divided between them. Local nobles became more and more powerful: this was the basis of feudalism.',
           criteres: [
-            { id: 'gouverner', texte: 'Le gouvernement : des conquêtes, un pouvoir centralisé, des comtes et des évêques conseillers sous son autorité directe' },
+            { id: 'gouverner', texte: 'Le gouvernement, au moins deux de ces points : des conquêtes, un pouvoir centralisé, des comtes et des évêques conseillers sous son autorité directe' },
             { id: 'renaissance', texte: 'Un exemple de la renaissance carolingienne : l\'éducation des jeunes garçons, le latin langue officielle, le christianisme imposé, ou plus de commerce' },
             { id: 'apres', texte: 'Après sa mort : l\'empire partagé entre ses petits-fils, et les nobles locaux de plus en plus puissants (la base de la féodalité)' },
           ],
@@ -953,7 +970,7 @@ export default {
     items: [
       {
         id: 'h4-qd-330', groupe: '330', type: 'reponse', question: 'In which year did Constantine move the capital to Byzantium, renamed Constantinople?',
-        attendu: '330', accepte: ['in 330', 'AD 330'],
+        attendu: '330', accepte: ['in 330', 'AD 330', '330 AD', 'in AD 330', 'in 330 AD'],
         explication: '330: Constantinople.',
         pieges: [{ si: ['395', 'in 395'], message: '395, c\'est la division de l\'empire. Constantinople : 330.' }],
       },
@@ -965,7 +982,7 @@ export default {
       },
       {
         id: 'h4-qd-395', groupe: '395', type: 'reponse', question: 'In which year was the Roman Empire split in two?',
-        attendu: '395', accepte: ['in 395', 'AD 395'],
+        attendu: '395', accepte: ['in 395', 'AD 395', '395 AD', 'in AD 395', 'in 395 AD'],
         explication: '395: the Western and the Eastern Roman Empires.',
         pieges: [{ si: ['330', 'in 330'], message: '330, c\'est Constantinople. La division : 395.' }],
       },
@@ -976,8 +993,8 @@ export default {
         explication: '395: the split, West and East.',
       },
       {
-        id: 'h4-qd-476', groupe: '476', type: 'reponse', question: 'In which year did Rome fall, according to your course (the beginning of the Merovingian dynasty)?',
-        attendu: '476', accepte: ['in 476', 'AD 476'],
+        id: 'h4-qd-476', groupe: '476', type: 'reponse', question: 'In which year did Rome fall? (Your course makes the Merovingian dynasty begin then.)',
+        attendu: '476', accepte: ['in 476', 'AD 476', '476 AD', 'in AD 476', 'in 476 AD'],
         explication: '476: the fall of Rome.',
       },
       {
@@ -988,7 +1005,7 @@ export default {
       },
       {
         id: 'h4-qd-750', groupe: '750', type: 'reponse', question: 'According to your course, in which year did Pippin III the Short depose the last Merovingian king?',
-        attendu: '750', accepte: ['in 750', 'AD 750'],
+        attendu: '750', accepte: ['in 750', 'AD 750', '750 AD', 'in AD 750', 'in 750 AD'],
         explication: '750 according to your course (historians say 751).',
         pieges: [{ si: ['751', 'in 751'], resultat: 'presque', message: 'Les historiens disent 751, mais ton cours dit 750 : au contrôle, écris 750.' }],
       },
@@ -1000,7 +1017,7 @@ export default {
       },
       {
         id: 'h4-qd-800', groupe: '800', type: 'reponse', question: 'In which year did Pope Leo III crown Charlemagne emperor?',
-        attendu: '800', accepte: ['in 800', 'AD 800', 'Christmas 800'],
+        attendu: '800', accepte: ['in 800', 'AD 800', 'Christmas 800', '800 AD', 'in AD 800', 'in 800 AD', 'Christmas Day 800', 'on Christmas Day 800', '25 December 800', 'on 25 December 800', 'December 25, 800'],
         explication: '800, on Christmas Day.',
         pieges: [{ si: ['814', 'in 814'], message: '814, c\'est la mort de Charlemagne. Le couronnement : 800.' }],
       },
@@ -1011,15 +1028,15 @@ export default {
         explication: '800: the imperial coronation, in Rome.',
       },
       {
-        id: 'h4-qd-814', groupe: '814', type: 'reponse', question: 'In which year did the Carolingian Renaissance end, with Charlemagne\'s death?',
-        attendu: '814', accepte: ['in 814', 'AD 814'],
+        id: 'h4-qd-814', groupe: '814', type: 'reponse', question: 'In which year did Charlemagne die? (Your course ends the Carolingian Renaissance then.)',
+        attendu: '814', accepte: ['in 814', 'AD 814', '814 AD', 'in AD 814', 'in 814 AD'],
         explication: '814: Charlemagne dies.',
         pieges: [{ si: ['800', 'in 800'], message: '800, c\'est le couronnement. La mort de Charlemagne : 814.' }],
       },
       {
         id: 'h4-qd-814-quoi', groupe: '814', type: 'choix', consigne: 'Que s\'est-il passé ?', phrase: '814',
-        options: ['Charlemagne dies: the end of the Carolingian Renaissance', 'Pope Leo III crowns Charlemagne', 'The Roman Empire is split in two'],
-        attendu: 'Charlemagne dies: the end of the Carolingian Renaissance',
+        options: ['Charlemagne dies (the end of the Carolingian Renaissance, according to your course)', 'Pope Leo III crowns Charlemagne', 'The Roman Empire is split in two'],
+        attendu: 'Charlemagne dies (the end of the Carolingian Renaissance, according to your course)',
         explication: '814: the death of Charlemagne.',
       },
     ],

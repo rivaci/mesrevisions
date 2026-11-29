@@ -103,6 +103,12 @@ Deux écarts du cours, suivis (*according to your course*) :
   [traité de Verdun (843)](https://www.britannica.com/event/Treaty-of-Verdun).
   La fiche le dit, aucune question n'en dépend.
 
+Trois raccourcis du cours, que les historiens nuanceraient, sont gardés avec
+*according to your course* : le trône d'Occident « à Rome » en 395 (la cour
+est alors à Milan, puis à Ravenne), la renaissance carolingienne qui s'arrête
+en 814, et le *slave labour* à la base de la féodalité (on parle plutôt de
+serfs, ce que la fiche signale).
+
 La carte et le texte du couronnement sont décrits, pas reproduits.
 
 ## Ce qui change par rapport à l'histoire SI d'Evan

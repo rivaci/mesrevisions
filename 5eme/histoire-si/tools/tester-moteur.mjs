@@ -238,8 +238,17 @@ verifier('un paragraphe arrivé d\'un coup, si', saisieSuspecte('', 'In 1328, Ch
     && juge4('Leo 3rd', 'h4-leo').resultat === 'juste' && juge4('Pope Leo', 'h4-leo').resultat === 'juste' && juge4('Leo II', 'h4-leo').resultat === 'faux');
   verifier('ch. 4 : Clovis juste ; Charlemagne et Pippin expliqués', juge4('Clovis', 'h4-clovis').resultat === 'juste'
     && juge4('Charlemagne', 'h4-clovis').raison === 'piege' && juge4('Pippin', 'h4-clovis').raison === 'piege');
-  verifier('ch. 4 : Istanbul presque ; Rome juste pour le lieu du couronnement ; Constantinople expliqué',
-    juge4('Istanbul', 'h4-renamed').resultat === 'presque' && juge4('in Rome', 'h4-d-where').resultat === 'juste' && juge4('Constantinople', 'h4-d-where').raison === 'piege');
+  verifier('ch. 4 : Istanbul faux, expliqué ; Rome juste pour le lieu du couronnement ; Constantinople expliqué',
+    juge4('Istanbul', 'h4-renamed').resultat === 'faux' && juge4('Istanbul', 'h4-renamed').raison === 'piege'
+    && juge4('in Rome', 'h4-d-where').resultat === 'juste' && juge4('Constantinople', 'h4-d-where').raison === 'piege');
+  verifier('ch. 4 : « 800 AD », « in 750 AD », « Christmas Day 800 » justes', juge4('800 AD', 'h4-qd-800').resultat === 'juste'
+    && juge4('in 750 AD', 'h4-750').resultat === 'juste' && juge4('Christmas Day 800', 'h4-800').resultat === 'juste' && juge4('413 AD', 'h4-c-413').resultat === 'juste');
+  verifier('ch. 4 : « St Peter\'s Basilica, Rome » juste ; « basilique Saint-Pierre » presque, en français', juge4('St Peter\'s Basilica, Rome', 'h4-d-where').resultat === 'juste'
+    && juge4('basilique Saint-Pierre', 'h4-d-where').resultat === 'presque');
+  verifier('ch. 4 : les fautes d\'orthographe sont « presque », plus acceptées (dinasty, basilius)', juge4('dinasty', 'h4-t-dynasty').resultat === 'presque'
+    && juge4('basilius', 'h4-basileus').resultat === 'presque');
+  verifier('ch. 4 : chaque question se comprend seule (ni « him » ni « this situation » en tête)',
+    ['h4-leo', 'h4-r-authority', 'h4-l-fragmentation', 'h4-l-why', 'h4-d-when'].every((id) => !/\b(him|he|them|this situation)\b/.test(de4(id).question ?? de4(id).phrase)));
   verifier('ch. 4 : theocracy et despotic se confondent, expliqué dans les deux sens', juge4('despotic', 'h4-theocracy').raison === 'piege' && juge4('theocracy', 'h4-despotic').raison === 'piege');
 
   const chrono = de4('h4-chrono').evenements.map((e) => Number(e.date));
