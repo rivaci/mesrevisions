@@ -72,6 +72,39 @@ C'est le premier chapitre avec des nombres décimaux (2.5 billion) : la
 normalisation ôtant le point, le moteur compare désormais les groupes de
 chiffres, et « 25 billion » n'est plus une coquille de « 2.5 billion ».
 
+## Le chapitre 4 : « Heirs of the Roman Empire »
+
+*The Carolingian and the Byzantine Empires* (au programme français : Byzance
+et l'Europe carolingienne), d'après les quatre pages du cahier d'Antonin : le
+cours, la fiche d'exercices (Doc 1, la carte de Constantinople ; Doc 2, le
+récit du couronnement de Charlemagne) et la méthode pour présenter un
+document. Il n'y a pas d'autre carte ni d'autre étude de cas. La liste de
+révision du professeur demande de présenter un document, d'expliquer avec le
+vocabulaire et des exemples, de lire une carte et de connaître les
+définitions : chaque document a son étape, et chaque séance son écrit.
+
+| Séance | Étapes | Durée |
+|---|---|---|
+| 1 · *The Byzantine Empire* | Key words · From Rome to Constantinople · The political power (*theocracy*, *despotic*, *basileus*) · Doc 1 : la carte · Write: *Constantinople* | ~19 min |
+| 2 · *From the Franks to Charlemagne* | Key words · The Merovingians and Charlemagne · Doc 2 : présenter un document · Write: *present Doc 2* | ~16 min |
+| 3 · *The Carolingian Renaissance, and after* | Key words · The Carolingian Renaissance and the local powers · Chronology · Write: *Charlemagne's empire* | ~13 min |
+| Contrôle blanc | 20 questions, sans indice | ~8 min |
+
+Le quiz des dates (330, 395, 476, 750, 800, 814) est hors séances, comme au
+chapitre 2.
+
+Deux écarts du cours, suivis (*according to your course*) :
+
+- la dynastie mérovingienne s'arrête en **750** ; les historiens disent
+  [751](https://www.britannica.com/biography/Pippin-III), qui vaut « presque »
+  avec l'explication ;
+- l'empire est partagé entre les petits-fils « après la mort de Charlemagne » ;
+  c'est en fait après celle de son fils Louis le Pieux, au
+  [traité de Verdun (843)](https://www.britannica.com/event/Treaty-of-Verdun).
+  La fiche le dit, aucune question n'en dépend.
+
+La carte et le texte du couronnement sont décrits, pas reproduits.
+
 ## Ce qui change par rapport à l'histoire SI d'Evan
 
 - **Les numéros de rois comptent comme des dates** : aucune tolérance.

@@ -4,8 +4,9 @@
 
 import ch02 from './ch02-late-middle-ages.js';
 import ch03 from './ch03-population.js';
+import ch04 from './ch04-heirs-of-rome.js';
 
-export const CHAPITRES = [ch02, ch03];
+export const CHAPITRES = [ch02, ch03, ch04];
 
 export const chapitreParId = (id) => CHAPITRES.find((c) => c.id === id);
 
