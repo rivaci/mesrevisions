@@ -84,7 +84,11 @@ verifier('« perplexed » pour peevish, et l\'inverse : expliqué', piege('perpl
 verifier('« believe » pour deceive : faux, expliqué', piege('believe', 'co-t-deceive') && jugé('believe', 'co-t-deceive').resultat === 'faux');
 verifier('« luncheon » pour knacker : faux, expliqué', piege('luncheon', 'fe-t-knacker') && jugé('luncheon', 'fe-t-knacker').resultat === 'faux');
 verifier('« cavern » pour tavern : faux, expliqué — pas « presque » pour une lettre', piege('cavern', 'fe-t-tavern') && jugé('cavern', 'fe-t-tavern').resultat === 'faux');
-verifier('« blotched » pour blotted out : presque, expliqué', piege('blotched', 'so-t-blotted-out') && jugé('blotched', 'so-t-blotted-out').resultat === 'presque');
+verifier('« blotched » pour blotted out : faux, expliqué — un autre mot, comme cavern', piege('blotched', 'so-t-blotted-out') && jugé('blotched', 'so-t-blotted-out').resultat === 'faux');
+verifier('« delude », le mot de L\'Internationale, est juste pour deceive', jugé('delude', 'co-t-deceive').resultat === 'juste' && jugé('deluded', 'co-t-deceive').resultat === 'juste');
+verifier('les formes en -s et -ing (meddling, lingers, shirking, counts on)', ['meddling:co-t-meddle', 'lingers:tr-t-linger', 'shirking:tr-t-shirk', 'counts on:co-t-count-on', 'reaps:fe-t-reap']
+  .every((x) => { const [m, id] = x.split(':'); return jugé(m, id).resultat === 'juste'; }));
+verifier('sombre et dismal : presque dans les deux sens, expliqué', piege('dismal', 'so-t-sombre') && piege('sombre', 'so-t-dismal') && jugé('somber', 'so-t-dismal').resultat === 'presque');
 verifier('les QCM corrigent la feuille (shrewd, perplexed, shirker, linger, sheer)',
   item('ca-c-shrewd').attendu === 'clever and hard to fool' && item('es-c-perplexed').attendu === 'confused'
   && item('tr-c-shirker').attendu === 'avoids work' && item('tr-c-linger').attendu === 'stayed for a long time'

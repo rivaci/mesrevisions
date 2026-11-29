@@ -50,8 +50,10 @@ reconnues et expliquées.
   après *shrewd*), *perplexed* « annoyed », *shudder* « covered in unwanted
   plants » (c'est *overgrown*), *linger* « let go of ».
 - **Des mots mal recopiés** : *Cavern* pour **tavern**, *Believe* pour
-  **deceive**, *Luncheon* pour **knacker**, *Blotched* pour **blotted out**
-  (dans *Mother*, la journée est « effacée »).
+  **deceive** (ou **delude**, son synonyme, qui figure dans la version
+  américaine de *L'Internationale* : les deux sont justes), *Luncheon* pour
+  **knacker**, *Blotched* pour **blotted out** (dans *Mother*, la journée est
+  « effacée »).
 - **Trois mots laissés de côté**, faute de sens connu qui corresponde et
   absents des trois textes : *Rater* (to hurry), *Mole-begotten* (very busy),
   *Razor* (somebody with a lot of energy). À ajouter si la feuille du

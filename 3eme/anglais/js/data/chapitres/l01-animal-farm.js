@@ -103,7 +103,7 @@ const caractere = [
   },
   {
     id: 'ca-c-condescending', type: 'choix', consigne: MOT,
-    phrase: 'In chapter 3, Squealer explains things to the other animals as if they were too slow to understand. He is ___.',
+    phrase: 'She explains everything to me very slowly, as if I were a small child. She is ___.',
     options: ['condescending', 'tractable', 'belligerent'], attendu: 'condescending',
     explication: 'Condescending = qui parle aux autres de haut, comme s\'ils étaient moins intelligents.',
   },
@@ -117,12 +117,12 @@ const caractere = [
 
 const relations = [
   mot('co-t-count-on', 'count on', '(phrasal verb) to depend on someone, to be sure that they will do something', 'compter sur', {
-    src: AF(3), accepte: ['count upon', 'counted on'],
+    src: AF(3), accepte: ['count upon', 'counted on', 'counts on', 'counting on'],
   }),
   mot('co-t-deceive', 'deceive', '(verb) to trick someone into believing something that is not true', 'tromper, duper', {
-    accepte: ['deceived'],
+    accepte: ['deceived', 'deceives', 'deceiving', 'delude', 'deluded', 'deludes'],
     pieges: [
-      { si: 'believe', message: 'La feuille dit « Believe » : believe = croire. Faire croire quelque chose de faux : deceive.' },
+      { si: 'believe', message: 'La feuille dit « Believe » : believe = croire. Faire croire quelque chose de faux : deceive (ou delude, le mot de L\'Internationale).' },
       { si: ['decieve', 'decieved'], resultat: 'presque', message: 'Après un c, c\'est « ei » : deceive.' },
     ],
   }),
@@ -136,7 +136,7 @@ const relations = [
     pieges: [{ si: 'enmity', message: 'Enmity = hatred between enemies. The wish to hurt someone, bad intentions: malice.' }],
   }),
   mot('co-t-prejudice', 'prejudice', '(noun) an unfair opinion about someone, formed before you know them', 'un préjugé (pas un « préjudice »)'),
-  mot('co-t-meddle', 'meddle', '(verb) to interfere in things that are not your business', 'se mêler de ce qui ne nous regarde pas'),
+  mot('co-t-meddle', 'meddle', '(verb) to interfere in things that are not your business', 'se mêler de ce qui ne nous regarde pas', { accepte: ['meddled', 'meddles', 'meddling'] }),
   mot('co-t-commiseration', 'commiseration', '(noun) sympathy for someone who is unhappy or unlucky', 'la compassion', {
     src: MOTHER,
     pieges: [{ si: 'commisseration', resultat: 'presque', message: 'Un seul s : commiseration (la feuille en met deux).' }],
@@ -198,7 +198,7 @@ const voix = [
       { si: 'shrill', message: 'Shrill = very high and sharp. Rough and damaged: hoarse.' },
     ],
   }),
-  mot('vo-t-shudder', 'shudder', '(verb) to shake suddenly, because of fear, cold or disgust', 'frissonner, frémir', { accepte: ['shuddered'] }),
+  mot('vo-t-shudder', 'shudder', '(verb) to shake suddenly, because of fear, cold or disgust', 'frissonner, frémir', { accepte: ['shuddered', 'shudders', 'shuddering'] }),
   {
     id: 'vo-c-shrill', type: 'choix', consigne: MOT,
     phrase: 'In chapter 2, Squealer, the brilliant talker, has a ___ voice: high and sharp.',
@@ -272,16 +272,20 @@ const esprit = [
 ];
 
 const grisaille = [
-  mot('so-t-sombre', 'sombre', '(adj.) dark and gloomy; serious and sad', 'sombre, morne', {
+  mot('so-t-sombre', 'sombre', '(adj.) dark in colour and serious-looking, like the black factory chimneys', 'sombre, grave', {
     src: `${MOTHER} (écrit somber)`, accepte: ['somber'],
+    pieges: [{ si: 'dismal', resultat: 'presque', message: 'Dismal est proche (déprimant, sans espoir). Sombre et grave, de couleur sombre : sombre.' }],
   }),
-  mot('so-t-dismal', 'dismal', '(adj.) sad and depressing, without hope', 'lugubre, morne', { src: MOTHER }),
+  mot('so-t-dismal', 'dismal', '(adj.) depressing and without hope, like a dull, dreary life', 'lugubre, morne', {
+    src: MOTHER,
+    pieges: [{ si: ['sombre', 'somber'], resultat: 'presque', message: 'Sombre est proche (sombre, grave). Déprimant, sans espoir : dismal.' }],
+  }),
   mot('so-t-wretched', 'wretched', '(adj.) very unhappy, miserable and suffering', 'misérable, malheureux', { src: INTER }),
   mot('so-t-stale', 'stale', '(adj.) no longer fresh (bread, air); boring because always the same', 'rassis ; usé, rebattu'),
   mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or smoke', 'crasseux, noirci', { src: MOTHER }),
   mot('so-t-blotted-out', 'blotted out', '(phrasal verb, past) erased, hidden so completely that it can no longer be seen', 'effacé', {
-    src: MOTHER, accepte: ['blot out', 'blotted'],
-    pieges: [{ si: ['blotched', 'blotch'], resultat: 'presque', message: 'La feuille dit « Blotched » (couvert de taches). Dans Mother, la journée est « blotted out » : effacée.' }],
+    src: MOTHER, accepte: ['blot out', 'blots out'],
+    pieges: [{ si: ['blotched', 'blotch'], message: 'La feuille dit « Blotched » : c\'est un autre mot (couvert de taches). Dans Mother, la journée est « blotted out » : effacée.' }],
   }),
   mot('so-t-overgrown', 'overgrown', '(adj.) covered with plants that have grown wild', 'envahi par la végétation', {
     src: AF(4),
@@ -321,7 +325,7 @@ const travail = [
     pieges: [{ si: 'idol', resultat: 'presque', message: 'An idol = une idole. Ne rien faire : idle.' }],
   }),
   mot('tr-t-shirk', 'shirk', '(verb) to avoid work or a duty that you should do', 'se dérober (à une tâche), tirer au flanc', {
-    src: `${AF(3)} ; ${INTER}`, accepte: ['shirked', 'shirks'],
+    src: `${AF(3)} ; ${INTER}`, accepte: ['shirked', 'shirks', 'shirking'],
     pieges: [{ si: 'shirker', resultat: 'presque', message: 'Shirker, c\'est la personne. Le verbe : to shirk.' }],
   }),
   mot('tr-t-shirker', 'shirker', '(noun) a person who avoids work or duty', 'un tire-au-flanc', {
@@ -333,8 +337,8 @@ const travail = [
     pieges: [{ si: 'languid', resultat: 'presque', message: 'Languid est l\'adjectif. Le mot de la liste est l\'adverbe : languidly.' }],
   }),
   mot('tr-t-vigour', 'vigour', '(noun) strength and energy', 'la vigueur', { src: `${MOTHER} (écrit vigor)`, accepte: ['vigor'] }),
-  mot('tr-t-hasten', 'hasten', '(verb) to hurry, to go or to act quickly', 'se hâter, se presser', { src: MOTHER, accepte: ['hastened'] }),
-  mot('tr-t-linger', 'linger', '(verb) to stay somewhere longer than needed; to be slow to leave or to disappear', 's\'attarder ; persister', { accepte: ['lingered'] }),
+  mot('tr-t-hasten', 'hasten', '(verb) to hurry, to go or to act quickly', 'se hâter, se presser', { src: MOTHER, accepte: ['hastened', 'hastens', 'hastening'] }),
+  mot('tr-t-linger', 'linger', '(verb) to stay somewhere longer than needed; to be slow to leave or to disappear', 's\'attarder ; persister', { accepte: ['lingered', 'lingers', 'lingering'] }),
   mot('tr-t-burden', 'burden', '(noun) a heavy load; something difficult that you have to carry or deal with', 'le fardeau', { src: MOTHER }),
   mot('tr-t-naught', 'naught', '(noun, old) nothing, zero', 'rien, le néant', { src: INTER, accepte: ['nought'] }),
   mot('tr-t-foreman', 'foreman', '(noun) the person in charge of a group of workers', 'le contremaître', { src: MOTHER }),
@@ -389,20 +393,20 @@ const ferme = [
     src: AF(3),
     pieges: [{ si: 'reap', message: 'Reap est le verbe : couper et ramasser. Le nom, la moisson : harvest.' }],
   }),
-  mot('fe-t-reap', 'reap', '(verb) to cut and collect a crop such as wheat', 'moissonner, récolter', {
-    accepte: ['reaped'],
-    pieges: [{ si: 'harvest', resultat: 'presque', message: 'To harvest se dit aussi. Le mot de la liste pour couper et ramasser : reap.' }],
+  mot('fe-t-reap', 'reap', '(verb) to cut and collect a crop; also, to get the results of what you did — as in "you … what you sow"', 'moissonner, récolter', {
+    accepte: ['reaped', 'reaps', 'reaping'],
+    pieges: [{ si: 'harvest', resultat: 'presque', message: 'To harvest se dit aussi pour les récoltes. Le mot de la liste, celui de « you … what you sow » : reap.' }],
   }),
   mot('fe-t-knacker', 'knacker', '(noun) a person who buys old or injured horses and kills them for their meat, bones and skin', 'l\'équarrisseur', {
     src: AF(1),
     pieges: [{ si: 'luncheon', message: 'La feuille dit « Luncheon » : a luncheon = un déjeuner ! L\'homme qui achète les vieux chevaux pour les abattre : the knacker.' }],
   }),
   mot('fe-t-goad', 'goad', '(verb) to push an animal on with a pointed stick; to push someone into acting', 'aiguillonner ; pousser à', {
-    src: MOTHER, accepte: ['goaded', 'goading'],
+    src: MOTHER, accepte: ['goaded', 'goading', 'goads'],
     pieges: [{ si: 'lash', message: 'Lash = hit with a whip. With a pointed stick, to push forward: goad.' }],
   }),
   mot('fe-t-lash', 'lash', '(verb) to hit hard with a whip', 'fouetter, cingler', {
-    src: `${AF(2)} ; ${AF(4)} ; ${MOTHER}`, accepte: ['lashed'],
+    src: `${AF(2)} ; ${AF(4)} ; ${MOTHER}`, accepte: ['lashed', 'lashes', 'lashing'],
     pieges: [{ si: 'goad', message: 'Goad = push with a pointed stick. With a whip: lash.' }],
   }),
   mot('fe-t-tavern', 'tavern', '(noun, old) a pub, a place where people go to drink', 'la taverne, le cabaret', {
@@ -424,7 +428,7 @@ const ferme = [
   {
     id: 'fe-c-harness', type: 'choix', consigne: MOT,
     phrase: 'In chapter 3, Boxer and Clover ___ themselves to the horse-rake — with no bits or reins any more.',
-    options: ['harness', 'lash', 'reap'], attendu: 'harness',
+    options: ['harness', 'shudder', 'reap'], attendu: 'harness',
     explication: 'Harness = le harnais ; to harness = atteler.',
   },
   {
@@ -468,7 +472,7 @@ export default {
     + 'sur Animal Farm (chapitres 1 à 4 seulement), The Internationale et le chapitre 1 de Mother (Gorki). La liste et le sens '
     + 'attendu : tractable (easy to control), stern (severe), shrewd (clever, hard to fool), peevish (irritable, complaining), '
     + 'complacent (too pleased with oneself to see a problem), condescending (talking down to people), belligerent (eager to '
-    + 'fight or argue), count on (depend on), deceive (make someone believe something false), treacherous (disloyal), enmity '
+    + 'fight or argue), count on (depend on), deceive (make someone believe something false ; delude, synonyme, est juste aussi),treacherous (disloyal), enmity '
     + '(hatred between enemies), malice (wish to hurt), prejudice (unfair opinion formed in advance), meddle (interfere), '
     + 'commiseration (sympathy), bellowed (shouted loudly), shrill (high-pitched, unpleasant), hoarse (rough, damaged voice), '
     + 'shudder (shake with fear, cold or disgust), perceived (noticed, understood), perplexed (confused), incredulously (not '
@@ -530,7 +534,7 @@ export default {
         {
           type: 'piege',
           lignes: [
-            'La feuille dit « **Believe** : trick someone into believing something that isn\'t true ». Le mot est **deceive** (tromper) ; *believe*, c\'est croire.',
+            'La feuille dit « **Believe** : trick someone into believing something that isn\'t true ». Le mot est **deceive** (tromper) — ou **delude**, qui veut dire la même chose et figure dans L\'Internationale ; *believe*, c\'est croire.',
             'Deux faux amis : **malice** = la méchanceté (pas l\'espièglerie) ; **prejudice** = un préjugé (pas un préjudice).',
             '**enmity** est entre deux ennemis ; **malice** est l\'envie de faire du mal.',
             '**commiseration** prend un seul s.',
@@ -648,7 +652,7 @@ export default {
           indices: ['the milk that disappears (ch. 2)', 'the cold factory morning', 'the animals under Jones', 'confused', 'shake with fear or cold', 'miserable'],
           consigne: ECRIRE,
           titreModele: MODELE,
-          modele: 'The animals are perplexed when the milk disappears: they do not understand where it has gone. In Mother, the workers shudder with cold as they walk to the factory in the dark. Under Mr Jones, the animals are hungry, tired and wretched.',
+          modele: 'The animals are perplexed when the milk disappears: they do not understand where it has gone. I shudder when I imagine the cold, dark factory in Mother. Under Mr Jones, the animals are hungry, tired and wretched.',
           criteres: [
             { id: 'perplexed', texte: 'perplexed, employé avec son sens (perplexe, qui ne comprend pas), dans une phrase qui le montre' },
             { id: 'shudder', texte: 'shudder, employé avec son sens (frissonner de peur, de froid ou de dégoût), dans une phrase qui le montre' },
@@ -690,7 +694,7 @@ export default {
           lignes: [
             'Deux mots mal recopiés sur la feuille : « **Cavern** : pub / bar » est **tavern** (a cavern = une grotte) ; « **Luncheon** : a person who buys or injures animals to kill them » est **knacker** (a luncheon = un déjeuner).',
             '**goad** : avec un bâton pointu ; **lash** : avec un fouet.',
-            '**harvest** est la moisson (le nom) ; **reap**, moissonner (le verbe).',
+            '**harvest** : la moisson (et aussi moissonner) ; **reap** : moissonner, récolter — *you reap what you sow*, on récolte ce qu\'on a semé.',
           ],
         },
       ],
@@ -715,7 +719,7 @@ export default {
       items: [
         {
           id: 'l3-w-phrases', type: 'decrire', sujet: 'Trois phrases avec shirker, linger et burden', emoji: '✍️',
-          indices: ['Mollie (ch. 3)', 'Boxer, as strong as three horses', 'the workers in Mother', 'avoids work', 'stay longer', 'a heavy load'],
+          indices: ['Mollie (ch. 3)', 'Boxer, who works like three horses (ch. 3)', 'the workers in Mother', 'avoids work', 'stay longer', 'a heavy load'],
           consigne: ECRIRE,
           titreModele: MODELE,
           modele: 'Mollie is a shirker: she arrives late and leaves work early with an excuse. After the test, we lingered in the classroom to compare our answers. Boxer carries the heaviest burden on the farm: he does the work of three horses.',
