@@ -282,9 +282,9 @@ const grisaille = [
   }),
   mot('so-t-wretched', 'wretched', '(adj.) very unhappy, miserable and suffering', 'misérable, malheureux', { src: INTER }),
   mot('so-t-stale', 'stale', '(adj.) no longer fresh (bread, air); boring because always the same', 'rassis ; usé, rebattu'),
-  mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or smoke', 'crasseux, noirci', { src: MOTHER }),
-  mot('so-t-blotted-out', 'blotted out', '(phrasal verb, past) erased, hidden so completely that it can no longer be seen', 'effacé', {
-    src: MOTHER, accepte: ['blot out', 'blots out'],
+  mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or grime', 'crasseux, noirci', { src: MOTHER }),
+  mot('so-t-blotted-out', 'blotted', '(adj. / verb) covered, stained or hidden from view by marks, ink or darkness — in Mother, the day is "… out"', 'taché, caché ; effacé (blotted out)', {
+    src: MOTHER, accepte: ['blotted out', 'blot', 'blot out', 'blots out'],
     pieges: [{ si: ['blotched', 'blotch'], message: 'La feuille dit « Blotched » : c\'est un autre mot (couvert de taches). Dans Mother, la journée est « blotted out » : effacée.' }],
   }),
   mot('so-t-overgrown', 'overgrown', '(adj.) covered with plants that have grown wild', 'envahi par la végétation', {
@@ -322,7 +322,10 @@ const grisaille = [
 const travail = [
   mot('tr-t-idle', 'idle', '(adj.) doing nothing, not working; lazy', 'oisif, désœuvré, paresseux', {
     src: AF(2),
-    pieges: [{ si: 'idol', resultat: 'presque', message: 'An idol = une idole. Ne rien faire : idle.' }],
+    pieges: [
+      { si: 'idol', resultat: 'presque', message: 'An idol = une idole. Ne rien faire : idle.' },
+      { si: 'idly', resultat: 'presque', message: 'Idly (liste 2) est l\'adverbe. Le mot demandé est l\'adjectif : idle.' },
+    ],
   }),
   mot('tr-t-shirk', 'shirk', '(verb) to avoid work or a duty that you should do', 'se dérober (à une tâche), tirer au flanc', {
     src: `${AF(3)} ; ${INTER}`, accepte: ['shirked', 'shirks', 'shirking'],
@@ -478,7 +481,7 @@ export default {
     + 'shudder (shake with fear, cold or disgust), perceived (noticed, understood), perplexed (confused), incredulously (not '
     + 'believing), apprehension (fear that something bad will happen), thrall (being completely controlled: in thrall), sheer '
     + '(complete, pure), sombre (dark, gloomy), dismal (depressing), wretched (miserable), stale (not fresh; boring), begrimed '
-    + '(covered in dirt), blotted out (erased), overgrown (covered in wild plants), idle (doing nothing), shirk (avoid work), '
+    + '(covered in dirt), blotted (covered, stained or hidden ; blotted out = erased), overgrown (covered in wild plants), idle (doing nothing), shirk (avoid work), '
     + 'shirker (person who avoids work), languidly (without energy), vigour (energy), hasten (hurry), linger (stay longer, be '
     + 'slow to go), burden (heavy load), naught (nothing), foreman (person in charge of workers), paddock (small field for '
     + 'horses), harness (straps on a horse), harvest (gathering crops), reap (cut and collect crops), knacker (buys old horses '
@@ -518,6 +521,7 @@ export default {
             '**shrewd** = malin, perspicace — pas « always involved in conflicts » comme sur la feuille. Au chapitre 4, Orwell dit de Frederick qu\'il est *shrewd* et qu\'il est toujours en procès : deux informations différentes.',
             '**belligerent** = prêt à se battre ou à se disputer — pas « talks very loudly ». Parler très fort, c\'est *bellow*.',
             '**stern** (sévère) et **shrewd** (malin) n\'ont rien à voir, malgré leurs débuts qui se ressemblent.',
+            'Le glossaire écrit *tractible* : l\'orthographe standard est **tractable**.',
           ],
         },
       ],
@@ -623,7 +627,7 @@ export default {
         {
           type: 'piege',
           lignes: [
-            'La feuille dit « **Blotched** : made unrecognisable ». Dans Mother, la journée est **blotted out** : effacée. *Blotched*, c\'est couvert de taches.',
+            'La feuille dit « **Blotched** : made unrecognisable ». Le glossaire dit **blotted** : couvert, taché ou caché — dans Mother, la journée est *blotted out*, effacée. *Blotched*, c\'est couvert de taches.',
             '**sombre** s\'écrit *somber* en anglais américain, comme dans la traduction de Mother. Les deux sont justes.',
           ],
         },

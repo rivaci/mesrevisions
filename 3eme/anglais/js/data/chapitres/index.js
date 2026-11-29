@@ -2,8 +2,9 @@
 // Une liste s'ajoute ici avant chaque contrôle.
 
 import l01 from './l01-animal-farm.js';
+import l02 from './l02-glossaire.js';
 
-export const CHAPITRES = [l01];
+export const CHAPITRES = [l01, l02];
 
 export const chapitreParId = (id) => CHAPITRES.find((c) => c.id === id);
 

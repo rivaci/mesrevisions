@@ -81,6 +81,38 @@ commune [`commun/merlin.html`](../../commun/merlin.html), par le lien en bas
 de l'accueil ; sans clé, Evan compare avec l'exemple. Le copier-coller est
 refusé.
 
+## Liste 2 · le glossaire, 45 mots de plus
+
+Pour le même contrôle, Denis a transmis un glossaire imprimé d'environ 80 mots
+(mot, nature, définition). Une trentaine sont déjà dans la liste 1 ; la liste
+2 reprend les 45 autres, avec les définitions du glossaire, que le contrôle
+reprendra sans doute.
+
+| Séance | Étape | Les mots | Durée |
+|---|---|---|---|
+| 1 · Animal Farm | The animals | mare, foal, sows, hens, brood, tusks, stout | 4 min |
+| | In the barn | ensconced, perch, rafters, nestled, fluttering, trodden, lurched, pellets, orchard | 5 min |
+| | Use them! | ensconced, nestled, lurched | 3 min |
+| 2 · Characters and the song | Characters | benevolent, cynical, seldom, falter, leisure, drive a hard bargain, confinements, spur | 5 min |
+| | The Internationale | condemnation, disgorge, drain someone's blood, plundered, restitution, languish, toil | 4 min |
+| | Use them! | benevolent, cynical, toil | 3 min |
+| 3 · Mother | Sights and sounds | atmosphere, suburb, whir, snort, illumining, radiating, scores | 4 min |
+| | The workers' life | staid, duly, idly, stiff, respite, gladness, wearisome | 4 min |
+| | Use them! | staid, respite, wearisome | 3 min |
+| Contrôle blanc | | 18 questions, sans indice | 8 min |
+
+Chaque mot vient d'un des trois textes (vérifié) : *Animal Farm* chapitres 1
+à 4, le chapitre 1 de *Mother*, *L'Internationale*. Le glossaire a ses
+coquilles : *weirsome* est **wearisome** (« presque »), *tractible* est
+**tractable** (« presque », dans la liste 1). Orwell écrit *tushes* pour
+**tusks** : les deux sont justes. La liste 1 prend du glossaire le mot
+**blotted** (couvert, taché, caché), *blotted out* restant juste.
+
+Les mots proches d'une liste à l'autre se reconnaissent et s'expliquent :
+*idle* et *idly*, *benevolent* et *belligerent*, *toil* et *burden*, *spur* et
+*goad*, *staid* et *stern*, *stiff* et *stout*, *ensconced* et *nestled*,
+*respite* et *leisure*.
+
 ## Ce qui est propre à l'anglais
 
 - Les **articles** et le **« to »** de l'infinitif ne comptent pas : *the
