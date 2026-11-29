@@ -271,7 +271,11 @@ const usine = [
   mot('gl-t-suburb', 'suburb', '(noun) a residential area on the edge of a town or city', 'une banlieue, un faubourg', { src: MOTHER, accepte: ['suburbs'] }),
   mot('gl-t-whir', 'whir', '(noun / verb) a low, continuous humming or buzzing sound', 'un ronronnement, un vrombissement', {
     src: MOTHER, accepte: ['whirr', 'whirring', 'whirs', 'whirred', 'whirrs'],
-    pieges: [{ si: 'snort', message: 'A snort = le bruit d\'un souffle par le nez. Un bourdonnement continu : a whir.' }],
+    pieges: [
+      { si: 'snort', message: 'A snort = le bruit d\'un souffle par le nez. Un bourdonnement continu : a whir.' },
+      { si: ['whine', 'whined', 'whining'], message: 'La liste complète donne à whine la définition de whir. Mais whine (liste 3) = gémir, un son aigu et plaintif, comme un chien. Un bourdonnement grave et continu : whir.' },
+      { si: ['whirl', 'whirling', 'whirled'], message: 'Whirl (liste 5) = tournoyer. Un bourdonnement continu : whir, sans l.' },
+    ],
   }),
   mot('gl-t-snort', 'snort', '(noun / verb) a sharp sound made by forcing air out through the nose', 'un ébrouement ; renâcler', {
     src: MOTHER, accepte: ['snorts', 'snorted', 'snorting'],
@@ -284,7 +288,10 @@ const usine = [
   mot('gl-t-radiating', 'radiating', '(verb) sending out light, heat, warmth or a strong feeling in all directions', 'qui rayonne, qui dégage', {
     src: MOTHER, accepte: ['radiate', 'radiated', 'radiates'],
   }),
-  mot('gl-t-scores', 'scores', '(noun) large numbers — one of them is twenty; "… of people" means many people', 'des dizaines (a score = une vingtaine)', { src: MOTHER, accepte: ['scores of', 'a score'] }),
+  mot('gl-t-scores', 'scores', '(noun) large numbers — one of them is twenty; "… of people" means many people', 'des dizaines (a score = une vingtaine)', {
+    src: MOTHER, accepte: ['scores of', 'a score'],
+    pieges: [{ si: 'scorn', message: 'Scorn (liste 5) = le mépris. Des dizaines : scores.' }],
+  }),
   {
     id: 'gl-c-whir', type: 'choix', consigne: MOT,
     phrase: 'In Mother, the factory greets the workers with the heavy ___ of machinery.',

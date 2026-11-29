@@ -3,8 +3,11 @@
 
 import l01 from './l01-animal-farm.js';
 import l02 from './l02-glossaire.js';
+import l03 from './l03-chapitres-1-2.js';
+import l04 from './l04-chapitre-3.js';
+import l05 from './l05-chapitre-4.js';
 
-export const CHAPITRES = [l01, l02];
+export const CHAPITRES = [l01, l02, l03, l04, l05];
 
 export const chapitreParId = (id) => CHAPITRES.find((c) => c.id === id);
 

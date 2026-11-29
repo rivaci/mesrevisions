@@ -113,6 +113,50 @@ Les mots proches d'une liste à l'autre se reconnaissent et s'expliquent :
 *goad*, *staid* et *stern*, *stiff* et *stout*, *ensconced* et *nestled*,
 *respite* et *leisure*.
 
+## Listes 3 à 5 · la liste complète d'Animal Farm, chapitre par chapitre
+
+Denis a transmis ensuite la liste complète des mots d'*Animal Farm*
+(chapitres 1 à 4), avec leurs définitions. Les mots qui ne sont ni dans la
+liste 1 ni dans la liste 2 font trois listes, une par moment du livre, chaque
+mot vérifié dans le chapitre où il apparaît :
+
+| Liste | Chapitres | Les mots | Durée |
+|---|---|---|---|
+| 3 | 1 et 2 : la réunion, le chant, les cochons, la Rébellion | 35 | 39 min |
+| 4 | 3 : les foins, le grain, Boxer et Benjamin, les dimanches, les chiots | 38 | 40 min |
+| 5 | 4 : la nouvelle se répand, la bataille de l'Étable, les médailles | 41 | 41 min |
+
+Chaque liste a la forme des deux premières : trois séances de deux étapes de
+mots et d'un écrit Merlin, puis un contrôle blanc de 18 questions. *threshed*
+est fondu dans *threshing* ; *lurches*, *shirked*, *toiled*, *enmity*,
+*falter*, *hoarse*, *rafters*, *paddock*, *pellets* et *orchard* étaient déjà
+vus.
+
+### Les erreurs de la liste complète
+
+Ses définitions sont gardées, sauf quand elles se trompent de sens (vérifié
+dans le texte) :
+
+- **whine** porte la définition de *whir* (liste 2), « a low, continuous
+  humming ». Dans le livre, les chiens gémissent le chant : un son aigu et
+  plaintif.
+- **hind** : « a female deer » (une biche), un autre mot. Dans le livre, ce
+  sont les *hind legs*, les pattes de derrière.
+- **implemented** : le livre dit *implements*, les outils. Les deux sens sont
+  donnés, les deux formes acceptées.
+- **threshed** « can also mean beaten badly » : c'est *thrashed* (liste 3).
+  Les deux se reconnaissent et s'expliquent.
+- **sprung** « jumped suddenly » : dans le livre, c'est l'embuscade qui est
+  déclenchée. **treat** est un nom dans la liste, un verbe dans le livre.
+  Les deux sens sont donnés.
+- **knocker** (le heurtoir d'une porte) n'est pas dans le livre : c'est le
+  *knacker* de la liste 1, où *knocker* est reconnu et expliqué.
+
+Quand une définition contenait le mot (*tarred*, *five-barred*, *horse-rake*,
+*flagstaff*, *cowshed*, *pawing*…), elle est réécrite. Les notes sur
+l'allégorie (Old Major, Beasts of England…) ne sont pas du vocabulaire : elles
+ne sont pas reprises.
+
 ## Ce qui est propre à l'anglais
 
 - Les **articles** et le **« to »** de l'infinitif ne comptent pas : *the
@@ -129,7 +173,7 @@ d'items ne se renumérotent jamais.
 
 ## Ajouter une liste
 
-1. Écrire `js/data/chapitres/lNN-titre.js` sur le modèle de la liste 1 (la
+1. Écrire `js/data/chapitres/lNN-titre.js` sur le modèle d'une liste (la
    fonction `mot()` fait la question et la ligne de la fiche), et l'ajouter à
    `CHAPITRES` dans `js/data/chapitres/index.js`.
 2. Vérifier :

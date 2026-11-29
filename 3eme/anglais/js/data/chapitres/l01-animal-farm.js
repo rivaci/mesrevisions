@@ -284,7 +284,9 @@ const grisaille = [
     pieges: [{ si: ['sombre', 'somber'], resultat: 'presque', message: 'Sombre est proche (sombre, grave). Déprimant, sans espoir : dismal.' }],
   }),
   mot('so-t-wretched', 'wretched', '(adj.) very unhappy, miserable and suffering', 'misérable, malheureux', { src: INTER }),
-  mot('so-t-stale', 'stale', '(adj.) no longer fresh (bread, air); boring because always the same', 'rassis ; usé, rebattu'),
+  mot('so-t-stale', 'stale', '(adj.) no longer fresh (bread, air); boring because always the same', 'rassis ; usé, rebattu', {
+    pieges: [{ si: ['stall', 'stalls'], message: 'A stall (liste 3) = le box d\'un animal à l\'écurie. Plus frais, rebattu : stale.' }],
+  }),
   mot('so-t-begrimed', 'begrimed', '(adj.) covered in dirt, soot or grime', 'crasseux, noirci', { src: MOTHER }),
   mot('so-t-blotted-out', 'blotted', '(adj. / verb) covered, stained or hidden from view by marks, ink or darkness — in Mother, the day is "… out"', 'taché, caché ; effacé (blotted out)', {
     src: MOTHER, accepte: ['blotted out', 'blot', 'blot out', 'blots out'],
@@ -408,7 +410,10 @@ const ferme = [
   }),
   mot('fe-t-knacker', 'knacker', '(noun) a person who buys old or injured horses and kills them for their meat, bones and skin', 'l\'équarrisseur', {
     src: AF(1),
-    pieges: [{ si: 'luncheon', message: 'La feuille dit « Luncheon » : a luncheon = un déjeuner ! L\'homme qui achète les vieux chevaux pour les abattre : the knacker.' }],
+    pieges: [
+      { si: 'luncheon', message: 'La feuille dit « Luncheon » : a luncheon = un déjeuner ! L\'homme qui achète les vieux chevaux pour les abattre : the knacker.' },
+      { si: ['knocker', 'knockers'], message: 'La liste complète dit « knocker » : a knocker = le heurtoir d\'une porte, et il n\'est pas dans le livre. L\'homme qui achète les vieux chevaux pour les abattre : the knacker, avec un a.' },
+    ],
   }),
   mot('fe-t-goad', 'goad', '(verb) to push an animal on with a pointed stick; to push someone into acting', 'aiguillonner ; pousser à', {
     src: MOTHER, accepte: ['goaded', 'goading', 'goads'],

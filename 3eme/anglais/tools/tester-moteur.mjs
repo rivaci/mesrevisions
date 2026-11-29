@@ -85,6 +85,71 @@ const jugé2 = (saisie, id) => comparer(saisie, item2(id));
   verifier('liste 1 : tractible, l\'orthographe du glossaire, presque', jugé('tractible', 'ca-t-tractable').resultat === 'presque');
 }
 
+// ── Les listes 3 à 5 : la liste complète, moins les listes 1 et 2 ──────────
+//
+// Les mots de la liste complète d'Animal Farm qui ne sont ni sur la feuille ni
+// dans le glossaire, rangés par chapitre (vérifié dans le texte). threshed est
+// fondu dans threshing ; lurches, shirked, toiled, enmity… sont déjà vus ;
+// knocker n'est pas dans le livre (c'est le knacker de la liste 1).
+
+const LISTE3 = [
+  'pop-holes', 'scullery', 'window-sills', 'stall', 'cud', 'foreleg', 'abundance', 'prosperity', 'tyranny', 'astray', 'dung',
+  'sturdy', 'tune', 'stirring', 'preliminary', 'tremendous', 'whine', 'pre-eminent', 'nimble', 'vivacious', 'persuasive',
+  'counteract', 'lounge', 'disheartened', 'thrashing', 'butted', 'triumph', 'five-barred', 'tarred', 'unanimously', 'gambolled',
+  'knoll', 'pastures', 'hedges', 'trooped',
+];
+const LISTE4 = [
+  'drawback', 'implements', 'hind', 'cutter', 'horse-rake', 'bits', 'reins', 'sweated', 'mowing', 'raking', 'wisps', 'fro',
+  'wastage', 'chaff', 'threshing', 'bushels', 'stray grains', 'doled', 'grudging', 'cockerels', 'motto', 'obstinate', 'cryptic',
+  'grumbled', 'forelock', 'twig', 'hoisting', 'flagstaff', 'committees', 'indefatigable', 'treat', 'propulsion', 'mischief',
+  'whelped', 'weaned', 'loft', 'seclusion', 'littered with windfalls',
+];
+const LISTE5 = [
+  'taproom', 'property', 'adjoined', 'woodland', 'perpetually', 'bargains', 'fortnight', 'mingle', 'scorn', 'pail', 'contemptible',
+  'flogging', 'irrepressible', 'cooed', 'elms', 'din', 'whirling', 'alighted', 'recapture', 'hobnailed', 'skirmishing', 'manoeuvre',
+  'disorder', 'cowshed', 'sprung', 'prodded', 'rear', 'stallion', 'gored', 'stable-lad', 'pawing', 'sentimentality', 'ignominious',
+  'manger', 'impromptu', 'recounting', 'conferred', 'posthumously', 'hawthorn', 'artillery', 'cartridges',
+];
+const [, , liste3, liste4, liste5] = CHAPITRES;
+const SUITE = [[liste3, LISTE3, 35], [liste4, LISTE4, 38], [liste5, LISTE5, 41]];
+const parId = (id) => CHAPITRES.map((c) => itemParId(c, id)).find(Boolean);
+const juge = (saisie, id) => comparer(saisie, parId(id));
+const presquePiege = (saisie, id) => juge(saisie, id).resultat === 'presque' && juge(saisie, id).raison === 'piege';
+const fauxPiege = (saisie, id) => juge(saisie, id).resultat === 'faux' && juge(saisie, id).raison === 'piege';
+for (const [c, MOTS, n] of SUITE) {
+  const termesC = itemsDe(c).filter((i) => i.type === 'terme');
+  const mots = termesC.map((i) => i.attendu);
+  verifier(`liste ${c.numero} : ses ${n} mots, chacun une fois`, MOTS.length === n && mots.length === n
+    && MOTS.every((m) => mots.filter((x) => x === m).length === 1));
+  verifier(`liste ${c.numero} : chaque mot a son sens en français et sa source dans Animal Farm`, termesC.every((i) => i.fr && /^Animal Farm, ch\. [1-4]/.test(i.src)));
+  verifier(`liste ${c.numero} : aucune définition ne contient le mot à trouver`, termesC.every((i) => !normaliser(i.definition).split(' ').includes(normaliser(i.attendu).split(' ')[0])));
+}
+{
+  const avant = [...FEUILLE, ...GLOSSAIRE];
+  const suite = [...LISTE3, ...LISTE4, ...LISTE5];
+  verifier('listes 3 à 5 : aucun mot déjà vu, aucun mot en double', suite.every((m) => !avant.includes(m)) && new Set(suite).size === suite.length);
+  verifier('listes 3 à 5 : ni knocker, ni la biche, ni threshed à part', !suite.includes('knocker') && !suite.includes('threshed')
+    && !/female deer/.test(parId('c3-t-hind').definition));
+  verifier('knocker pour knacker : faux, expliqué (le heurtoir d\'une porte)', fauxPiege('knocker', 'fe-t-knacker'));
+  verifier('whine et whir : dans les deux sens, expliqué', fauxPiege('whine', 'gl-t-whir') && fauxPiege('whir', 'c12-t-whine'));
+  verifier('whirl et whir : dans les deux sens, expliqué', fauxPiege('whirling', 'gl-t-whir') && fauxPiege('whir', 'c4-t-whirling'));
+  verifier('thrashing et threshing : presque dans les deux sens, expliqué', presquePiege('threshing', 'c12-t-thrashing') && presquePiege('thrashing', 'c3-t-threshing'));
+  verifier('threshed, le mot de la liste, juste pour threshing', juge('threshed', 'c3-t-threshing').resultat === 'juste');
+  verifier('stall et stale, scorn et scores, foreleg et forelock, whelped et weaned : expliqués',
+    fauxPiege('stale', 'c12-t-stall') && fauxPiege('stall', 'so-t-stale') && fauxPiege('scorn', 'gl-t-scores')
+    && fauxPiege('forelock', 'c12-t-foreleg') && fauxPiege('foreleg', 'c3-t-forelock')
+    && fauxPiege('weaned', 'c3-t-whelped') && fauxPiege('whelped', 'c3-t-weaned'));
+  verifier('implemented, le mot de la liste, juste pour implements', juge('implemented', 'c3-t-implements').resultat === 'juste');
+  verifier('sprang, spring, sprung justes', ['sprang', 'spring', 'sprung'].every((m) => juge(m, 'c4-t-sprung').resultat === 'juste'));
+  verifier('« to and fro » et « fro » justes', juge('to and fro', 'c3-t-fro').resultat === 'juste' && juge('fro', 'c3-t-fro').resultat === 'juste');
+  verifier('les mots à tiret avec ou sans (pop holes, popholes, preeminent, stablelad)', juge('pop holes', 'c12-t-pop-holes').resultat === 'juste'
+    && juge('popholes', 'c12-t-pop-holes').resultat === 'juste' && juge('preeminent', 'c12-t-pre-eminent').resultat === 'juste'
+    && juge('stablelad', 'c4-t-stable-lad').resultat === 'juste');
+  verifier('l\'adjectif pour l\'adverbe ou le nom (unanimous, posthumous, abundant) : presque',
+    presquePiege('unanimous', 'c12-t-unanimously') && presquePiege('posthumous', 'c4-t-posthumously') && presquePiege('abundant', 'c12-t-abundance'));
+  verifier('maneuver, l\'orthographe américaine, juste', juge('maneuver', 'c4-t-manoeuvre').resultat === 'juste');
+}
+
 // ── Ce qui ne compte pas ────────────────────────────────────────────────────
 
 verifier('l\'article ne compte pas (the harvest, a shirker)', jugé('the harvest', 'fe-t-harvest').resultat === 'juste' && jugé('a shirker', 'tr-t-shirker').resultat === 'juste');
@@ -137,7 +202,7 @@ verifier('« bellowed » pour belligerent, « belligerent » pour bellowed : exp
   // Un autre mot de la liste n'est jamais « presque » par hasard, pour une
   // lettre de différence : s'il l'est, c'est une confusion prévue et expliquée.
   const mauvais = [];
-  const tous = [...termes, ...termes2];
+  const tous = CHAPITRES.flatMap((c) => itemsDe(c)).filter((i) => i.type === 'terme');
   for (const i of tous) {
     for (const j of tous) {
       if (i === j) continue;
@@ -154,9 +219,10 @@ verifier('un autre mot est faux (« stern » pour shrewd)', jugé('stern', 'ca-t
 verifier('un QCM juste', comparer('knacker', item('fe-c-knacker')).resultat === 'juste');
 verifier('un QCM faux', comparer('foreman', item('fe-c-knacker')).resultat === 'faux');
 {
-  // Les mots proposés dans « Choisis le mot qui convient » sont des mots de la liste.
-  const formes = new Set([...FEUILLE, ...GLOSSAIRE, 'shirks', 'hastens', 'reaps', 'cavern', 'nestle', 'nestles', 'lurch', 'lurches',
-    'perches', 'perched', 'disgorged', 'languished', 'sow', 'hen']);
+  // Les mots proposés dans « Choisis le mot qui convient » sont des mots des
+  // listes, ou une forme acceptée de l'un d'eux.
+  const formes = new Set([...FEUILLE, ...GLOSSAIRE, ...LISTE3, ...LISTE4, ...LISTE5, 'shirks', 'hastens', 'reaps', 'cavern', 'nestle', 'nestles',
+    'lurch', 'lurches', 'perches', 'perched', 'disgorged', 'languished', 'sow', 'hen', 'sweat', 'coo']);
   const aMots = CHAPITRES.flatMap((c) => itemsDe(c)).filter((i) => i.type === 'choix' && i.consigne === 'Choisis le mot qui convient :');
   const intrus = aMots.flatMap((i) => i.options).filter((o) => !formes.has(o));
   verifier(`les mots proposés sont ceux de la liste, et « cavern », l'erreur de la feuille${intrus.length ? ` (${intrus.join(', ')})` : ''}`,
@@ -183,6 +249,10 @@ verifier('un QCM faux', comparer('foreman', item('fe-c-knacker')).resultat === '
   verifier('liste 1 : 50 minutes, contrôle blanc compris', total === 50);
   const total2 = liste2.etapes.reduce((s, e) => s + e.duree, 0) + liste2.interro.duree;
   verifier('liste 2 : 45 minutes au plus, contrôle blanc compris', total2 <= 45);
+  for (const [c] of SUITE) {
+    const t = c.etapes.reduce((s, e) => s + e.duree, 0) + c.interro.duree;
+    verifier(`liste ${c.numero} : 45 minutes au plus, contrôle blanc compris`, t <= 45);
+  }
 }
 
 // ── Utilitaires ─────────────────────────────────────────────────────────────
@@ -271,6 +341,12 @@ for (const c of CHAPITRES) {
   const ecrits2 = itemsDe(liste2).filter((i) => i.type === 'decrire');
   verifier('liste 2 : trois écrits, trois mots du glossaire chacun, dans leur modèle', ecrits2.length === 3
     && ecrits2.every((i) => i.criteres.length === 3 && i.criteres.every((c) => GLOSSAIRE.includes(c.id) && i.modele.includes(c.id))));
+  for (const [c, MOTS] of SUITE) {
+    const e = itemsDe(c).filter((i) => i.type === 'decrire');
+    verifier(`liste ${c.numero} : trois écrits, un par séance, trois mots de la liste chacun, dans leur modèle`, e.length === 3
+      && new Set(e.map((i) => c.etapes.find((x) => x.items.includes(i)).seance)).size === 3
+      && e.every((i) => i.criteres.length === 3 && i.criteres.every((k) => MOTS.includes(k.id) && i.modele.includes(k.id))));
+  }
   verifier('tout présent : juste', verdict(tous('present'), criteres) === 'juste');
   verifier('un mot qui manque : presque', verdict({ ...tous('present'), enmity: 'absent' }, criteres) === 'presque');
   verifier('un mot employé de travers : à reprendre', verdict({ ...tous('present'), shrewd: 'faux' }, criteres) === 'a-reprendre');
