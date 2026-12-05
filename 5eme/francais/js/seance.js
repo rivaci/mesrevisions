@@ -40,13 +40,26 @@ const MAX_REMEDIATION = 4;
  */
 const MAX_REPRISES = 5;
 
-export function lancerSeance({ seance, conteneur, surFin }) {
+/**
+ * `surEtape(nom)` reçoit le nom de chaque étape à son affichage — le titre de
+ * la leçon, « Exercice 3 », « Bilan » — pour le fil d'Ariane de l'écran : seule
+ * la séance sait où elle en est.
+ */
+export function lancerSeance({ seance, conteneur, surFin, surEtape = () => {} }) {
   const suivi = store.demarrerSeance(seance.numero);
   const etapes = construireEtapes(seance);
   const profilTexte = profilPourIA(store.profil(), store.tousLesPieges(), suivi.numero);
 
   let index = 0;
   const dejaJoues = new Set();
+
+  // L'exercice se nomme par son rang dans la séance, reprises comprises — le
+  // même décompte que la jauge de l'en-tête.
+  const nomEtape = (etape) => {
+    if (etape.type === 'rappel') return etape.rappel.titre;
+    if (etape.type === 'transition') return 'Révision';
+    return `Exercice ${etapes.slice(0, index + 1).filter((e) => e.type === 'exercice').length}`;
+  };
 
   conteneur.innerHTML = '';
   const entete = document.createElement('header');
@@ -73,6 +86,7 @@ export function lancerSeance({ seance, conteneur, surFin }) {
     if (index >= etapes.length) return terminer();
     majEntete();
     const etape = etapes[index];
+    surEtape(nomEtape(etape));
     zone.innerHTML = '';
     zone.scrollIntoView({ block: 'start' });
 
@@ -206,6 +220,7 @@ export function lancerSeance({ seance, conteneur, surFin }) {
   async function terminer() {
     const resume = store.terminerSeance();
     entete.innerHTML = '';
+    if (resume) surEtape('Bilan');
     afficherResume(zone, resume, surFin);
     // Les écritures sont déjà sauvegardées au fil de l'eau ; la fin de séance
     // est un jalon, on n'attend pas le regroupement.

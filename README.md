@@ -5,6 +5,11 @@ par matière : `3eme/maths/`, `5eme/histoire/`… L'accueil du site liste les
 classes ; chaque dossier de classe a sa page (`3eme/index.html`…) qui liste
 ses matières. Toutes ces pages partagent [`commun/accueil.css`](commun/accueil.css).
 
+En haut de chaque page, un **fil d'Ariane** ([`commun/fil.js`](commun/fil.js)) :
+« Mes révisions › 5e › Histoire › Chapter 1 › Key words ». Le site se lit
+dans l'adresse ; chaque appli ajoute ses propres écrans (`filInterne()` dans
+son `js/app.js`). Ses tests : `node commun/tester-fil.mjs`.
+
 ## 3<sup>e</sup>
 
 | Application | Chemin | Description |

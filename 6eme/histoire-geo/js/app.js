@@ -13,6 +13,7 @@ import {
 } from './store.js';
 import { estAcquis, NIVEAU_MAX } from './srs.js';
 import { monterSauvegarde } from '../../../commun/sauvegarde-ui.js';
+import { filHtml } from '../../../commun/fil.js';
 
 const app = document.getElementById('app');
 
@@ -44,6 +45,25 @@ const aller = (chemin) => { location.hash = chemin; };
 
 window.addEventListener('hashchange', router);
 
+// --- Fil d'Ariane -----------------------------------------------------------
+
+/**
+ * Pose le fil d'Ariane (commun/fil.js) en tête de l'écran : après le site, les
+ * écrans de l'appli, du plus haut au plus bas.
+ *
+ * Chaque étape est un lien vers sa route, comme les flèches « ← » : la
+ * navigation reste celle du fragment d'URL, et l'accueil de l'appli est « #/ »
+ * plutôt que « ./ », qui rechargerait la page. Quitter une séance par le fil
+ * revient donc à la quitter par sa flèche : les réponses sont enregistrées au
+ * fil de l'eau, rien ne se perd.
+ *
+ * Il est posé dans #app, hors du conteneur où la séance redessine ses
+ * questions et ses cartes : il n'est ni effacé ni dupliqué en cours de route.
+ */
+function poserFil(interne = []) {
+  app.prepend(html(filHtml(interne, { appli: { href: '#/' } })));
+}
+
 // --- Écran d'accueil --------------------------------------------------------
 
 function accueil() {
@@ -52,6 +72,8 @@ function accueil() {
   const global = tauxAcquis(toutesLesCles());
   const objectif = etat.jour.bonnesReponses ?? 0;
 
+  // Le fil s'arrête au nom de l'appli : c'est la page où l'on est.
+  poserFil();
   app.append(html(`
     <header class="entete">
       <div class="entete-titre">
@@ -135,6 +157,7 @@ function etape(id) {
   if (!e || !etapeAccessible(e)) return aller('/');
   const p = progressionEtape(e);
 
+  poserFil([{ texte: e.titre }]);
   app.append(html(`
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour à l'accueil">←</a>
@@ -191,6 +214,8 @@ function seance(etapeId, mode) {
   // Vider explicitement : « Recommencer » rappelle cette fonction sans repasser
   // par le routeur, qui est le seul autre endroit à nettoyer l'écran.
   app.innerHTML = '';
+  // Reposé à chaque « Recommencer », puisque l'écran vient d'être vidé.
+  poserFil([{ texte: e.titre, href: `#/etape/${e.id}` }, { texte: MODES[mode].nom }]);
   const conteneur = document.createElement('main');
   conteneur.className = 'seance';
   app.append(conteneur);
@@ -215,6 +240,7 @@ function progression() {
   const etat = lireEtat();
   const global = tauxAcquis(toutesLesCles());
 
+  poserFil([{ texte: 'Ma progression' }]);
   app.append(html(`
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour à l'accueil">←</a>

@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../commun/accueil.css">
 </head>
 <body>
-  <a class="retour" href="../">← Mes révisions</a>
+  <a class="retour" href="../" data-fil>← Mes révisions</a>
   <h1>3<sup>e</sup></h1>
   <p>Une appli par matière.</p>
 
@@ -61,5 +61,10 @@
     <strong>⚙️ Technologie</strong>
     <span>Les fiches du cours à réviser avant le contrôle : objets techniques, SysML, énergie et chaîne d'énergie, réseau local, et des réponses rédigées corrigées</span>
   </a>
+  <!-- Le fil d'Ariane (commun/fil.js) ; sans JavaScript, le lien d'accueil reste. -->
+  <script type="module">
+    import { filHtml } from '../commun/fil.js';
+    document.querySelector('[data-fil]').outerHTML = filHtml();
+  </script>
 </body>
 </html>

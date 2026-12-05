@@ -27,6 +27,7 @@ import { equivalentes, estUnePhrase } from './verification.js';
 import { cleTrou, juger, lireMesure, melanger, modele as justificationModele, morceaux } from './justifier.js';
 import * as merlin from './merlin.js';
 import { AVATARS, codeDefini, codeValide, definirCode, definirEleve, eleve, estInstalle } from './eleve.js';
+import { filHtml } from '../../../commun/fil.js';
 
 const CLE = 'maths5e.profil';
 const app = document.getElementById('app');
@@ -531,17 +532,38 @@ function vueDstBilan() {
 
 // ── Rendu ───────────────────────────────────────────────────────────────────
 
+// Le fil d'Ariane (commun/fil.js) : après le site, les écrans de l'appli. Ses
+// boutons reprennent les actions des boutons « retour » : quitter un exercice
+// par le fil, c'est le quitter comme par « ← Chapitre N » ou « ← Arrêter le DST ».
+function filInterne() {
+  if (!estInstalle() || vue.ecran === 'chapitres') return [];
+  if (vue.ecran === 'parents') return [{ texte: 'Suivi' }];
+  if (vue.ecran === 'reglages') return [{ texte: 'Suivi', action: 'parents' }, { texte: 'Merlin' }];
+  // Le DST et sa copie corrigée : une seule étape, il n'a pas d'écran d'accueil.
+  if (vue.ecran === 'dst' || vue.ecran === 'dst-bilan') return [{ texte: DST.titre }];
+  const chapitre = `Chapitre ${CHAPITRE.numero}`;
+  if (vue.ecran === 'sommaire') return [{ texte: chapitre }];
+  const sf = sfCourant();
+  return [
+    { texte: chapitre, action: 'sommaire' },
+    // data-ouvrir, comme les cartes du sommaire : le savoir-faire rouvre sur sa première section.
+    { texte: sf.titre, action: 'ouvrir', donnees: { ouvrir: sf.id } },
+    { texte: SECTIONS.find((s) => s.cle === vue.section).titre },
+  ];
+}
+
 function rendre() {
   // L'installation précède tout : le prénom est la clé de la mémoire partagée
   // entre les matières, donc Merlin ne peut rien savoir avant de l'avoir.
-  if (!estInstalle()) app.innerHTML = vueInstallation();
-  else if (vue.ecran === 'parents') app.innerHTML = codeDefini() && !vue.deverrouille ? vueRideau() : vueParents();
-  else if (vue.ecran === 'reglages') app.innerHTML = vueReglages();
-  else if (vue.ecran === 'chapitres') app.innerHTML = vueChapitres();
-  else if (vue.ecran === 'sommaire') app.innerHTML = vueSommaire();
-  else if (vue.ecran === 'dst') app.innerHTML = vueDst();
-  else if (vue.ecran === 'dst-bilan') app.innerHTML = vueDstBilan();
-  else app.innerHTML = vueSection();
+  const contenu = !estInstalle() ? vueInstallation()
+    : vue.ecran === 'parents' ? (codeDefini() && !vue.deverrouille ? vueRideau() : vueParents())
+    : vue.ecran === 'reglages' ? vueReglages()
+    : vue.ecran === 'chapitres' ? vueChapitres()
+    : vue.ecran === 'sommaire' ? vueSommaire()
+    : vue.ecran === 'dst' ? vueDst()
+    : vue.ecran === 'dst-bilan' ? vueDstBilan()
+    : vueSection();
+  app.innerHTML = filHtml(filInterne(), { appli: { action: 'chapitres' } }) + contenu;
   // Un trou de « Justifier » ne prend pas le focus tout seul : sur téléphone, le
   // clavier se rouvrirait à chaque phrase touchée.
   const premier = app.querySelector('input:not([readonly]):not([data-trou])');

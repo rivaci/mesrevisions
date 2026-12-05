@@ -23,6 +23,7 @@ import { echapper, enrichir, lireFacteurs, lireNombre, maths, mathsBloc, mathsOu
 import { equivalentes, estUnePhrase } from './verification.js';
 import * as merlin from './merlin.js';
 import { AVATARS, codeDefini, codeValide, definirCode, definirEleve, eleve, estInstalle } from './eleve.js';
+import { filHtml } from '../../../commun/fil.js';
 
 const CLE = 'maths6e.profil';
 const app = document.getElementById('app');
@@ -357,15 +358,34 @@ function suivant() {
 
 // ── Rendu ───────────────────────────────────────────────────────────────────
 
+// Le fil d'Ariane (commun/fil.js) : après le site, les écrans de l'appli. Ses
+// boutons reprennent les actions des boutons « retour » : quitter un exercice
+// par le fil, c'est le quitter comme par « ← Chapitre N ».
+function filInterne() {
+  if (!estInstalle() || vue.ecran === 'chapitres') return [];
+  if (vue.ecran === 'parents') return [{ texte: 'Suivi' }];
+  if (vue.ecran === 'reglages') return [{ texte: 'Suivi', action: 'parents' }, { texte: 'Merlin' }];
+  const chapitre = `Chapitre ${CHAPITRE.numero}`;
+  if (vue.ecran === 'sommaire') return [{ texte: chapitre }];
+  const sf = sfCourant();
+  return [
+    { texte: chapitre, action: 'sommaire' },
+    // data-ouvrir, comme les cartes du sommaire : le savoir-faire rouvre sur sa première section.
+    { texte: sf.titre, action: 'ouvrir', donnees: { ouvrir: sf.id } },
+    { texte: SECTIONS.find((s) => s.cle === vue.section).titre },
+  ];
+}
+
 function rendre() {
   // L'installation précède tout : le prénom est la clé de la mémoire partagée
   // entre les matières, donc Merlin ne peut rien savoir avant de l'avoir.
-  if (!estInstalle()) app.innerHTML = vueInstallation();
-  else if (vue.ecran === 'parents') app.innerHTML = codeDefini() && !vue.deverrouille ? vueRideau() : vueParents();
-  else if (vue.ecran === 'reglages') app.innerHTML = vueReglages();
-  else if (vue.ecran === 'chapitres') app.innerHTML = vueChapitres();
-  else if (vue.ecran === 'sommaire') app.innerHTML = vueSommaire();
-  else app.innerHTML = vueSection();
+  const contenu = !estInstalle() ? vueInstallation()
+    : vue.ecran === 'parents' ? (codeDefini() && !vue.deverrouille ? vueRideau() : vueParents())
+    : vue.ecran === 'reglages' ? vueReglages()
+    : vue.ecran === 'chapitres' ? vueChapitres()
+    : vue.ecran === 'sommaire' ? vueSommaire()
+    : vueSection();
+  app.innerHTML = filHtml(filInterne(), { appli: { action: 'chapitres' } }) + contenu;
   const premier = app.querySelector('input:not([readonly])');
   if (premier && vue.ecran !== 'reglages') premier.focus();
 }

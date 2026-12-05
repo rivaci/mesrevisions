@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="../commun/accueil.css">
 </head>
 <body>
-  <a class="retour" href="../">← Mes révisions</a>
+  <a class="retour" href="../" data-fil>← Mes révisions</a>
   <h1>4<sup>e</sup> · l'été avant la 3<sup>e</sup></h1>
   <p>Le programme de 4e, à réviser avant d'entrer en 3e.</p>
 
@@ -21,5 +21,10 @@
     <strong>🗺️ Histoire-géographie</strong>
     <span>Cartes interactives, flashcards et quiz sur le programme de révision d'été</span>
   </a>
+  <!-- Le fil d'Ariane (commun/fil.js) ; sans JavaScript, le lien d'accueil reste. -->
+  <script type="module">
+    import { filHtml } from '../commun/fil.js';
+    document.querySelector('[data-fil]').outerHTML = filHtml();
+  </script>
 </body>
 </html>

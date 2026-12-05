@@ -11,6 +11,7 @@
 // caractères.
 
 import * as merlin from './merlin.js';
+import { filHtml } from './fil.js';
 
 const page = document.getElementById('reglages');
 
@@ -40,6 +41,7 @@ function rendre() {
          corrigent alors avec l'exemple, et les explications sont celles écrites d'avance.</p>`;
 
   page.innerHTML = `
+    ${filHtml([{ texte: "Merlin et clé d'API" }])}
     <a class="retour" href="${retour.href}">${retour.texte}</a>
     <h1>🎩 Merlin</h1>
     <p class="doux">Merlin corrige les écrits et explique les erreurs dans les applis de révision. Il a

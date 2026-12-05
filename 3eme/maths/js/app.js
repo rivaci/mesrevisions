@@ -39,6 +39,7 @@ import {
   statutEcrit,
 } from './questions.js';
 import { POINTS, construireExercice, messageGeneration, niveauSuivant, pointParId } from './entrainement.js';
+import { filHtml } from '../../../commun/fil.js';
 
 const CLE = 'maths3e.profil';
 const app = document.getElementById('app');
@@ -1363,22 +1364,68 @@ function carteEntrainement() {
 
 // ── Rendu ───────────────────────────────────────────────────────────────────
 
+// Le fil d'Ariane (commun/fil.js) : après le site, les écrans de l'appli. Ses
+// boutons reprennent les actions des boutons « retour » : quitter un exercice
+// par le fil, c'est le quitter comme par « ← Chapitre N » ou « ← Arrêter la série ».
+function filInterne() {
+  if (!estInstalle() || vue.ecran === 'chapitres') return [];
+  const suivi = { texte: 'Suivi', action: 'parents' };
+  if (vue.ecran === 'parents') return [{ texte: 'Suivi' }];
+  if (vue.ecran === 'reglages') return [suivi, { texte: 'Merlin' }];
+  // La série et sa copie corrigée : une seule étape, elle n'a pas d'écran d'accueil.
+  if (vue.ecran === 'serie' || vue.ecran === 'serie-bilan') return [{ texte: SERIE.titre }];
+  // L'accueil de l'épreuve, la copie en cours et sa correction : une seule
+  // étape. Au-dessus de la copie ou de la correction, un bouton vers l'accueil
+  // serait une sortie que ces écrans n'ont pas (voir rendre()).
+  if (vue.ecran === 'epreuve-accueil') return [{ texte: EPREUVE.titre }];
+  if (vue.ecran === 'epreuve') return [{ texte: sujetEnCours().titre }];
+  if (vue.ecran === 'epreuve-correction') return [{ texte: sujetCorrection().titre }];
+  if (vue.ecran === 'epreuve-bilan') {
+    // Les mêmes intitulés que les listes d'où l'on vient : le suivi, ou l'accueil de l'épreuve.
+    const t = profil.epreuves[vue.tentative];
+    return vue.depuis === 'parents'
+      ? [suivi, { texte: `${epreuveDe(t).titre}, le ${dateCourte(t.date)}` }]
+      : [{ texte: EPREUVE.titre, action: 'epreuve' }, { texte: `Le ${dateCourte(t.date)}` }];
+  }
+  if (vue.ecran === 'entrainement') {
+    // Même condition que le bouton « ← Changer de sujet » de l'écran.
+    return merlin.disponible() && ent.etape !== 'choisir'
+      ? [{ texte: 'Entraîne-moi', action: 'changer-sujet' }, { texte: ent.point.titre }]
+      : [{ texte: 'Entraîne-moi' }];
+  }
+  const chapitre = `Chapitre ${CHAPITRE.numero}`;
+  if (vue.ecran === 'sommaire') return [{ texte: chapitre }];
+  const sf = sfCourant();
+  return [
+    { texte: chapitre, action: 'sommaire' },
+    // data-ouvrir, comme les cartes du sommaire : le savoir-faire rouvre sur sa première section.
+    { texte: sf.titre, action: 'ouvrir', donnees: { ouvrir: sf.id } },
+    { texte: SECTIONS.find((s) => s.cle === vue.section).titre },
+  ];
+}
+
 function rendre() {
   // L'installation précède tout : le prénom est la clé de la mémoire partagée
   // entre les matières, donc Merlin ne peut rien savoir avant de l'avoir.
-  if (!estInstalle()) app.innerHTML = vueInstallation();
-  else if (vue.ecran === 'parents') app.innerHTML = codeDefini() && !vue.deverrouille ? vueRideau() : vueParents();
-  else if (vue.ecran === 'reglages') app.innerHTML = vueReglages();
-  else if (vue.ecran === 'chapitres') app.innerHTML = vueChapitres();
-  else if (vue.ecran === 'sommaire') app.innerHTML = vueSommaire();
-  else if (vue.ecran === 'serie') app.innerHTML = vueSerie();
-  else if (vue.ecran === 'serie-bilan') app.innerHTML = vueSerieBilan();
-  else if (vue.ecran === 'epreuve-accueil') app.innerHTML = vueEpreuveAccueil();
-  else if (vue.ecran === 'epreuve') app.innerHTML = vueEpreuve();
-  else if (vue.ecran === 'epreuve-correction') app.innerHTML = vueEpreuveCorrection();
-  else if (vue.ecran === 'epreuve-bilan') app.innerHTML = vueEpreuveBilan();
-  else if (vue.ecran === 'entrainement') app.innerHTML = vueEntrainement();
-  else app.innerHTML = vueSection();
+  const contenu = !estInstalle() ? vueInstallation()
+    : vue.ecran === 'parents' ? (codeDefini() && !vue.deverrouille ? vueRideau() : vueParents())
+    : vue.ecran === 'reglages' ? vueReglages()
+    : vue.ecran === 'chapitres' ? vueChapitres()
+    : vue.ecran === 'sommaire' ? vueSommaire()
+    : vue.ecran === 'serie' ? vueSerie()
+    : vue.ecran === 'serie-bilan' ? vueSerieBilan()
+    : vue.ecran === 'epreuve-accueil' ? vueEpreuveAccueil()
+    : vue.ecran === 'epreuve' ? vueEpreuve()
+    : vue.ecran === 'epreuve-correction' ? vueEpreuveCorrection()
+    : vue.ecran === 'epreuve-bilan' ? vueEpreuveBilan()
+    : vue.ecran === 'entrainement' ? vueEntrainement()
+    : vueSection();
+  // Pendant l'épreuve et sa correction, pas de sortie vers les chapitres : ces
+  // écrans n'ont pas de bouton retour, c'est voulu (conditions d'examen, ni
+  // cours ni Merlin). Le nom de l'appli y reste le lien « ./ », qui la rouvre —
+  // et demarrer() reprend la copie, ou sa correction, là où elle en était.
+  const verrouille = estInstalle() && (vue.ecran === 'epreuve' || vue.ecran === 'epreuve-correction');
+  app.innerHTML = filHtml(filInterne(), verrouille ? {} : { appli: { action: 'chapitres' } }) + contenu;
   const premier = app.querySelector('input:not([readonly])');
   // Pas de clavier qui surgit sur un écran où l'on choisit avant d'écrire.
   const sansFocus = vue.ecran === 'reglages' || (vue.ecran === 'entrainement' && ent?.etape === 'choisir');

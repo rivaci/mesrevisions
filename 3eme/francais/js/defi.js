@@ -139,8 +139,11 @@ export function scoreParfait(nombreQuestions) {
 /**
  * Joue une manche dans `conteneur`. Rend une fonction d'arrêt : quitter l'écran
  * en cours de manche ne doit pas laisser un chronomètre tourner dans le vide.
+ *
+ * `surEtape(nom)` reçoit « Question 3 » à chaque question, pour le fil
+ * d'Ariane de l'écran.
  */
-export function lancerDefi({ bloc, questions, conteneur, surFin }) {
+export function lancerDefi({ bloc, questions, conteneur, surFin, surEtape = () => {} }) {
   let index = 0;
   let score = 0;
   let serie = 0;
@@ -228,6 +231,7 @@ export function lancerDefi({ bloc, questions, conteneur, surFin }) {
     if (fini) return;
     if (index >= questions.length) return terminer();
     const exercice = questions[index];
+    surEtape(`Question ${index + 1}`);
 
     zone.innerHTML = '';
     const carte = document.createElement('section');

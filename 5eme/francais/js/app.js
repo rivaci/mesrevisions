@@ -14,6 +14,7 @@ import { rendreReponseMerlin } from './rendu.js';
 import { animerPhrase } from './animation.js';
 import { formaterCout, formaterTokens } from './cout.js';
 import { monterSauvegarde } from '../../../commun/sauvegarde-ui.js';
+import { filHtml } from '../../../commun/fil.js';
 import * as store from './store.js';
 import * as ia from './ia.js';
 import * as eleve from './eleve.js';
@@ -22,6 +23,7 @@ const app = document.getElementById('app');
 
 const routes = [
   { motif: /^\/$/, ecran: accueil },
+  { motif: /^\/bloc\/(\d+)$/, ecran: (n) => accueil(Number(n)) },
   { motif: /^\/seance\/(\d+)$/, ecran: (n) => seance(Number(n)) },
   { motif: /^\/merlin$/, ecran: merlin },
   { motif: /^\/progres$/, ecran: progres },
@@ -38,8 +40,14 @@ const routes = [
 // confisquer son propre cahier.
 const ECRANS_PARENTS = ['/parents', '/reglages'];
 
+// L'écran d'avant, pour le fil d'Ariane d'une conversation : elle s'ouvre
+// depuis « Mes progrès » comme depuis le suivi parents.
+let cheminCourant = null;
+let cheminPrecedent = null;
+
 function router() {
   const chemin = location.hash.slice(1) || '/';
+  if (chemin !== cheminCourant) { cheminPrecedent = cheminCourant; cheminCourant = chemin; }
   app.innerHTML = '';
 
   // Tant que l'élève ne s'est pas présenté, il n'y a rien d'autre à faire.
@@ -74,6 +82,36 @@ function router() {
 const aller = (chemin) => { location.hash = chemin; };
 window.addEventListener('hashchange', router);
 
+// --- Fil d'Ariane -----------------------------------------------------------
+//
+// En tête de chaque écran (commun/fil.js) : « Mes révisions › classe ›
+// Français », puis les écrans de l'appli. Ses étapes sont des liens vers les
+// écrans (#/…), comme les boutons ← ; le nom de l'appli mène à « #/ », qui
+// change d'écran sans recharger la page.
+const fil = (interne, appli = { href: '#/' }) => filHtml(interne, { appli });
+
+/**
+ * Le fil d'une séance ou d'un Défi, dont les étapes sont des boutons : en
+ * partir doit faire ce que fait le bouton ← de l'écran (`quitter` : abandonner
+ * la séance, arrêter le chrono), et un lien changerait d'écran sans y passer.
+ *
+ * « Séance 3 » ou « Défi » relance l'écran lui-même : son adresse ne change
+ * pas, c'est donc le routeur qu'on rappelle.
+ */
+function brancherFil(hote, quitter) {
+  hote.addEventListener('click', (evenement) => {
+    const etape = evenement.target.closest('a, [data-action]');
+    if (!etape) return;
+    // Les liens du site (Mes révisions, la classe) quittent la page : on passe
+    // d'abord par ←, sauf s'ils s'ouvrent à côté, dans un autre onglet.
+    if (etape.matches('a') && (evenement.ctrlKey || evenement.metaKey || evenement.shiftKey)) return;
+    quitter();
+    if (etape.dataset.action === 'accueil') aller('/');
+    else if (etape.dataset.action === 'bloc') aller(`/bloc/${etape.dataset.bloc}`);
+    else if (etape.dataset.action) router();
+  });
+}
+
 // Le compteur de coût, bien visible : une puce dans l'en-tête, cachée tant que
 // rien n'a été dépensé. Elle mène au détail sur l'écran parents.
 function puceCout() {
@@ -92,13 +130,17 @@ window.addEventListener('cout-maj', () => {
 
 // --- Accueil ----------------------------------------------------------------
 
-function accueil() {
+// `numeroBloc` : arrivé par « Bloc 2 » dans le fil d'une séance ou d'un Défi
+// (#/bloc/2). C'est l'accueil, descendu jusqu'à ce bloc.
+function accueil(numeroBloc) {
   const moi = eleve.eleve();
   const etat = store.lireEtat();
   const taux = store.progressionGlobale();
   const resiste = pointsQuiResistent(store.tousLesPieges(), 3);
+  const blocVise = numeroBloc ? blocParNumero(numeroBloc) : null;
 
   app.append(html(`
+    ${fil(blocVise ? [{ texte: `Bloc ${blocVise.numero}` }] : [])}
     <header class="entete">
       <span class="avatar" aria-hidden="true">${moi.avatar}</span>
       <div class="entete-titre">
@@ -152,6 +194,10 @@ function accueil() {
         ? 'Merlin t\'explique tes erreurs, rien que pour toi.'
         : 'Mode hors ligne : les explications sont préécrites.'}</p>
     </footer>`));
+
+  // On descend jusqu'au bloc à l'image suivante : le routeur remonte en haut de
+  // page une fois l'écran dessiné.
+  if (blocVise) requestAnimationFrame(() => app.querySelector(`#bloc-${blocVise.numero}`)?.scrollIntoView());
 }
 
 /**
@@ -183,7 +229,7 @@ function metaSeance(s, faite) {
 // l'imparfait la veille d'un contrôle a raison, et rien ne doit l'en empêcher.
 function carteBloc(bloc, conseillee) {
   return `
-    <section class="bloc">
+    <section class="bloc" id="bloc-${bloc.numero}">
       <h2 class="bloc-titre"><span class="bloc-numero">${bloc.numero}</span> ${bloc.titre}</h2>
       <ol class="seances">
         ${bloc.seances.map((n) => {
@@ -213,19 +259,38 @@ function carteBloc(bloc, conseillee) {
 function seance(numero) {
   const s = seanceParNumero(numero);
   if (!s) return aller('/');
+  const bloc = BLOCS.find((b) => b.seances.includes(numero));
 
   app.innerHTML = '';
+  // Le fil d'Ariane, hors du conteneur que la séance redessine. Sa dernière
+  // étape suit le déroulé — leçon, exercice, bilan — que seule la séance
+  // connaît : elle nous la donne à chaque étape.
+  const filHote = document.createElement('div');
   const conteneur = document.createElement('main');
   conteneur.className = 'seance';
-  app.append(conteneur);
+  app.append(filHote, conteneur);
+  // Partir par le fil, c'est partir par ← : abandonner, pas terminer.
+  brancherFil(filHote, () => store.abandonnerSeance());
 
-  lancerSeance({ seance: s, conteneur, surFin: () => aller('/') });
+  lancerSeance({
+    seance: s,
+    conteneur,
+    surFin: () => aller('/'),
+    surEtape: (ici) => {
+      filHote.innerHTML = fil([
+        bloc && { texte: `Bloc ${bloc.numero}`, action: 'bloc', donnees: { bloc: bloc.numero } },
+        { texte: `Séance ${numero}`, action: 'seance' },
+        { texte: ici },
+      ], { action: 'accueil' });
+    },
+  });
 }
 
 // --- Écran « Demander à Merlin » --------------------------------------------
 
 function merlin() {
   const enTete = `
+    ${fil([{ texte: 'Merlin' }])}
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour">←</a>
       <div class="entete-titre"><h1>Merlin</h1></div>
@@ -280,6 +345,7 @@ function progres() {
     </li>`;
 
   app.append(html(`
+    ${fil([{ texte: 'Mes progrès' }])}
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour">←</a>
       <div class="entete-titre">
@@ -369,28 +435,42 @@ function defi(numero) {
   const bloc = blocParNumero(numero);
   if (!bloc || !blocTermine(bloc)) return aller('/');
 
+  // Le fil d'Ariane, hors du conteneur que la manche puis le bilan redessinent.
+  const filHote = document.createElement('div');
   const conteneur = document.createElement('main');
   conteneur.className = 'defi';
   app.innerHTML = '';
-  app.append(conteneur);
+  app.append(filHote, conteneur);
 
   const questions = questionsDuDefi(bloc);
   if (!questions.length) return aller('/');
+
+  const majFil = (ici) => {
+    filHote.innerHTML = fil([
+      { texte: `Bloc ${numero}`, action: 'bloc', donnees: { bloc: numero } },
+      { texte: 'Défi', action: 'defi' },
+      { texte: ici },
+    ], { action: 'accueil' });
+  };
 
   const arreter = lancerDefi({
     bloc,
     questions,
     conteneur,
+    surEtape: majFil,
     surFin: (resultat) => {
       if (!resultat) return aller('/');
       const ancien = store.resultatDefi(numero);
       const record = resultat.score > (ancien?.meilleurScore ?? 0);
       store.enregistrerDefi(numero, resultat);
+      majFil('Bilan');
       return afficherResultatDefi({ bloc, resultat, record, conteneur });
     },
   });
   // Quitter l'écran en cours de manche ne doit pas laisser tourner le chrono.
   window.addEventListener('hashchange', arreter, { once: true });
+  // Ni en partant par le fil : il fait d'abord ce que fait ←, arrêter le chrono.
+  brancherFil(filHote, arreter);
   return undefined;
 }
 
@@ -439,6 +519,7 @@ function animations() {
     (s.rappels ?? []).filter((r) => r.animation).map((r) => ({ seance: s, rappel: r })));
 
   app.append(html(`
+    ${fil([{ texte: 'Réglages', href: '#/reglages' }, { texte: 'Les leçons animées' }])}
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour">←</a>
       <div class="entete-titre">
@@ -468,6 +549,7 @@ function parents() {
   const journal = [...store.journal()].reverse();
 
   app.append(html(`
+    ${fil([{ texte: `Suivi ${eleve.de()}` }])}
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour">←</a>
       <div class="entete-titre"><h1>Suivi ${echapper(eleve.de())}</h1></div>
@@ -638,9 +720,15 @@ function conversation(idBrut) {
   if (!conv) return aller('/parents');
 
   const prenom = eleve.eleve().prenom || 'Élève';
+  // Dans le fil d'Ariane, l'écran d'où l'on vient lui aussi ; à défaut (lien
+  // direct, page rechargée), « Mes progrès », où mène alors le retour.
+  const parent = cheminPrecedent === '/parents'
+    ? { texte: `Suivi ${eleve.de()}`, href: '#/parents' }
+    : { texte: 'Mes progrès', href: '#/progres' };
   // On y arrive depuis « Mes progrès » comme depuis le suivi parents : le
   // retour rend la main à l'écran d'où l'on vient, pas à l'un des deux.
   app.append(html(`
+    ${fil([parent, { texte: 'Conversation' }])}
     <header class="entete entete--secondaire">
       <button class="bouton-retour" data-action="retour" type="button" aria-label="Retour">←</button>
       <div class="entete-titre">
@@ -776,6 +864,7 @@ function telecharger(texte) {
 
 function reglages() {
   app.append(html(`
+    ${fil([{ texte: 'Réglages' }])}
     <header class="entete entete--secondaire">
       <a class="bouton-retour" href="#/" aria-label="Retour">←</a>
       <div class="entete-titre"><h1>Réglages</h1></div>
@@ -1011,7 +1100,11 @@ function bienvenue() {
 
   const ETAPES = [identite, cleMerlin, codeParental, pret];
   const suivante = () => { etape += 1; rendre(); };
-  const rendre = () => { app.replaceChildren(); ETAPES[etape](); };
+  // Le fil d'Ariane du site, réduit à « Installation » : un adulte la remplit,
+  // et l'appli n'a pas encore d'autre écran. Le nom de l'appli garde le lien
+  // par défaut, « ./ », qui recharge la page — « #/ » ne ferait rien quand
+  // l'adresse y est déjà.
+  const rendre = () => { app.replaceChildren(html(fil([{ texte: 'Installation' }], null))); ETAPES[etape](); };
 
   /** Le fil d'Ariane : trois points, pour qu'on sache où on en est. */
   const jalons = () => `
@@ -1230,6 +1323,7 @@ function bienvenue() {
 
 function demanderCode(destination) {
   app.append(html(`
+    ${fil([{ texte: 'Espace parents' }])}
     <section class="rideau">
       <p class="rideau-emoji">🔒</p>
       <h1>Espace parents</h1>

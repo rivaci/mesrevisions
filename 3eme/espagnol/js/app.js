@@ -20,6 +20,7 @@ import * as progres from './progres.js';
 import * as merlin from './merlin.js';
 import { autoCorrection, commeResultat, saisieSuspecte } from './ecrit.js';
 import { parler, voixPossible } from './voix.js';
+import { filHtml } from '../../../commun/fil.js';
 
 const app = document.getElementById('app');
 
@@ -83,12 +84,25 @@ function questionAffichee(item) {
 
 // ── Rendu ───────────────────────────────────────────────────────────────────
 
+// Le fil d'Ariane (commun/fil.js) : après le site, les écrans de l'appli.
+function filInterne() {
+  if (vue.ecran === 'accueil' || !vue.uniteId) return [];
+  const c = uniteCourante();
+  const texte = `Unidad ${c.numero}`;
+  if (vue.ecran === 'unite') return [{ texte }];
+  const ici = vue.ecran === 'fiche'
+    ? (vue.etapeId ? etapeParId(vue.etapeId).titre : 'Toute la fiche')
+    : ({ interro: 'Contrôle blanc', revoir: 'À revoir', dates: 'Quiz des dates' }[vue.mode] ?? etapeParId(vue.etapeId).titre);
+  return [{ texte, action: 'unite', donnees: { unite: c.id } }, { texte: ici }];
+}
+
 function rendre() {
-  if (vue.ecran === 'unite') app.innerHTML = vueUnite();
-  else if (vue.ecran === 'fiche') app.innerHTML = vueFiche();
-  else if (vue.ecran === 'exercice') app.innerHTML = vueExercice();
-  else if (vue.ecran === 'bilan') app.innerHTML = vueBilan();
-  else app.innerHTML = vueAccueil();
+  const contenu = vue.ecran === 'unite' ? vueUnite()
+    : vue.ecran === 'fiche' ? vueFiche()
+    : vue.ecran === 'exercice' ? vueExercice()
+    : vue.ecran === 'bilan' ? vueBilan()
+    : vueAccueil();
+  app.innerHTML = filHtml(filInterne(), { appli: { action: 'accueil' } }) + contenu;
 
   const cible = app.querySelector('[data-saisie]:not([readonly])') ?? app.querySelector('[data-focus]');
   if (cible) {
