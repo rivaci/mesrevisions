@@ -94,6 +94,77 @@ verifier('un calcul vide : vide', jugé('  ', 'mv-ex2').resultat === 'vide');
   verifier('et 1 m³ de ce matériau pèse 7 850 kg', item('mv-1m3').nombre === 7.85 * 1000);
 }
 
+// ── Chapitre 2, chapitre 3, la feuille ECE : chaque résultat recalculé ─────
+
+{
+  const [, c2, c3, ece] = CHAPITRES;
+  const de = (ch, id) => itemParId(ch, id);
+  const juge = (ch, saisie, id) => comparer(saisie, de(ch, id));
+  // Les compositions : neutrons = A − Z, électrons d'un ion = Z − charge.
+  const compositions = [['at-r-es', 245 - 99], ['at-r-ac', 217 - 89], ['at-r-ga', 31], ['at-r-na', 23 - 11], ['at-r-al', 13],
+    ['at-r-cl', 35 - 17], ['at-r-c', 12], ['at-r-a', 8 + 8], ['at-r-cl-e', 17 + 1], ['at-r-cl-p', 17], ['at-r-cl-n', 35 - 17],
+    ['at-r-na-ion', 11 - 1], ['at-r-mg-ion', 12 - 2], ['at-r-al-ion', 13 - 3], ['at-r-o-ion', 8 + 2], ['at-r-oxygene', 8]];
+  const fausses = compositions.filter(([id, n]) => de(c2, id).nombre !== n).map(([id]) => id);
+  verifier(`ch. 2 : chaque composition recalculée${fausses.length ? ` (${fausses.join(', ')})` : ''}`, fausses.length === 0);
+  verifier('ch. 2 : les exemples du cours dans la fiche (146, 128, 40)', JSON.stringify(c2.etapes.find((e) => e.id === 'a2-calculs').fiche[1].lignes.map((l) => l[3].match(/\*\*(\d+)\*\*/)[1])) === '["146","128","40"]');
+  verifier('ch. 2 : A pour les neutrons, Z pour les neutrons : expliqués', juge(c2, '245', 'at-r-es').raison === 'piege' && juge(c2, '99', 'at-r-es').raison === 'piege');
+  verifier('ch. 2 : Al²⁺ (11 électrons) est l\'erreur du cahier, expliquée', /Al³⁺/.test(juge(c2, '11', 'at-r-al-ion').message ?? ''));
+  verifier('ch. 2 : « nombre atomique » (le cahier) et « classification périodique » (le manuel) acceptés',
+    juge(c2, 'nombre atomique', 'at-t-z').resultat === 'juste' && juge(c2, 'classification périodique', 'at-t-tableau').resultat === 'juste');
+  verifier('ch. 2 : cation pour anion, et l\'inverse : expliqués', juge(c2, 'anion', 'at-t-cation').raison === 'piege' && juge(c2, 'cation', 'at-t-anion').raison === 'piege');
+  verifier('ch. 2 : l\'ordre des modèles est chronologique (Démocrite, 1805, 1897, 1910, Bohr)',
+    /Démocrite/.test(de(c2, 'at-o-modeles').elements[0]) && /Bohr/.test(de(c2, 'at-o-modeles').elements[4]));
+
+  verifier('ch. 3 : C₂H₅OH : 2 C, 5 + 1 = 6 H, 9 atomes', de(c3, 'id-r-ethanol-c').nombre === 2 && de(c3, 'id-r-ethanol-h').nombre === 5 + 1 && de(c3, 'id-r-ethanol-tout').nombre === 2 + 6 + 1);
+  verifier('ch. 3 : la masse se conserve, 12 + 32 = 44', de(c3, 'id-r-masse').nombre === 12 + 32);
+  // Les équations : mêmes atomes et même charge de chaque côté.
+  const bilan = (cote) => {
+    const total = {};
+    let charge = 0;
+    for (const [n, formule, q] of cote) {
+      for (const [, el, k] of formule.matchAll(/([A-Z][a-z]?)(\d*)/g)) total[el] = (total[el] ?? 0) + n * (Number(k) || 1);
+      charge += n * q;
+    }
+    return JSON.stringify([Object.entries(total).sort(), charge]);
+  };
+  verifier('ch. 3 : CH₄ + 2 O₂ → CO₂ + 2 H₂O est équilibrée, 4 oxygènes de chaque côté',
+    bilan([[1, 'CH4', 0], [2, 'O2', 0]]) === bilan([[1, 'CO2', 0], [2, 'H2O', 0]]) && de(c3, 'id-r-oxygene').nombre === 2 * 2);
+  verifier('ch. 3 : 2 H₂ + O₂ → 2 H₂O est équilibrée', bilan([[2, 'H2', 0], [1, 'O2', 0]]) === bilan([[de(c3, 'id-r-h2o').nombre, 'H2O', 0]]));
+  verifier('ch. 3 : 2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂ est la seule des trois équilibrée (atomes et charges)',
+    bilan([[2, 'Al', 0], [6, 'H', 1]]) === bilan([[2, 'Al', 3], [3, 'H2', 0]])
+    && bilan([[1, 'Al', 0], [1, 'H', 1]]) !== bilan([[1, 'Al', 3], [1, 'H2', 0]])
+    && bilan([[1, 'Al', 0], [2, 'H', 1]]) !== bilan([[1, 'Al', 3], [1, 'H2', 0]])
+    && de(c3, 'id-c-aluminium').attendu === '2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂');
+  // Les solutions du TP : ce que donnent les deux tests, d'après le tableau des tests.
+  const soude = { cuivre: 'bleu', ferrique: 'rouille', 'fer II': 'vert', zinc: 'blanc' };
+  const attendues = { 'id-c-cucl2': ['bleu', true], 'id-c-cuso4': ['bleu', false], 'id-c-fecl3': ['rouille', true], 'id-c-feso4': ['vert', false], 'id-c-zncl2': ['blanc', true], 'id-c-znso4': ['blanc', false] };
+  const incoherentes = Object.entries(attendues).filter(([id, [couleur, chlorure]]) => {
+    const i = de(c3, id);
+    const cation = Object.keys(soude).find((k) => i.attendu.includes(k));
+    return soude[cation] !== couleur || /chlorure/i.test(i.attendu) !== chlorure || !i.phrase.includes(couleur) || /blanc avec le nitrate/.test(i.phrase) !== chlorure;
+  }).map(([id]) => id);
+  verifier(`ch. 3 : les six solutions du TP suivent le tableau des tests${incoherentes.length ? ` (${incoherentes.join(', ')})` : ''}`, incoherentes.length === 0);
+
+  const v = Math.PI * 2 ** 2 * 10;
+  verifier('ECE : V = π × 2² × 10, et 125,6 (π ≈ 3,14) reste juste', Math.abs(de(ece, 'ec-r-volume').nombre - v) < 0.01 && juge(ece, '125,6', 'ec-r-volume').resultat === 'juste' && juge(ece, '126', 'ec-r-volume').resultat === 'juste');
+  verifier('ECE : ρ = 60 000 ÷ V, et 477 comme 478 (avec V = 125,6) justes', Math.abs(de(ece, 'ec-r-rho').nombre - 60000 / v) < 0.05
+    && juge(ece, '477', 'ec-r-rho').resultat === 'juste' && juge(ece, String(Math.round(60000 / 125.6)), 'ec-r-rho').resultat === 'juste');
+  verifier('ECE : les tonnes gardées, le carré oublié, le diamètre : reconnus', juge(ece, '0,477', 'ec-r-rho').raison === 'piege'
+    && juge(ece, String(Math.round(60000 / (Math.PI * 2 * 10))), 'ec-r-rho').raison === 'piege' && juge(ece, '119,4', 'ec-r-rho').raison === 'piege');
+  const sel = c => ece.etapes.find((e) => e.id === 'e1-solubilite').fiche[0].lignes[0][c].replace(' g', '');
+  verifier('ECE : les masses viennent du tableau (367 à 50 °C, 379 à 80 °C)', sel(0) === '367' && sel(3) === '379');
+  verifier('ECE : 367 × 3,5 ; 379 × 0,75 ; 400 − 284,25', Math.abs(de(ece, 'ec-r-50').nombre - 367 * 3.5) < 1e-9
+    && Math.abs(de(ece, 'ec-r-80').nombre - 379 * 0.75) < 1e-9 && Math.abs(de(ece, 'ec-r-reste').nombre - (400 - 379 * 0.75)) < 1e-9);
+  verifier('ECE : 17 × 1,67 et 17 × 9,109 ; 154,9 arrondi juste ; 18 électrons (l\'ion) reconnu',
+    Math.abs(de(ece, 'ec-r-mp').nombre - 17 * 1.67) < 1e-9 && Math.abs(de(ece, 'ec-r-me').nombre - 17 * 9.109) < 1e-9
+    && juge(ece, '154,9', 'ec-r-me').resultat === 'juste' && juge(ece, String(18 * 9.109).replace('.', ','), 'ec-r-me').raison === 'piege');
+  const part = (17 * 9.109e-31) / (35 * 1.67e-27 + 17 * 9.109e-31) * 100;
+  verifier('ECE : les électrons font environ 0,03 % de l\'atome de chlore', part > 0.02 && part < 0.04 && /0,03 %/.test(de(ece, 'ec-c-part').attendu));
+  verifier('ECE : 2,839 × 10⁻²⁶ et 1,549 × 10⁻²⁹ kg', Math.abs(28.39e-27 - 2.839e-26) < 1e-35 && Math.abs(17 * 9.109e-31 - 1.549e-29) < 1e-32
+    && de(ece, 'ec-c-mp').attendu === '2,839 × 10⁻²⁶ kg' && de(ece, 'ec-c-me').attendu === '1,549 × 10⁻²⁹ kg');
+  verifier('le module ECE n\'est pas un chapitre : son nom, son étoile', ece.surtitre === 'Révision ECE' && ece.badge === '★');
+}
+
 // ── Les confusions prévues ──────────────────────────────────────────────────
 
 verifier('« soluté » pour le solvant, et l\'inverse', piege('soluté', 'so-t-solvant') && piege('solvant', 'so-t-solute'));

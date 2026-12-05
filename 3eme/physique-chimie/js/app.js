@@ -25,6 +25,9 @@ import { filHtml } from '../../../commun/fil.js';
 
 const app = document.getElementById('app');
 
+// « Chapitre 2 », ou le nom d'un module qui n'est pas un chapitre du cours (« Révision ECE »).
+const etiquette = (c) => c.surtitre ?? `Chapitre ${c.numero}`;
+
 let profil = progres.charger();
 let vue = { ecran: 'accueil' };
 
@@ -84,7 +87,7 @@ function questionAffichee(item) {
 function filInterne() {
   if (vue.ecran === 'accueil' || !vue.chapitreId) return [];
   const c = chapitreCourant();
-  const texte = `Chapitre ${c.numero}`;
+  const texte = `${etiquette(c)}`;
   if (vue.ecran === 'chapitre') return [{ texte }];
   const ici = vue.ecran === 'fiche'
     ? (vue.etapeId ? etapeParId(vue.etapeId).titre : 'Toute la fiche')
@@ -115,9 +118,9 @@ function vueAccueil() {
     const faites = c.etapes.filter((e) => profil.etapes[e.id]?.faite).length + (n ? 1 : 0);
     return `
       <button class="unite" data-action="chapitre" data-chapitre="${c.id}">
-        <span class="unite-numero">${c.numero}</span>
+        <span class="unite-numero">${c.badge ?? c.numero}</span>
         <span class="unite-corps">
-          <span class="unite-surtitre">Chapitre ${c.numero}</span>
+          <span class="unite-surtitre">${etiquette(c)}</span>
           <span class="unite-titre">${echapper(c.titre)}</span>
           <span class="unite-detail">${faites} / ${c.etapes.length + 1} étapes${n ? ` · contrôle blanc ${formatNote(n)}` : ''}</span>
         </span>
@@ -225,7 +228,7 @@ function vueChapitre() {
   return `
     <header class="entete-section">
       <button class="retour" data-action="accueil">← Mes chapitres</button>
-      <p class="surtitre">Chapitre ${c.numero}</p>
+      <p class="surtitre">${etiquette(c)}</p>
       <h1>${echapper(c.titre)}</h1>
       <p class="sous-titre">${echapper(c.detail)}</p>
     </header>
@@ -287,7 +290,7 @@ function vueFiche() {
 
   return `
     <header class="entete-section">
-      <button class="retour" data-action="chapitre" data-chapitre="${c.id}">← Chapitre ${c.numero}</button>
+      <button class="retour" data-action="chapitre" data-chapitre="${c.id}">← ${etiquette(c)}</button>
       <h1>${seule ? echapper(seule.titre) : 'Toute la fiche'}</h1>
       <p class="sous-titre">${seule
         ? `${echapper(seule.sousTitre)} — lis la fiche une minute, puis entraîne-toi.`
@@ -587,7 +590,7 @@ function vueBilan() {
 
   return `
     <header class="entete-section">
-      <button class="retour" data-action="chapitre" data-chapitre="${c.id}">← Chapitre ${c.numero}</button>
+      <button class="retour" data-action="chapitre" data-chapitre="${c.id}">← ${etiquette(c)}</button>
       <h1>${echapper(titre)}</h1>
       <p class="sous-titre">${echapper(resume)}</p>
     </header>

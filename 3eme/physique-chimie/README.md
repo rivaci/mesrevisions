@@ -33,6 +33,42 @@ Le cours appelle « condensation » le passage gaz → solide et « liquéfactio
 le passage gaz → liquide : on le suit, et la fiche prévient que la vie
 courante dit « condensation » pour la buée.
 
+## Le chapitre « Réaction chimique » : chapitres 2 et 3, et le module ECE
+
+D'après le cahier d'Evan (« Réaction chimique » : I. L'atome, II. Le tableau
+périodique, III. Espèce chimique – Ions, IV. Réactions chimiques), deux
+documents du Drive (la feuille « Révision ECE » et le TP « Reconnaissance des
+ions ») et quatre pages du manuel de révision transmises par Denis (la
+structure de la matière, l'identification des ions). Trop long pour une
+heure, il fait deux chapitres de l'appli.
+
+| Chapitre | Séances | Durée |
+|---|---|---|
+| 2 · *L'atome et les ions* | L'atome (particules, modèles de Démocrite à Bohr) · Le tableau périodique (Z, A, la notation, compter protons, neutrons, électrons) · Les ions (cation, anion, composition, solutions ioniques) | ~48 min |
+| 3 · *Identifier les ions ; les réactions chimiques* | Les tests des ions et le TP des trois solutions · Espèce chimique, formule, réactifs, produits, équation équilibrée | ~37 min |
+| ★ *Révision ECE* | La feuille, exercice par exercice : le Parthénon (masse volumique), la solubilité du sel, l'ion chlorure et ses masses | ~27 min |
+
+Le module ECE n'est pas un chapitre du cours : il porte `surtitre: 'Révision
+ECE'` et `badge: '★'`, que l'appli affiche à la place de « Chapitre N ».
+Chaque résultat est **recalculé par les tests** : compositions (A − Z, Z ±
+charge), équations équilibrées (atomes et charges comptés), les six solutions
+du TP d'après le tableau des tests, π × 2² × 10, 60 000 ÷ V, 379 × 0,75,
+17 × 1,67, 17 × 9,109. L'appli ne lit pas les puissances de dix tapées au
+clavier : on calcule le produit, puis on choisit la bonne écriture.
+
+Ce que les sources disent différemment :
+
+- le cahier écrit « Al + H⁺ → Al²⁺ + H₂ » : l'ion aluminium est **Al³⁺** (le
+  manuel, le tableau de la feuille ECE) ; l'équation équilibrée est
+  2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂. La fiche le dit, et « 11 électrons » pour Al³⁺
+  est reconnu ;
+- Fe²⁺ avec la soude : « vert » (TP) ou « vert foncé » (manuel) ;
+- « nombre atomique » et « numéro atomique » (le cahier), « classification
+  périodique » (le manuel) : tous acceptés.
+
+La page visuelle [`tableau-periodique.html`](tableau-periodique.html),
+liée depuis l'accueil, montre la même matière en schémas qu'on manipule.
+
 ## Ce qui est propre à la physique-chimie : les calculs
 
 Un item qui porte un `nombre` attend un **résultat de calcul**. Le moteur lit
