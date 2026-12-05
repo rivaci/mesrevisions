@@ -25,7 +25,7 @@
       <p class="surtitre">Physique-chimie · 3<sup>e</sup> · Réaction chimique</p>
       <h1>Le tableau périodique, en images</h1>
       <p class="chapeau">Pour lire le tableau, il faut savoir trois choses : <strong>ce qu'il y a dans un atome</strong>,
-        <strong>ce que dit une case</strong>, et <strong>comment on compte</strong>. Touche les schémas : ils bougent.</p>
+        <strong>ce que dit une case</strong>, et <strong>comment on compte</strong>. Les schémas se touchent, et les atomes tournent.</p>
       <ol class="sommaire">
         <li><a href="#atome">L'atome</a></li>
         <li><a href="#case">Une case, un atome</a></li>
@@ -47,9 +47,9 @@
       <p>On a longtemps cru que l'atome était la plus petite chose de l'univers. Les découvertes des XIX<sup>e</sup> et
         XX<sup>e</sup> siècles ont montré qu'il est fait de particules encore plus petites :</p>
       <ul class="particules">
-        <li><span class="bille bille--proton">+</span> <strong>les protons</strong>, chargés positivement ;</li>
-        <li><span class="bille bille--neutron"></span> <strong>les neutrons</strong>, sans charge électrique ;</li>
-        <li><span class="bille bille--electron">−</span> <strong>les électrons</strong>, chargés négativement.</li>
+        <li><span class="bille bille--proton">+</span> <span><strong>les protons</strong>, chargés positivement ;</span></li>
+        <li><span class="bille bille--neutron"></span> <span><strong>les neutrons</strong>, sans charge électrique ;</span></li>
+        <li><span class="bille bille--electron">−</span> <span><strong>les électrons</strong>, chargés négativement.</span></li>
       </ul>
       <p>Protons et neutrons s'appellent ensemble les <strong>nucléons</strong> : ils forment le <strong>noyau</strong>, au
         centre. Les électrons « orbitent » autour (c'est le <strong>modèle de Bohr</strong>).</p>
@@ -73,7 +73,9 @@
         <button type="button" data-montrer="a"><span class="a">A</span> les nucléons</button>
         <button type="button" data-montrer="e">les électrons</button>
       </div>
+      <p class="petit echelle">Schéma pas à l'échelle : en vrai, le noyau est minuscule par rapport à l'atome.</p>
       <div class="compte" data-compte></div>
+      <p class="petit couches" data-couches></p>
       <ul class="legende-case">
         <li><span class="z">Z</span>, en haut à gauche : le <strong>numéro atomique</strong> = le <strong>nombre de
           protons</strong>. C'est lui qui dit de quel élément il s'agit.</li>
@@ -111,6 +113,7 @@
       <p class="petit">Les trois premières lignes, comme sur ta feuille de révision : <span class="z">Z</span> en rouge,
         <span class="a">A</span> en bleu. Touche une case.</p>
       <div class="mini-tableau" data-mini-tableau></div>
+      <p class="info-mini" data-mini-info>Touche une case : on te dit ce qu'elle contient.</p>
       <p>Et ça continue : d'après les travaux du chimiste russe <strong>Dimitri Mendeleïev</strong>, le tableau classe
         les <strong>118 éléments</strong> connus aujourd'hui.</p>
       <button type="button" class="principal" data-ranger>▶ Voir le rangement par Z</button>
@@ -126,6 +129,8 @@
       <p>Un même élément a <strong>toujours le même numéro atomique Z</strong>, mais il peut avoir un <strong>nombre de
         masse A différent</strong> : même nombre de protons, pas le même nombre de neutrons.
         <span class="petit">(On les appelle des <em>isotopes</em> ; le mot n'est pas dans ton cours.)</span></p>
+      <p>C'est pour ça que le grand tableau de la partie 4 ne donne que Z : le A écrit sur ta feuille (35 pour le
+        chlore) est celui de l'atome <strong>le plus courant</strong> de l'élément.</p>
       <div class="paires" data-isotopes></div>
     </section>
 
@@ -142,8 +147,8 @@
           <p class="ion-symbole" data-ion-symbole></p>
           <p class="ion-nom" data-ion-nom></p>
           <div class="ion-boutons">
-            <button type="button" data-electron="-1">− un électron</button>
-            <button type="button" data-electron="1">+ un électron</button>
+            <button type="button" data-electron="-1">Enlever un électron</button>
+            <button type="button" data-electron="1">Ajouter un électron</button>
           </div>
           <p class="ion-calcul" data-ion-calcul></p>
         </div>
@@ -164,7 +169,7 @@
     <section class="carte" id="atoi">
       <p class="numero">7</p>
       <h2>À toi de compter</h2>
-      <p>Tape le nombre, puis « Vérifier ». Le tableau de la partie 4 donne les Z et les A.</p>
+      <p>Tape le nombre, puis « Vérifier ». A et Z sont écrits devant chaque question.</p>
       <div data-quiz></div>
       <p class="suite"><a href="./">Pour t'entraîner davantage : l'appli de physique-chimie →</a></p>
     </section>

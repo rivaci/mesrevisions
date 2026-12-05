@@ -115,7 +115,7 @@ function atomeSvg({ z, a, electrons = z, nom = '' }) {
     return `<g class="couche">${points}${tourner(150, 150, DUREES[k])}</g>`;
   }).join('');
   return `<svg class="atome-svg" viewBox="0 0 300 300" role="img"
-    aria-label="Atome ${nom} : ${z} protons et ${a - z} neutrons dans le noyau, ${electrons} électrons autour">
+    aria-label="${electrons === z ? 'Atome' : 'Ion'} ${nom} : ${z} protons et ${a - z} neutrons dans le noyau, ${electrons} électrons autour">
     ${orbites}${noyauSvg(z, a, 150, 150, 46)}${electronsSvg}</svg>`;
 }
 
@@ -160,9 +160,9 @@ $('[data-zoom]').innerHTML = `
     <g>
       <circle cx="510" cy="95" r="62" fill="none" stroke="#cfd5e2" stroke-dasharray="3 4"/>
       <circle cx="510" cy="95" r="36" fill="none" stroke="#cfd5e2" stroke-dasharray="3 4"/>
-      <circle cx="510" cy="95" r="9" fill="#e0484d"/><circle cx="505" cy="91" r="5" fill="#a3abbb"/>
+      <circle cx="505" cy="91" r="6" fill="#e0484d"/><circle cx="515" cy="99" r="6" fill="#e0484d"/>
+      <circle cx="515" cy="90" r="6" fill="#a3abbb"/><circle cx="505" cy="100" r="6" fill="#a3abbb"/>
       <circle cx="546" cy="95" r="6" fill="#3f8ef0"/><circle cx="474" cy="95" r="6" fill="#3f8ef0"/>
-      <circle cx="510" cy="33" r="6" fill="#3f8ef0"/><circle cx="555" cy="139" r="6" fill="#3f8ef0"/>
       <text x="510" y="185" text-anchor="middle" font-size="15" fill="#5c6579">un atome</text>
     </g>
   </svg>`;
@@ -186,6 +186,7 @@ function dessinerCase() {
     <div class="c-proton"><strong>${e.z}</strong><span>protons</span><small>= Z</small></div>
     <div class="c-neutron"><strong>${e.a - e.z}</strong><span>neutrons</span><small>= A − Z = ${e.a} − ${e.z}</small></div>
     <div class="c-electron"><strong>${e.z}</strong><span>électrons</span><small>= Z (neutre)</small></div>`;
+  $('[data-couches]').textContent = `Les électrons sur les couches, comme sur ta feuille : ${couches(e.z).map((n, k) => `${NOMS_COUCHES[k]} ${n}`).join(' · ')}.`;
   for (const b of document.querySelectorAll('#case .boutons-montrer button')) b.setAttribute('aria-pressed', String(b.dataset.montrer === montrer));
   for (const b of document.querySelectorAll('[data-choix-element] button')) b.setAttribute('aria-pressed', String(Number(b.dataset.z) === e.z));
 }
@@ -216,7 +217,7 @@ function dessinerNotation() {
       <p>électrons = <span class="z">Z</span> = <span class="egal">${e.z}</span></p>
       <p>neutrons = <span class="a">A</span> − <span class="z">Z</span> = ${e.a} − ${e.z} = <span class="egal">${e.a - e.z}</span></p>
     </div>`;
-  for (const b of document.querySelectorAll('[data-exemples] button')) b.setAttribute('aria-pressed', String(exemple?.z === Number(b.dataset.z)));
+  for (const b of document.querySelectorAll('[data-exemples] button')) b.setAttribute('aria-pressed', String((exemple?.z ?? 0) === Number(b.dataset.z)));
 }
 
 $('[data-exemples]').innerHTML = [...EXEMPLES.map((e) => ({ ...e, cours: true }))].map((e) => `
@@ -261,8 +262,8 @@ $('[data-mini-tableau]').addEventListener('click', (ev) => {
   if (!b) return;
   choisir(Number(b.dataset.z));
   const e = courant;
-  $('[data-grand-info]').innerHTML = `<strong>${e.nom}</strong> : <span class="z">Z = ${e.z}</span> → ${e.z} protons ;
-    <span class="a">A = ${e.a}</span> → ${e.a} − ${e.z} = ${e.a - e.z} neutrons. (Le schéma de la partie 2 l'affiche.)`;
+  $('[data-mini-info]').innerHTML = `<strong>${e.nom}</strong> : <span class="z">Z = ${e.z}</span> → ${e.z} protons ;
+    <span class="a">A = ${e.a}</span> → ${e.a} − ${e.z} = ${e.a - e.z} neutrons. Le schéma de la partie 2 le montre.`;
 });
 
 function positionGrande(z) {
@@ -298,7 +299,7 @@ $('[data-grand-tableau]').addEventListener('click', (ev) => {
   const z = Number(b.dataset.z);
   const e = parZ(z);
   const nom = e ? e.nom.toLowerCase() : DU_COURS[z];
-  $('[data-grand-info]').innerHTML = `<span class="z">Z = ${z}</span> : ${SYMBOLES[z - 1]}${nom ? ` (${nom})` : ''}, donc <strong>${z} protons</strong> dans le noyau.`;
+  $('[data-grand-info]').innerHTML = `<span class="z">Z = ${z}</span> : ${SYMBOLES[z - 1]}${nom ? `, ${nom}` : ''} — <strong>${z} protons</strong> dans le noyau.`;
 });
 $('[data-ranger]').addEventListener('click', () => {
   const cases = [...document.querySelectorAll('.rangement .gc[data-z]')].sort((x, y) => x.dataset.z - y.dataset.z);
@@ -348,7 +349,8 @@ function dessinerIon() {
   $('[data-atome-ion]').innerHTML = atomeSvg({ z: e.z, a: e.a, electrons: ion.electrons, nom: e.nom });
   $('[data-ion-symbole]').innerHTML = `${e.s}<sup>${charge(c)}</sup>`;
   const nature = c === 0 ? 'un atome neutre' : c > 0 ? 'un ion positif : un cation' : 'un ion négatif : un anion';
-  const leBon = c === ion.courant ? ` — c'est ${ion.nomIon}, celui qu'on rencontre` : '';
+  const leBon = c === ion.courant ? ` — c'est ${ion.nomIon}, celui qu'on rencontre`
+    : c !== 0 ? ` — mais cet ion n'existe pas en vrai : ${e.s} donne ${e.s}${charge(ion.courant)}` : '';
   const nomEl = $('[data-ion-nom]');
   nomEl.textContent = `${nature}${leBon}`;
   nomEl.className = `ion-nom${c > 0 ? ' cation' : c < 0 ? ' anion' : ''}`;
@@ -386,9 +388,9 @@ const QUESTIONS = [
     explication: 'Atome neutre : autant d\'électrons que de protons, Z = 13.',
   },
   {
-    a: 35, z: 17, s: 'Cl', c: -1, question: 'Combien d\'électrons dans cet ion ?', reponse: 18,
-    pieges: { 17: '17, c\'est l\'atome de chlore, neutre. L\'ion Cl⁻ a gagné un électron : 18.', 16: 'Le signe − veut dire un électron EN PLUS (il est négatif) : 17 + 1 = 18.' },
-    explication: 'Cl⁻ : un électron de plus que de protons, 17 + 1 = 18.',
+    a: 16, z: 8, s: 'O', c: -2, question: 'Combien d\'électrons dans cet ion ?', reponse: 10,
+    pieges: { 8: '8, c\'est l\'atome d\'oxygène, neutre (ou ses neutrons). O²⁻ a gagné 2 électrons : 8 + 2 = 10.', 6: 'Le signe − veut dire des électrons EN PLUS : 8 + 2 = 10.', 16: '16, c\'est A, les nucléons. Les électrons de O²⁻ : 8 + 2 = 10.' },
+    explication: 'O²⁻ : deux électrons de plus que de protons, 8 + 2 = 10.',
   },
   {
     a: 16, z: 8, s: 'O', c: 0, question: 'Combien de nucléons ?', reponse: 16,
@@ -410,7 +412,7 @@ const QUESTIONS = [
 $('[data-quiz]').innerHTML = QUESTIONS.map((q, i) => `
   <div class="question" data-question="${i}">
     <p class="enonce">
-      <span class="mini-notation"><span class="hautbas"><span class="a">${q.a}</span><span class="z">${q.z}</span></span>${q.s}${q.c ? `<span class="charge">${charge(q.c)}</span>` : ''}</span>
+      <span class="mini-notation"><span class="hautbas"><span class="a">${q.a}</span><span class="z">${q.z}</span></span>${q.s}${q.c ? `<span class="charge">${Math.abs(q.c) === 1 ? '' : Math.abs(q.c)}${q.c > 0 ? '+' : '−'}</span>` : ''}</span>
       <span>${q.question}</span>
     </p>
     <form><input inputmode="numeric" autocomplete="off" aria-label="${q.question}" placeholder="?"><button type="submit" class="principal">Vérifier</button></form>
@@ -420,9 +422,15 @@ $('[data-quiz]').addEventListener('submit', (ev) => {
   ev.preventDefault();
   const bloc = ev.target.closest('[data-question]');
   const q = QUESTIONS[Number(bloc.dataset.question)];
-  const lu = Number(String(bloc.querySelector('input').value).replace(',', '.').trim());
+  const saisie = String(bloc.querySelector('input').value).replace(',', '.').trim();
   const verdict = bloc.querySelector('.verdict');
   verdict.hidden = false;
+  if (saisie === '' || Number.isNaN(Number(saisie))) {
+    verdict.className = 'verdict';
+    verdict.textContent = 'Tape un nombre.';
+    return;
+  }
+  const lu = Number(saisie);
   if (lu === q.reponse) {
     verdict.className = 'verdict juste';
     verdict.textContent = `✓ Juste : ${q.explication}`;

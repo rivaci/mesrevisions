@@ -150,6 +150,10 @@ sup { line-height: 0; }
 .compte .c-neutron strong { color: #6b7488; }
 .compte .c-electron strong { color: var(--electron); }
 .compte small { display: block; font-size: 0.75rem; color: var(--encre-douce); }
+.echelle { margin: 4px 0 10px !important; text-align: center; font-style: italic; }
+.couches { margin: -6px 0 12px !important; text-align: center; }
+.info-mini { min-height: 1.5em; margin: -6px 0 14px !important; font-size: 0.92rem; }
+.question .verdict:not(.juste):not(.faux) { background: var(--fond); color: var(--encre-douce); }
 
 .legende-case { margin: 0; padding-left: 18px; }
 .legende-case li { margin: 6px 0; }
@@ -276,7 +280,7 @@ sup { line-height: 0; }
 .question .mini-notation { font-weight: 700; font-size: 1.4rem; display: inline-flex; align-items: center; }
 .question .mini-notation .hautbas { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 0.8rem; line-height: 1; margin-right: 2px; }
 .question .mini-notation .hautbas .a { margin-bottom: 4px; }
-.question .mini-notation .charge { align-self: flex-start; font-size: 0.8rem; }
+.question .mini-notation .charge { align-self: flex-start; font-size: 0.95rem; margin-left: 1px; }
 .question form { display: flex; gap: 8px; }
 .question input {
   width: 110px; padding: 8px 10px; border: 1px solid var(--bordure); border-radius: 10px; font: inherit;
