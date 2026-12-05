@@ -219,47 +219,6 @@ verifier('un paragraphe arrivé d\'un coup, si', saisieSuspecte('', 'In 1328, Ch
   verifier('« 2.5 bilion » : presque, l\'orthographe', comparer('2.5 bilion', de3('p-1950')).resultat === 'presque');
 }
 
-// ── Le chapitre 4 : les dates du cours, ses écarts ─────────────────────────
-//
-// Le cours dit 750 pour la fin des Mérovingiens (751 chez les historiens) :
-// 750 est juste, 751 « presque », expliqué. Les dates proches ne se confondent
-// jamais sans message.
-
-{
-  const c4 = CHAPITRES.find((x) => x.id === 'ch04');
-  const de4 = (id) => itemParId(c4, id);
-  const juge4 = (saisie, id) => comparer(saisie, de4(id));
-  verifier('ch. 4 : 750 juste ; 751 presque, expliqué ; 800 faux, expliqué', juge4('750', 'h4-750').resultat === 'juste'
-    && juge4('751', 'h4-750').resultat === 'presque' && juge4('751', 'h4-750').raison === 'piege'
-    && juge4('800', 'h4-750').resultat === 'faux' && juge4('800', 'h4-750').raison === 'piege');
-  verifier('ch. 4 : 330 et 395 se confondent, expliqué dans les deux sens', juge4('330', 'h4-395').raison === 'piege' && juge4('395', 'h4-330').raison === 'piege');
-  verifier('ch. 4 : 800 et 814 se confondent, expliqué', juge4('814', 'h4-800').raison === 'piege' && juge4('800', 'h4-qd-814').raison === 'piege');
-  verifier('ch. 4 : Leo III, Leo 3rd, Pope Leo justes ; Leo II faux', juge4('Leo III', 'h4-leo').resultat === 'juste'
-    && juge4('Leo 3rd', 'h4-leo').resultat === 'juste' && juge4('Pope Leo', 'h4-leo').resultat === 'juste' && juge4('Leo II', 'h4-leo').resultat === 'faux');
-  verifier('ch. 4 : Clovis juste ; Charlemagne et Pippin expliqués', juge4('Clovis', 'h4-clovis').resultat === 'juste'
-    && juge4('Charlemagne', 'h4-clovis').raison === 'piege' && juge4('Pippin', 'h4-clovis').raison === 'piege');
-  verifier('ch. 4 : Istanbul faux, expliqué ; Rome juste pour le lieu du couronnement ; Constantinople expliqué',
-    juge4('Istanbul', 'h4-renamed').resultat === 'faux' && juge4('Istanbul', 'h4-renamed').raison === 'piege'
-    && juge4('in Rome', 'h4-d-where').resultat === 'juste' && juge4('Constantinople', 'h4-d-where').raison === 'piege');
-  verifier('ch. 4 : « 800 AD », « in 750 AD », « Christmas Day 800 » justes', juge4('800 AD', 'h4-qd-800').resultat === 'juste'
-    && juge4('in 750 AD', 'h4-750').resultat === 'juste' && juge4('Christmas Day 800', 'h4-800').resultat === 'juste' && juge4('413 AD', 'h4-c-413').resultat === 'juste');
-  verifier('ch. 4 : « St Peter\'s Basilica, Rome » juste ; « basilique Saint-Pierre » presque, en français', juge4('St Peter\'s Basilica, Rome', 'h4-d-where').resultat === 'juste'
-    && juge4('basilique Saint-Pierre', 'h4-d-where').resultat === 'presque');
-  verifier('ch. 4 : les fautes d\'orthographe sont « presque », plus acceptées (dinasty, basilius)', juge4('dinasty', 'h4-t-dynasty').resultat === 'presque'
-    && juge4('basilius', 'h4-basileus').resultat === 'presque');
-  verifier('ch. 4 : chaque question se comprend seule (ni « him » ni « this situation » en tête)',
-    ['h4-leo', 'h4-r-authority', 'h4-l-fragmentation', 'h4-l-why', 'h4-d-when'].every((id) => !/\b(him|he|them|this situation)\b/.test(de4(id).question ?? de4(id).phrase)));
-  verifier('ch. 4 : theocracy et despotic se confondent, expliqué dans les deux sens', juge4('despotic', 'h4-theocracy').raison === 'piege' && juge4('theocracy', 'h4-despotic').raison === 'piege');
-
-  const chrono = de4('h4-chrono').evenements.map((e) => Number(e.date));
-  verifier('ch. 4 : la chronologie est dans l\'ordre des dates', chrono.every((d, k) => k === 0 || d > chrono[k - 1]));
-  const lignesDates = c4.etapes.find((e) => e.id === 'ch04-chrono').fiche[0].lignes.map((l) => l.match(/\*\*(\d+)\*\*/)[1]);
-  verifier('ch. 4 : la fiche des dates et la chronologie disent les mêmes dates', lignesDates.join() === chrono.join());
-  const groupes = new Set(c4.quizDates.items.map((i) => i.groupe));
-  verifier('ch. 4 : le quiz des dates pose chaque date de la chronologie', chrono.every((d) => groupes.has(String(d))) && groupes.size === chrono.length);
-  verifier('ch. 4 : Merlin connaît les écarts du cours (750, Verdun)', /750/.test(c4.profilMerlin) && /751/.test(c4.profilMerlin) && /Verdun/.test(c4.profilMerlin));
-}
-
 // ── Bilan ───────────────────────────────────────────────────────────────────
 
 if (echecs.length) {

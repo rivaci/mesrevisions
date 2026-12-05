@@ -5,129 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mes révisions</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
-  <style>
-    body {
-      max-width: 34rem;
-      margin: 0 auto;
-      padding: 3rem 1.25rem;
-      background: #f4f6fb;
-      color: #16233a;
-      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-    h1 { font-size: 1.5rem; }
-    p { color: #5b6a83; }
-    a.appli {
-      display: block;
-      margin-top: 1.5rem;
-      padding: 1.25rem;
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 1px 2px rgb(22 35 58 / 8%), 0 6px 18px rgb(22 35 58 / 6%);
-      color: inherit;
-      text-decoration: none;
-    }
-    a.appli strong { display: block; font-size: 1.05rem; }
-    a.appli span { color: #5b6a83; font-size: 0.9rem; }
-    a.appli.merlin { background: #efecfa; }
-  </style>
+  <link rel="stylesheet" href="commun/accueil.css">
 </head>
 <body>
   <h1>📚 Mes révisions</h1>
-  <p>Applications de révision, une par matière.</p>
+  <p>Applications de révision, rangées par classe, puis une par matière.</p>
 
-  <a class="appli" href="3eme/maths/">
-    <strong>📏 Mathématiques — en 3<sup>e</sup></strong>
-    <span>Chaque chapitre repris au fil des cours de l'année, une épreuve blanche d'une heure notée sur 20, et « Entraîne-moi » avec Merlin</span>
+  <a class="appli" href="3eme/">
+    <strong>3<sup>e</sup></strong>
+    <span>Français, littérature, mathématiques, histoire-géographie et EMC, histoire SI, anglais, espagnol, SVT, physique-chimie, technologie</span>
   </a>
 
-  <a class="appli" href="3eme/francais/">
-    <strong>✍️ Français — en 3<sup>e</sup></strong>
-    <span>Chaque leçon reprise au fil des cours : les classes grammaticales, puis les cartes mentales de révision (fonctions, temps, point de vue, participe passé)</span>
+  <a class="appli" href="5eme/">
+    <strong>5<sup>e</sup></strong>
+    <span>Français, mathématiques, histoire, histoire SI, espagnol, SVT</span>
   </a>
 
-  <a class="appli" href="3eme/litterature/">
-    <strong>📖 Français, la littérature — en 3<sup>e</sup></strong>
-    <span>Les cours de littérature à bachoter avant le contrôle : l'autobiographie en 45 minutes, des QCM comme au contrôle</span>
+  <a class="appli" href="4eme/">
+    <strong>4<sup>e</sup> · l'été avant la 3<sup>e</sup></strong>
+    <span>Mathématiques, histoire-géographie</span>
   </a>
 
-  <a class="appli" href="3eme/espagnol/">
-    <strong>🎨 Espagnol LV2 — en 3<sup>e</sup></strong>
-    <span>Chaque unité du livre reprise au fil des cours : une heure au plus, en trois séances et un contrôle blanc</span>
-  </a>
-
-  <a class="appli" href="3eme/histoire-si/">
-    <strong>📜 Histoire, section internationale — en 3<sup>e</sup></strong>
-    <span>Chaque chapitre du cours d'histoire en anglais, repris au fil des cours : les faits, les dates dans l'ordre, des paragraphes corrigés, un contrôle blanc</span>
-  </a>
-
-  <a class="appli" href="3eme/anglais/">
-    <strong>🔤 Anglais, le vocabulaire — en 3<sup>e</sup></strong>
-    <span>Les listes de vocabulaire à réviser avant le contrôle : Animal Farm, The Internationale et Mother, la feuille d'Evan, le glossaire et la liste complète d'Animal Farm, le mot d'après sa définition, des phrases corrigées par Merlin</span>
-  </a>
-
-  <a class="appli" href="3eme/geographie/">
-    <strong>🌍 Histoire-géographie et EMC — en 3<sup>e</sup></strong>
-    <span>Chaque chapitre d'histoire, de géographie et d'EMC repris au fil des cours : le vocabulaire, les dates, les documents, et des textes construits corrigés</span>
-  </a>
-
-  <a class="appli" href="3eme/physique-chimie/">
-    <strong>⚗️ Physique-chimie — en 3<sup>e</sup></strong>
-    <span>Chaque chapitre repris au fil des cours : les définitions, les calculs jugés à la virgule près, les TP, et des réponses rédigées corrigées</span>
-  </a>
-
-  <a class="appli" href="3eme/svt/">
-    <strong>🧬 SVT — en 3<sup>e</sup></strong>
-    <span>Chaque chapitre repris au fil des cours : les définitions, les expériences, les tableaux, et des réponses rédigées corrigées</span>
-  </a>
-
-  <a class="appli" href="3eme/technologie/">
-    <strong>⚙️ Technologie — en 3<sup>e</sup></strong>
-    <span>Les fiches du cours à réviser avant le contrôle : objets techniques, SysML, énergie et chaîne d'énergie, réseau local, et des réponses rédigées corrigées</span>
-  </a>
-
-  <a class="appli" href="5eme/maths/">
-    <strong>➗ Mathématiques — en 5<sup>e</sup></strong>
-    <span>Chaque chapitre repris au fil des cours de l'année, pendant qu'il est encore frais</span>
-  </a>
-
-  <a class="appli" href="5eme/espagnol/">
-    <strong>💬 Espagnol LV2 — en 5<sup>e</sup></strong>
-    <span>Chaque unité du livre reprise au fil des cours : trente minutes de révision, pas plus</span>
-  </a>
-
-  <a class="appli" href="5eme/histoire-si/">
-    <strong>🏰 Histoire, section internationale — en 5<sup>e</sup></strong>
-    <span>Chaque chapitre du cours d'histoire en anglais, repris au fil des cours : les faits, les rois sans les confondre, les dates dans l'ordre, des écrits courts corrigés, un contrôle blanc</span>
-  </a>
-
-  <a class="appli" href="5eme/svt/">
-    <strong>🌋 SVT — en 5<sup>e</sup></strong>
-    <span>Chaque chapitre repris au fil des cours : les définitions, les schémas à remettre dans l'ordre, et des réponses rédigées corrigées</span>
-  </a>
-
-  <a class="appli" href="4eme/histoiregeo/">
-    <strong>🗺️ Histoire-géographie — vers la 3<sup>e</sup></strong>
-    <span>Cartes interactives, flashcards et quiz sur le programme de révision d'été</span>
-  </a>
-
-  <a class="appli" href="4eme/maths/">
-    <strong>📐 Mathématiques — vers la 3<sup>e</sup></strong>
-    <span>Les 17 chapitres du programme, chapitre par chapitre : cours, méthode, exercices et problèmes</span>
-  </a>
-
-  <a class="appli" href="6eme/maths/">
-    <strong>🔢 Mathématiques — vers la 5<sup>e</sup></strong>
-    <span>Le programme de 6e : cours, méthode, exercices où l'on produit sa réponse, et problèmes</span>
-  </a>
-
-  <a class="appli" href="6eme/histoiregeo/">
-    <strong>🌍 Histoire-géographie — vers la 5<sup>e</sup></strong>
-    <span>Planisphère, monde méditerranéen, grandes périodes et chiffres romains</span>
-  </a>
-
-  <a class="appli" href="6eme/francais/">
-    <strong>✍️ Français — vers la 5<sup>e</sup>, puis en 5<sup>e</sup></strong>
-    <span>Le verbe et les accords, en difficulté croissante, avec explications personnalisées ; puis chaque leçon de 5e, à commencer par le sujet et l'attribut du sujet</span>
+  <a class="appli" href="6eme/">
+    <strong>6<sup>e</sup> · l'été avant la 5<sup>e</sup></strong>
+    <span>Français, mathématiques, histoire-géographie</span>
   </a>
 
   <a class="appli merlin" href="commun/merlin.html">

@@ -4,9 +4,12 @@
 
 import ch02 from './ch02-late-middle-ages.js';
 import ch03 from './ch03-population.js';
-import ch04 from './ch04-heirs-of-rome.js';
 
-export const CHAPITRES = [ch02, ch03, ch04];
+// « Heirs of the Roman Empire », d'abord publié ici comme chapitre 4, vient
+// du cours d'histoire ordinaire : il est dans 5eme/histoire depuis le
+// 5 décembre 2026.
+
+export const CHAPITRES = [ch02, ch03];
 
 export const chapitreParId = (id) => CHAPITRES.find((c) => c.id === id);
 

@@ -1,0 +1,28 @@
+/* L'accueil du site et les pages de chaque classe (3eme/, 5eme/…) : une
+   colonne de cartes, une par classe sur l'accueil, une par matière ensuite. */
+
+body {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  background: #f4f6fb;
+  color: #16233a;
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: 1.5rem; }
+p { color: #5b6a83; }
+a.retour { color: #5b6a83; text-decoration: none; font-size: 0.95rem; }
+a.retour:hover { color: #16233a; }
+a.appli {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(22 35 58 / 8%), 0 6px 18px rgb(22 35 58 / 6%);
+  color: inherit;
+  text-decoration: none;
+}
+a.appli strong { display: block; font-size: 1.05rem; }
+a.appli span { color: #5b6a83; font-size: 0.9rem; }
+a.appli.merlin { background: #efecfa; }

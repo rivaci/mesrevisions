@@ -1,5 +1,11 @@
-// Chapter 4 — « Heirs of the Roman Empire: the Carolingian and the Byzantine
+// Chapitre 1 — « Heirs of the Roman Empire: the Carolingian and the Byzantine
 // Empires » (au programme français : Byzance et l'Europe carolingienne).
+//
+// Publié d'abord comme chapitre 4 de l'histoire SI (5eme/histoire-si), il
+// vient du cours d'histoire ordinaire d'Antonin, pas de la section
+// internationale : il a rejoint cette appli le 5 décembre 2026. Son
+// identifiant (ch04) et ceux de ses questions (h4-…) n'ont pas changé, pour
+// que la progression d'Antonin le suive.
 //
 // D'après les photos du cahier d'Antonin transmises par Denis : une
 // introduction, « I – Byzantine empire » (Constantinople, sa richesse, le
@@ -36,7 +42,7 @@ const ORDRE = 'Remets ces événements dans l\'ordre, du plus ancien au plus ré
 
 export default {
   id: 'ch04',
-  numero: 4,
+  numero: 1,
   titre: 'Heirs of the Roman Empire',
   detail: 'The Byzantine Empire · Constantinople (Doc 1) · The Franks and Charlemagne · The coronation (Doc 2) · The Carolingian Renaissance',
 

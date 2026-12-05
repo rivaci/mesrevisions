@@ -138,7 +138,7 @@ function vueAccueil() {
         : '🎩 Pas de clé Merlin sur cet appareil : les textes rédigés se corrigent avec l\'exemple.'}
       La progression reste dans ce navigateur.
     </p>
-    <p class="pied pied-merlin"><a href="../../commun/merlin.html?retour=3eme/geographie/">🎩 Merlin et clé d'API : régler la clé →</a></p>`;
+    <p class="pied pied-merlin"><a href="../../commun/merlin.html?retour=3eme/histoire-geo/">🎩 Merlin et clé d'API : régler la clé →</a></p>`;
 }
 
 function ligneEtape({ numero, titre, detail, duree, faite, resultat, attributs }) {

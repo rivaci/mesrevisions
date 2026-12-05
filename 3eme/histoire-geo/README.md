@@ -4,8 +4,9 @@ Evan reprend chaque chapitre d'**histoire**, de **géographie** et d'**EMC** (en
 français) **au fil des cours**, en **une heure au plus** : une **séance** par
 partie, à faire d'affilée ou une par jour, puis un **contrôle blanc**.
 
-L'appli est née pour la géographie : elle en garde le dossier (`3eme/geographie/`)
-et la clé de stockage, pour ne pas perdre la progression d'Evan. Chaque
+L'appli est née pour la géographie : elle en garde la clé de stockage, pour ne
+pas perdre la progression d'Evan. Son dossier, d'abord `3eme/geographie/`, est
+devenu `3eme/histoire-geo/` le 5 décembre 2026 ; l'ancienne adresse renvoie ici. Chaque
 chapitre dit sa discipline (`matiere` : `Histoire`, `Géographie` ou `EMC`) ;
 l'accueil les range dans cet ordre, et les numéros se suivent dans chaque
 discipline. L'histoire en anglais de la section internationale a son appli à
