@@ -24,7 +24,7 @@ ses matières. Toutes ces pages partagent [`commun/accueil.css`](commun/accueil.
 
 | Application | Chemin | Description |
 | --- | --- | --- |
-| Français | [`6eme/francais/`](6eme/francais/) | Les leçons de 5e, à la suite de l'appli commencée l'été avant la 5e (voir 6<sup>e</sup>) |
+| Français | [`5eme/francais/`](5eme/francais/) | Le verbe et les accords l'été avant la 5e, puis chaque leçon de 5e, avec explications personnalisées |
 | Mathématiques | [`5eme/maths/`](5eme/maths/) | Chaque chapitre repris au fil des cours de l'année |
 | Histoire | [`5eme/histoire/`](5eme/histoire/) | Chaque chapitre du cours d'histoire, en anglais comme le cahier : les mots, les dates, les documents à présenter, des écrits courts corrigés par Merlin, un contrôle blanc |
 | Histoire, section internationale | [`5eme/histoire-si/`](5eme/histoire-si/) | Chaque chapitre du cours d'histoire de la section internationale : les faits, les rois sans les confondre, les dates dans l'ordre, des écrits courts corrigés par Merlin, un contrôle blanc |
@@ -42,7 +42,7 @@ ses matières. Toutes ces pages partagent [`commun/accueil.css`](commun/accueil.
 
 | Application | Chemin | Description |
 | --- | --- | --- |
-| Français | [`6eme/francais/`](6eme/francais/) | Le verbe et les accords, en difficulté croissante, avec explications personnalisées ; puis les leçons de 5e |
+| Français | [`5eme/francais/`](5eme/francais/) | Le verbe et les accords, en difficulté croissante : le début de l'appli de français de 5e |
 | Mathématiques | [`6eme/maths/`](6eme/maths/) | Le programme de 6e : cours, méthode, exercices où l'on produit sa réponse, et problèmes |
 | Histoire-géographie | [`6eme/histoire-geo/`](6eme/histoire-geo/) | Planisphère, monde méditerranéen, grandes périodes et chiffres romains |
 
@@ -62,9 +62,11 @@ de celui du français, et c'est le premier candidat à remonter dans
 
 ## Les anciennes adresses
 
-Le 5 décembre 2026, trois dossiers ont pris un nom homogène :
+Le 5 décembre 2026, des dossiers ont pris un nom homogène :
 `3eme/geographie/` → `3eme/histoire-geo/`, `4eme/histoiregeo/` et
-`6eme/histoiregeo/` → `…/histoire-geo/`. Chaque ancien dossier ne garde
+`6eme/histoiregeo/` → `…/histoire-geo/`, et l'appli de français, commencée
+l'été avant la 5e, est passée de `6eme/francais/` à `5eme/francais/`, puisqu'elle
+sert surtout les leçons de 5e. Chaque ancien dossier ne garde
 qu'une page qui renvoie vers la nouvelle adresse, pour les favoris et les
 liens déjà partagés. La progression ne bouge pas : elle est rangée par appli,
 pas par adresse.

@@ -109,14 +109,14 @@ Verlaine, Corneille) et des proverbes.
 
 ## Le moteur
 
-C'est celui de l'application de français de 6<sup>e</sup>
-([`6eme/francais`](../../6eme/francais/)), repris à l'identique : seules changent
+C'est celui de l'application de français d'Antonin, commencée en 6<sup>e</sup>
+([`5eme/francais`](../../5eme/francais/)), repris à l'identique : seules changent
 les chaînes propres au niveau (titres, clés de stockage `francais3e.*`, consigne
 de Merlin). Son fonctionnement — dialogue d'erreur par raisonnements, réserve
 d'exercices pour les reprises, Défi de fin de bloc, clé d'API saisie par
 appareil — est décrit dans le README de la 6<sup>e</sup>.
 
-Les tests du moteur restent dans `6eme/francais/tools/tester-moteur.mjs` : ils
+Les tests du moteur restent dans `5eme/francais/tools/tester-moteur.mjs` : ils
 sont écrits contre le contenu de 6<sup>e</sup> et ne s'appliquent pas ici. Toute
 modification du moteur doit donc être faite dans les deux copies et testée
 côté 6<sup>e</sup>.

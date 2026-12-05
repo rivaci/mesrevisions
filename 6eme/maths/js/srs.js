@@ -1,6 +1,6 @@
 // Répétition espacée — comptée en SÉANCES, pas en jours.
 //
-// ── Ce fichier est un DOUBLON assumé de 6eme/francais/js/srs.js ──────────────
+// ── Ce fichier est un DOUBLON assumé de 5eme/francais/js/srs.js ──────────────
 //
 // À la virgule près, sauf ce commentaire. C'est volontaire et c'est une
 // information : deux applications que rien ne relie — un accord sujet-verbe et
