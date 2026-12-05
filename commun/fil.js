@@ -43,7 +43,9 @@ const echapper = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => (
  *   {}                                      ailleurs (l'accueil, commun/…).
  */
 export function situer(chemin = (typeof location !== 'undefined' ? location.pathname : '/')) {
-  const appli = chemin.match(/\/(\d+eme)\/([a-z-]+)\/(?:index\.html)?$/);
+  // L'appli elle-même (…/maths/), ou une page à côté d'elle (…/physique-chimie/tableau-periodique.html) :
+  // les liens relatifs du fil sont les mêmes.
+  const appli = chemin.match(/\/(\d+eme)\/([a-z-]+)\/(?:[\w-]+\.html)?$/);
   if (appli && CLASSES[appli[1]]) return { classe: appli[1], matiere: appli[2] };
   const classe = chemin.match(/\/(\d+eme)\/(?:index\.html)?$/);
   if (classe && CLASSES[classe[1]]) return { classe: classe[1] };

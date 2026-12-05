@@ -1,0 +1,288 @@
+/* Le tableau périodique, en images — la page de cours visuelle.
+   Les couleurs de l'appli (violet), et un code couleur qui ne change jamais :
+   Z et les protons en rouge, A en bleu, les neutrons en gris, les électrons
+   en bleu clair — comme sur la feuille de révision d'Evan. */
+
+:root {
+  --encre: #1a1f2e;
+  --encre-douce: #5c6579;
+  --fond: #f6f5f2;
+  --surface: #ffffff;
+  --bordure: #e4e2dc;
+  --accent: #5d3f9e;
+  --accent-pale: #efeaf8;
+  --ambre: #b86a12;
+  --ambre-pale: #fdf3e6;
+  --vert: #2a8256;
+  --vert-pale: #e7f4ec;
+  --rouge-pale: #fbeaea;
+
+  --z: #d0393e;          /* Z, les protons */
+  --a: #2b6cb8;          /* A, les nucléons */
+  --proton: #e0484d;
+  --neutron: #a3abbb;
+  --electron: #3f8ef0;
+
+  --rayon: 14px;
+  --ombre: 0 1px 2px rgb(26 31 46 / 7%), 0 6px 20px rgb(26 31 46 / 6%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 16px calc(40px + env(safe-area-inset-bottom));
+  background: var(--fond);
+  color: var(--encre);
+  font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+.page { max-width: 760px; margin: 0 auto; padding-top: 16px; }
+button { font: inherit; color: inherit; }
+h1, h2 { line-height: 1.2; letter-spacing: -0.01em; }
+sup { line-height: 0; }
+
+.retour-simple { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+
+/* --- En-tête -------------------------------------------------------------- */
+
+.tete { padding: 8px 0 6px; }
+.surtitre {
+  margin: 0; color: var(--accent); font-size: 0.78rem;
+  font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase;
+}
+.tete h1 { margin: 6px 0 8px; font-size: 1.75rem; }
+.chapeau { margin: 0 0 14px; color: var(--encre-douce); }
+.sommaire {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; padding: 0; list-style: none;
+  counter-reset: sommaire;
+}
+.sommaire li { counter-increment: sommaire; }
+.sommaire a {
+  display: inline-block; padding: 5px 11px; border-radius: 999px;
+  background: var(--accent-pale); color: var(--accent); font-size: 0.85rem; text-decoration: none;
+}
+.sommaire a::before { content: counter(sommaire) " · "; opacity: 0.6; }
+
+/* --- Cartes ---------------------------------------------------------------- */
+
+.carte {
+  position: relative; margin: 18px 0; padding: 20px 18px 18px;
+  border-radius: var(--rayon); background: var(--surface); box-shadow: var(--ombre);
+  scroll-margin-top: 12px;
+}
+.carte h2 { margin: 0 0 10px; padding-right: 40px; font-size: 1.3rem; }
+.numero {
+  position: absolute; top: 16px; right: 16px; margin: 0;
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 0.95rem;
+}
+.carte p { margin: 0 0 12px; }
+.petit { color: var(--encre-douce); font-size: 0.85rem; }
+.retenir {
+  padding: 12px 14px; border-left: 4px solid var(--accent); border-radius: 8px;
+  background: var(--accent-pale);
+}
+.z { color: var(--z); font-weight: 700; }
+.a { color: var(--a); font-weight: 700; }
+
+/* Les petites billes de légende */
+.particules { margin: 0 0 12px; padding: 0; list-style: none; }
+.particules li { display: flex; align-items: center; gap: 10px; margin: 6px 0; }
+.bille {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 0.9rem; line-height: 1;
+}
+.bille--proton { background: var(--proton); }
+.bille--neutron { background: var(--neutron); }
+.bille--electron { background: var(--electron); }
+
+.schema svg, .labo-atome svg { display: block; width: 100%; height: auto; }
+
+/* --- Choisir un élément ------------------------------------------------------ */
+
+.choix-element {
+  display: flex; gap: 6px; margin: 4px 0 14px; padding-bottom: 4px;
+  overflow-x: auto; scrollbar-width: thin;
+}
+.choix-element button {
+  flex: none; min-width: 42px; padding: 6px 9px; border: 1px solid var(--bordure); border-radius: 10px;
+  background: var(--surface); font-weight: 600; cursor: pointer;
+}
+.choix-element button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: #fff; }
+
+/* --- Le labo : une case et son atome ------------------------------------------ */
+
+.labo { display: grid; grid-template-columns: minmax(130px, 200px) 1fr; gap: 16px; align-items: center; }
+.labo-case { width: 100%; }
+@media (max-width: 520px) { .labo { grid-template-columns: 1fr; } .labo-case { max-width: 190px; margin: 0 auto; } }
+
+.case-grande {
+  position: relative; aspect-ratio: 1 / 1; border: 2px solid var(--encre); border-radius: 12px;
+  background: #fff; display: grid; place-items: center; text-align: center;
+}
+.case-grande .case-z, .case-grande .case-a {
+  position: absolute; top: 8px; border: 0; background: none; padding: 2px 6px; border-radius: 8px;
+  font-size: 1.6rem; font-weight: 700; cursor: pointer;
+}
+.case-grande .case-z { left: 8px; color: var(--z); }
+.case-grande .case-a { right: 8px; color: var(--a); }
+.case-grande .case-z.actif { background: var(--rouge-pale); }
+.case-grande .case-a.actif { background: #e6effa; }
+.case-symbole { font-size: 3.6rem; font-weight: 700; line-height: 1; margin-top: 18px; }
+.case-nom { font-size: 0.95rem; color: var(--encre-douce); margin-top: 4px; }
+
+.boutons-montrer, .ion-boutons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.boutons-montrer button, .ion-boutons button, .principal {
+  padding: 8px 14px; border: 1px solid var(--bordure); border-radius: 999px;
+  background: var(--surface); cursor: pointer; font-size: 0.92rem;
+}
+.boutons-montrer button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-pale); }
+.principal { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; margin: 0 0 12px; }
+
+.compte {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 4px 0 14px; text-align: center;
+}
+.compte div { padding: 10px 6px; border-radius: 10px; background: var(--fond); }
+.compte strong { display: block; font-size: 1.5rem; line-height: 1.2; }
+.compte span { font-size: 0.8rem; color: var(--encre-douce); }
+.compte .c-proton strong { color: var(--proton); }
+.compte .c-neutron strong { color: #6b7488; }
+.compte .c-electron strong { color: var(--electron); }
+.compte small { display: block; font-size: 0.75rem; color: var(--encre-douce); }
+
+.legende-case { margin: 0; padding-left: 18px; }
+.legende-case li { margin: 6px 0; }
+
+/* L'atome dessiné */
+.atome-svg .proton { fill: var(--proton); }
+.atome-svg .neutron { fill: var(--neutron); }
+.atome-svg .electron { fill: var(--electron); }
+.atome-svg .orbite { fill: none; stroke: #cfd5e2; stroke-width: 1.2; stroke-dasharray: 3 4; }
+.atome-svg .signe { fill: #fff; font: 700 9px system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.atome-svg .couche-nom { fill: #9aa2b3; font: 600 10px system-ui, sans-serif; }
+.atome-svg circle { transition: opacity 0.25s, stroke-width 0.25s; }
+.atome-svg.montre-z .neutron, .atome-svg.montre-z .electron { opacity: 0.15; }
+.atome-svg.montre-a .electron { opacity: 0.15; }
+.atome-svg.montre-e .proton, .atome-svg.montre-e .neutron { opacity: 0.15; }
+.atome-svg.montre-z .proton, .atome-svg.montre-a .proton, .atome-svg.montre-a .neutron, .atome-svg.montre-e .electron {
+  stroke: #1a1f2e; stroke-width: 1.4;
+}
+@media (prefers-reduced-motion: reduce) {
+  .rangement .allume { animation: none !important; }
+}
+
+/* --- La notation ------------------------------------------------------------- */
+
+.notation {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px 28px;
+  margin: 8px 0 14px; padding: 18px 10px; border-radius: 12px; background: var(--fond);
+}
+.notation-ecrite { display: inline-flex; align-items: center; font-weight: 700; }
+.notation-ecrite .hautbas { display: inline-flex; flex-direction: column; align-items: flex-end; margin-right: 4px; line-height: 1; }
+.notation-ecrite .hautbas .a, .notation-ecrite .hautbas .z { font-size: 1.6rem; }
+.notation-ecrite .hautbas .a { margin-bottom: 14px; }
+.notation-ecrite .sym { font-size: 4.2rem; line-height: 1; }
+.notation-ecrite .charge { align-self: flex-start; font-size: 1.6rem; margin-left: 2px; }
+.notation-ecrite.petite .sym { font-size: 1.9rem; }
+.notation-ecrite.petite .hautbas .a, .notation-ecrite.petite .hautbas .z { font-size: 0.85rem; }
+.notation-ecrite.petite .hautbas .a { margin-bottom: 6px; }
+.notation-calcul { min-width: 210px; }
+.notation-calcul p { margin: 4px 0; font-size: 1.05rem; }
+.notation-calcul .egal { font-weight: 700; }
+.notation-titre { display: inline-flex; align-items: center; font-weight: 700; }
+.notation-titre .a, .notation-titre .z { display: inline-block; font-size: 0.65em; }
+.notation-titre .a { transform: translateY(-0.45em); }
+.notation-titre .z { transform: translate(-0.62em, 0.45em); margin-right: -0.5em; }
+
+.exemples .petit { margin: 0 0 6px; }
+.exemples [data-exemples] { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.exemples button {
+  padding: 6px 12px; border: 1px solid var(--bordure); border-radius: 10px; background: var(--surface);
+  cursor: pointer; font-weight: 600;
+}
+.exemples button[aria-pressed="true"] { border-color: var(--ambre); background: var(--ambre-pale); }
+.formules { display: grid; gap: 6px; padding: 12px 14px; border-radius: 10px; border: 1px dashed var(--accent); }
+.formules p { margin: 0; }
+
+/* --- Les tableaux --------------------------------------------------------------- */
+
+.mini-tableau {
+  display: grid; grid-template-columns: repeat(2, 1fr) 14px repeat(6, 1fr); gap: 4px; margin: 6px 0 16px;
+}
+.mini-tableau .vide { visibility: hidden; }
+.mini-tableau .points { display: grid; place-items: center; color: #b7bcc8; font-size: 0.8rem; }
+.mini-case {
+  position: relative; aspect-ratio: 1 / 1.05; padding: 0; border: 1px solid #c9cedb; border-radius: 6px;
+  background: #fff; cursor: pointer; text-align: center; overflow: hidden;
+}
+.mini-case .mz, .mini-case .ma { position: absolute; top: 2px; font-size: clamp(0.55rem, 1.6vw, 0.75rem); font-weight: 700; }
+.mini-case .mz { left: 4px; color: var(--z); }
+.mini-case .ma { right: 4px; color: var(--a); }
+.mini-case .ms { display: block; margin-top: 30%; font-size: clamp(0.95rem, 3.6vw, 1.45rem); font-weight: 700; line-height: 1; }
+.mini-case .mn { display: block; font-size: 0.6rem; color: var(--encre-douce); margin-top: 2px; }
+@media (max-width: 520px) {
+  .mini-case { aspect-ratio: 1 / 1.35; }
+  .mini-case .mn { display: none; }
+  .mini-case .ms { margin-top: 52%; }
+}
+.mini-case[aria-pressed="true"] { outline: 3px solid var(--accent); outline-offset: -1px; background: var(--accent-pale); }
+
+.grand-tableau { overflow-x: auto; margin: 0 0 8px; padding-bottom: 6px; }
+.rangement {
+  display: grid; grid-template-columns: repeat(18, minmax(26px, 1fr)); gap: 2px; min-width: 520px;
+}
+.rangement .gc {
+  aspect-ratio: 1 / 1; border-radius: 3px; background: #eceef3; color: #8a91a1;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.05;
+  font-size: 0.62rem; border: 0; padding: 0; cursor: pointer;
+}
+.rangement .gc b { font-size: 0.72rem; color: var(--encre); }
+.rangement .gc.debut { background: var(--accent-pale); }
+.rangement .gc.cours { background: var(--ambre-pale); box-shadow: inset 0 0 0 1px var(--ambre); }
+.rangement .gc.renvoi { background: none; color: #b0b6c3; cursor: default; }
+.rangement .espace { grid-column: 1 / -1; height: 6px; }
+.rangement .allume { animation: allume 0.9s ease-out; }
+@keyframes allume { 0% { background: var(--accent); color: #fff; } 100% { } }
+.grand-info { min-height: 1.5em; }
+
+/* --- Même Z, A différent ----------------------------------------------------------- */
+
+.paires { display: grid; gap: 14px; }
+.paire { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; border-radius: 12px; background: var(--fond); }
+.paire figure { margin: 0; text-align: center; }
+.paire figcaption { font-size: 0.88rem; }
+.paire figcaption strong { font-size: 1.15rem; }
+.paire svg { width: 100%; max-width: 150px; height: auto; display: block; margin: 0 auto; }
+.paire .difference { grid-column: 1 / -1; margin: 0; font-size: 0.9rem; text-align: center; }
+
+/* --- Les ions --------------------------------------------------------------------------- */
+
+.labo--ion { grid-template-columns: 1fr minmax(180px, 240px); }
+@media (max-width: 520px) { .labo--ion { grid-template-columns: 1fr; } }
+.ion-symbole { margin: 0; font-size: 3rem; font-weight: 700; line-height: 1.1; text-align: center; }
+.ion-symbole sup { font-size: 0.5em; line-height: 0; }
+.ion-nom { margin: 4px 0 8px; text-align: center; font-weight: 600; }
+.ion-nom.cation { color: var(--z); }
+.ion-nom.anion { color: var(--electron); }
+.ion-boutons { justify-content: center; }
+.ion-calcul { text-align: center; font-size: 0.95rem; color: var(--encre-douce); }
+
+/* --- À toi ------------------------------------------------------------------------------- */
+
+.question { padding: 12px 0; border-top: 1px solid var(--bordure); }
+.question:first-child { border-top: 0; }
+.question .enonce { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 0 0 8px; }
+.question .mini-notation { font-weight: 700; font-size: 1.4rem; display: inline-flex; align-items: center; }
+.question .mini-notation .hautbas { display: inline-flex; flex-direction: column; align-items: flex-end; font-size: 0.8rem; line-height: 1; margin-right: 2px; }
+.question .mini-notation .hautbas .a { margin-bottom: 4px; }
+.question .mini-notation .charge { align-self: flex-start; font-size: 0.8rem; }
+.question form { display: flex; gap: 8px; }
+.question input {
+  width: 110px; padding: 8px 10px; border: 1px solid var(--bordure); border-radius: 10px; font: inherit;
+}
+.question .verdict { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; font-size: 0.92rem; }
+.question .verdict.juste { background: var(--vert-pale); color: var(--vert); }
+.question .verdict.faux { background: var(--rouge-pale); color: #9c2b2f; }
+.suite { margin: 14px 0 0 !important; }
+.suite a { color: var(--accent); font-weight: 600; text-decoration: none; }

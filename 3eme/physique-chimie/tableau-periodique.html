@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Le tableau périodique, en images</title>
+  <meta name="description" content="Le cours de 3e sur l'atome et le tableau périodique, en schémas qu'on manipule : les particules, une case du tableau, la notation A Z X, les ions.">
+  <meta name="theme-color" content="#5d3f9e">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+  <link rel="stylesheet" href="css/tableau-periodique.css">
+</head>
+<body>
+  <!--
+    Le cours d'Evan (« Réaction chimique », I. L'atome, II. Le tableau
+    périodique, III. les ions) et la feuille « Révision ECE », en schémas qu'on
+    manipule. Rien ici ne va au-delà du cours ; les mots qu'il n'emploie pas
+    (isotope) sont signalés comme tels. Les textes sont dans la page : sans
+    JavaScript, elle se lit encore ; les schémas, eux, sont dessinés par
+    js/tableau-periodique.js.
+  -->
+  <div class="page">
+    <nav data-fil><a class="retour-simple" href="./">← Physique-chimie</a></nav>
+
+    <header class="tete">
+      <p class="surtitre">Physique-chimie · 3<sup>e</sup> · Réaction chimique</p>
+      <h1>Le tableau périodique, en images</h1>
+      <p class="chapeau">Pour lire le tableau, il faut savoir trois choses : <strong>ce qu'il y a dans un atome</strong>,
+        <strong>ce que dit une case</strong>, et <strong>comment on compte</strong>. Touche les schémas : ils bougent.</p>
+      <ol class="sommaire">
+        <li><a href="#atome">L'atome</a></li>
+        <li><a href="#case">Une case, un atome</a></li>
+        <li><a href="#notation">La notation</a></li>
+        <li><a href="#tableau">Le tableau</a></li>
+        <li><a href="#memez">Même Z, A différent</a></li>
+        <li><a href="#ions">Les ions</a></li>
+        <li><a href="#atoi">À toi</a></li>
+      </ol>
+    </header>
+
+    <!-- 1. L'atome -->
+    <section class="carte" id="atome">
+      <p class="numero">1</p>
+      <h2>L'atome, le « Lego » de la matière</h2>
+      <p>Quand on « zoome » sur la matière, on voit qu'elle est faite de briques élémentaires : <strong>les atomes</strong>.
+        Il en existe <strong>118 types</strong>, appelés <strong>éléments</strong>.</p>
+      <div class="schema" data-zoom></div>
+      <p>On a longtemps cru que l'atome était la plus petite chose de l'univers. Les découvertes des XIX<sup>e</sup> et
+        XX<sup>e</sup> siècles ont montré qu'il est fait de particules encore plus petites :</p>
+      <ul class="particules">
+        <li><span class="bille bille--proton">+</span> <strong>les protons</strong>, chargés positivement ;</li>
+        <li><span class="bille bille--neutron"></span> <strong>les neutrons</strong>, sans charge électrique ;</li>
+        <li><span class="bille bille--electron">−</span> <strong>les électrons</strong>, chargés négativement.</li>
+      </ul>
+      <p>Protons et neutrons s'appellent ensemble les <strong>nucléons</strong> : ils forment le <strong>noyau</strong>, au
+        centre. Les électrons « orbitent » autour (c'est le <strong>modèle de Bohr</strong>).</p>
+      <p class="retenir">Un atome est <strong>électriquement neutre</strong> : il a <strong>autant de protons que
+        d'électrons</strong>. Les + et les − s'annulent.</p>
+    </section>
+
+    <!-- 2. Une case, un atome -->
+    <section class="carte" id="case">
+      <p class="numero">2</p>
+      <h2>Une case du tableau, un atome</h2>
+      <p>Chaque case du tableau périodique donne trois informations. Choisis un élément, puis touche
+        <strong>Z</strong> ou <strong>A</strong> : le schéma montre ce qu'ils comptent.</p>
+      <div class="choix-element" data-choix-element role="group" aria-label="Choisir un élément"></div>
+      <div class="labo">
+        <div class="labo-case" data-case></div>
+        <div class="labo-atome" data-atome></div>
+      </div>
+      <div class="boutons-montrer" role="group" aria-label="Montrer sur le schéma">
+        <button type="button" data-montrer="z"><span class="z">Z</span> les protons</button>
+        <button type="button" data-montrer="a"><span class="a">A</span> les nucléons</button>
+        <button type="button" data-montrer="e">les électrons</button>
+      </div>
+      <div class="compte" data-compte></div>
+      <ul class="legende-case">
+        <li><span class="z">Z</span>, en haut à gauche : le <strong>numéro atomique</strong> = le <strong>nombre de
+          protons</strong>. C'est lui qui dit de quel élément il s'agit.</li>
+        <li><span class="a">A</span>, en haut à droite : le <strong>nombre de masse</strong> = le <strong>nombre de
+          nucléons</strong> (protons + neutrons).</li>
+        <li>Au centre, le <strong>symbole</strong> : une majuscule, parfois suivie d'une minuscule (Na, Cl).</li>
+      </ul>
+    </section>
+
+    <!-- 3. La notation -->
+    <section class="carte" id="notation">
+      <p class="numero">3</p>
+      <h2>La notation <span class="notation-titre"><span class="a">A</span><span class="z">Z</span>X</span></h2>
+      <p>On résume un atome en une écriture : le <strong>symbole</strong>, avec <span class="a">A</span> en haut à gauche
+        et <span class="z">Z</span> en bas à gauche. De là, on compte tout.</p>
+      <div class="notation" data-notation></div>
+      <div class="exemples" role="group" aria-label="Les exemples du cours">
+        <p class="petit">Les exemples du cours :</p>
+        <div data-exemples></div>
+      </div>
+      <div class="formules">
+        <p><strong>protons = Z</strong></p>
+        <p><strong>électrons = Z</strong> <span class="petit">(l'atome est neutre)</span></p>
+        <p><strong>neutrons = A − Z</strong> <span class="petit">(car A = protons + neutrons)</span></p>
+      </div>
+    </section>
+
+    <!-- 4. Le tableau -->
+    <section class="carte" id="tableau">
+      <p class="numero">4</p>
+      <h2>Le tableau périodique : rangé par Z</h2>
+      <p>Un élément est défini par le <strong>nombre de protons</strong> de son noyau, son numéro atomique
+        <span class="z">Z</span> : hydrogène <span class="z">Z = 1</span>, oxygène <span class="z">Z = 8</span>. C'est
+        par ce nombre que les éléments sont rangés, case après case.</p>
+      <p class="petit">Les trois premières lignes, comme sur ta feuille de révision : <span class="z">Z</span> en rouge,
+        <span class="a">A</span> en bleu. Touche une case.</p>
+      <div class="mini-tableau" data-mini-tableau></div>
+      <p>Et ça continue : d'après les travaux du chimiste russe <strong>Dimitri Mendeleïev</strong>, le tableau classe
+        les <strong>118 éléments</strong> connus aujourd'hui.</p>
+      <button type="button" class="principal" data-ranger>▶ Voir le rangement par Z</button>
+      <div class="grand-tableau" data-grand-tableau></div>
+      <p class="petit" data-grand-info>En violet, les trois premières lignes ; en orange, les autres éléments de ton cours
+        (potassium, fer, cuivre, zinc, gallium, argent, actinium, einsteinium). Touche une case.</p>
+    </section>
+
+    <!-- 5. Même Z, A différent -->
+    <section class="carte" id="memez">
+      <p class="numero">5</p>
+      <h2>Même Z, A différent</h2>
+      <p>Un même élément a <strong>toujours le même numéro atomique Z</strong>, mais il peut avoir un <strong>nombre de
+        masse A différent</strong> : même nombre de protons, pas le même nombre de neutrons.
+        <span class="petit">(On les appelle des <em>isotopes</em> ; le mot n'est pas dans ton cours.)</span></p>
+      <div class="paires" data-isotopes></div>
+    </section>
+
+    <!-- 6. Les ions -->
+    <section class="carte" id="ions">
+      <p class="numero">6</p>
+      <h2>Les ions : des électrons en plus ou en moins</h2>
+      <p>Un <strong>ion</strong> est un atome (ou une molécule) à qui on a <strong>enlevé ou ajouté un ou plusieurs
+        électrons</strong>. Il n'est plus neutre : on note sa charge <strong>en exposant</strong>.</p>
+      <div class="choix-element" data-choix-ion role="group" aria-label="Choisir un atome"></div>
+      <div class="labo labo--ion">
+        <div class="labo-atome" data-atome-ion></div>
+        <div class="ion-commandes">
+          <p class="ion-symbole" data-ion-symbole></p>
+          <p class="ion-nom" data-ion-nom></p>
+          <div class="ion-boutons">
+            <button type="button" data-electron="-1">− un électron</button>
+            <button type="button" data-electron="1">+ un électron</button>
+          </div>
+          <p class="ion-calcul" data-ion-calcul></p>
+        </div>
+      </div>
+      <ul class="legende-case">
+        <li>Il <strong>perd</strong> des électrons → plus de + que de − → <strong>ion positif = cation</strong> (Na⁺,
+          Fe²⁺).</li>
+        <li>Il <strong>gagne</strong> des électrons → plus de − que de + → <strong>ion négatif = anion</strong> (Cl⁻,
+          OH⁻).</li>
+        <li>Les protons, eux, ne changent jamais : c'est toujours le même élément.</li>
+      </ul>
+      <p class="retenir">Sur ta feuille de révision : l'ion chlorure <strong>Cl⁻</strong> (Z = 17, A = 35) a
+        <strong>17 protons</strong>, <strong>18 électrons</strong> (un de plus que de protons) et <strong>35 − 17 = 18
+        neutrons</strong>. Il est chargé négativement : c'est un <strong>anion</strong>.</p>
+    </section>
+
+    <!-- 7. À toi -->
+    <section class="carte" id="atoi">
+      <p class="numero">7</p>
+      <h2>À toi de compter</h2>
+      <p>Tape le nombre, puis « Vérifier ». Le tableau de la partie 4 donne les Z et les A.</p>
+      <div data-quiz></div>
+      <p class="suite"><a href="./">Pour t'entraîner davantage : l'appli de physique-chimie →</a></p>
+    </section>
+  </div>
+
+  <script type="module" src="js/tableau-periodique.js"></script>
+</body>
+</html>

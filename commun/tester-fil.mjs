@@ -18,6 +18,8 @@ const liens = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
 verifier('une appli, en local et sur le site', JSON.stringify(situer('/5eme/histoire/')) === '{"classe":"5eme","matiere":"histoire"}'
   && JSON.stringify(situer('/mesrevisions/5eme/histoire/index.html')) === '{"classe":"5eme","matiere":"histoire"}');
 verifier('la page d\'une classe', JSON.stringify(situer('/mesrevisions/3eme/')) === '{"classe":"3eme"}');
+verifier('une page à côté d\'une appli : la même appli', JSON.stringify(situer('/mesrevisions/3eme/physique-chimie/tableau-periodique.html')) === '{"classe":"3eme","matiere":"physique-chimie"}'
+  && liens(filHtml([{ texte: 'Le tableau périodique' }], { chemin: '/3eme/physique-chimie/tableau-periodique.html' })).join() === '../../,../,./');
 verifier('ailleurs : rien', JSON.stringify(situer('/mesrevisions/commun/merlin.html')) === '{}' && JSON.stringify(situer('/mesrevisions/')) === '{}');
 
 {

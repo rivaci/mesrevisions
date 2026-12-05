@@ -131,6 +131,12 @@ function vueAccueil() {
       <p class="sous-titre">Chaque chapitre du cours, repris au fil des cours : les définitions, les calculs, les TP, et les réponses à rédiger.</p>
     </header>
     <section class="liste">${cartes}</section>
+    <div class="raccourcis">
+      <a class="raccourci" href="tableau-periodique.html">
+        <span class="raccourci-titre">⚛️ Le tableau périodique, en images</span>
+        <span class="raccourci-detail">L'atome, une case du tableau, la notation, les ions : le cours en schémas qu'on manipule.</span>
+      </a>
+    </div>
     <p class="pied">
       ${merlin.disponible()
         ? '🎩 Merlin corrige les réponses rédigées sur cet appareil.'

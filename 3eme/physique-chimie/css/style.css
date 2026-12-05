@@ -125,6 +125,7 @@ button { font: inherit; color: inherit; }
   padding: 14px 18px; border-radius: var(--rayon);
   background: var(--surface); box-shadow: var(--ombre);
 }
+a.raccourci { color: inherit; text-decoration: none; }
 .raccourci-titre { font-weight: 600; }
 .raccourci-detail { color: var(--encre-douce); font-size: 0.83rem; }
 
