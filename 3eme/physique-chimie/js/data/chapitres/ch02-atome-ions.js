@@ -259,17 +259,17 @@ export default {
       items: [
         {
           id: 'at-t-z', type: 'terme', definition: 'Le nombre de protons du noyau, qui définit l\'élément (noté Z)', attendu: 'numéro atomique',
-          accepte: ['le numéro atomique', 'nombre atomique', 'le nombre atomique', 'Z'],
+          accepte: ['le numéro atomique', 'nombre atomique', 'le nombre atomique'],
         },
         {
           id: 'at-t-a', type: 'terme', definition: 'Le nombre de nucléons d\'un atome, protons et neutrons (noté A)', attendu: 'nombre de masse',
-          accepte: ['le nombre de masse', 'A'],
+          accepte: ['le nombre de masse'],
           pieges: [{ si: ['masse', 'la masse'], resultat: 'presque', message: 'Presque : c\'est le « nombre de masse », un nombre de nucléons, pas une masse en kg.' }],
         },
         { id: 'at-t-element', type: 'terme', definition: 'Un type d\'atome, défini par son nombre de protons', attendu: 'élément', accepte: ['un élément', 'élément chimique'] },
         {
           id: 'at-t-tableau', type: 'terme', definition: 'Le tableau qui range les 118 éléments par numéro atomique croissant', attendu: 'tableau périodique',
-          accepte: ['le tableau périodique', 'tableau périodique des éléments', 'classification périodique', 'la classification périodique'],
+          accepte: ['le tableau périodique', 'tableau périodique des éléments', 'classification périodique', 'la classification périodique', 'tableau de Mendeleïev', 'tableau de Mendeleiev'],
         },
         {
           id: 'at-c-mendeleiev', type: 'choix', consigne: BLOC, phrase: 'Sur les travaux de quel chimiste russe repose le tableau périodique ?',
@@ -292,7 +292,7 @@ export default {
           explication: 'Z définit l\'élément ; A, lui, peut changer d\'un atome à l\'autre (pas le même nombre de neutrons).',
         },
         {
-          id: 'at-r-oxygene', type: 'reponse', question: 'D\'après le tableau, combien de protons a un atome d\'oxygène ?', attendu: '8',
+          id: 'at-r-oxygene', type: 'reponse', question: 'Dans la case de l\'oxygène, on lit 8 en haut à gauche et 16 en haut à droite. Combien de protons a un atome d\'oxygène ?', attendu: '8',
           nombre: 8, ecart: 0, indice: 'Les protons, c\'est Z : en haut à gauche de la case.',
           pieges: [{ nombre: 16, message: '16, c\'est A, le nombre de nucléons. Les protons, c\'est Z = 8.' }],
           explication: 'Oxygène : Z = 8, donc 8 protons.',
@@ -478,7 +478,7 @@ export default {
         {
           id: 'at-c-na', type: 'choix', consigne: BLOC, phrase: 'L\'ion sodium Na⁺ a…',
           options: ['perdu un électron', 'gagné un électron', 'gagné un proton'], attendu: 'perdu un électron',
-          explication: 'Il a toujours 11 protons, mais plus que 10 électrons : il est positif.',
+          explication: 'Il a toujours 11 protons, mais il n\'a plus que 10 électrons : il est positif.',
         },
         {
           id: 'at-c-cl', type: 'choix', consigne: BLOC, phrase: 'L\'ion chlorure Cl⁻ a…',
@@ -531,7 +531,7 @@ export default {
         },
         {
           type: 'piege',
-          lignes: ['L\'ion aluminium est **Al³⁺** : l\'aluminium perd **trois** électrons (le manuel et le tableau de ta feuille le montrent).'],
+          lignes: ['L\'ion aluminium est **Al³⁺** : l\'aluminium perd **trois** électrons (ton manuel le montre).'],
         },
       ],
       items: [
@@ -654,7 +654,7 @@ export default {
         {
           type: 'regle',
           titre: 'Pour bien répondre',
-          lignes: ['Dis à quelle **catégorie** appartient l\'ion, donne sa **composition**, et explique **d\'où vient le 18 électrons**.'],
+          lignes: ['Dis à quelle **catégorie** appartient l\'ion, donne sa **composition**, et explique **d\'où viennent les 18 électrons**.'],
         },
       ],
       items: [

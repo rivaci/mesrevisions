@@ -163,6 +163,15 @@ verifier('un calcul vide : vide', jugé('  ', 'mv-ex2').resultat === 'vide');
   verifier('ECE : 2,839 × 10⁻²⁶ et 1,549 × 10⁻²⁹ kg', Math.abs(28.39e-27 - 2.839e-26) < 1e-35 && Math.abs(17 * 9.109e-31 - 1.549e-29) < 1e-32
     && de(ece, 'ec-c-mp').attendu === '2,839 × 10⁻²⁶ kg' && de(ece, 'ec-c-me').attendu === '1,549 × 10⁻²⁹ kg');
   verifier('le module ECE n\'est pas un chapitre : son nom, son étoile', ece.surtitre === 'Révision ECE' && ece.badge === '★');
+  // La relecture : les arrondis à l'unité qu'amène l'appli elle-même sont justes.
+  verifier('ECE : 476 (60 000 ÷ 126, le volume arrondi) juste ; 125 (tronqué) faux',
+    juge(ece, String(Math.round(60000 / 126)), 'ec-r-rho').resultat === 'juste' && juge(ece, '125', 'ec-r-volume').resultat === 'faux');
+  verifier('ECE : 1 285, 284 et 116 (arrondis à l\'unité) justes', juge(ece, '1285', 'ec-r-50').resultat === 'juste'
+    && juge(ece, '284', 'ec-r-80').resultat === 'juste' && juge(ece, '116', 'ec-r-reste').resultat === 'juste');
+  verifier('ECE : 154,8 n\'est pas « arrondi au dixième » de 154,853', juge(ece, '154,8', 'ec-r-me').resultat === 'faux');
+  verifier('ECE : chaque question de solubilité donne sa valeur du tableau (la fiche n\'est pas à l\'écran)',
+    ['ec-r-50', 'ec-r-80', 'ec-r-reste', 'ec-c-melange', 'ec-c-evolution'].every((id) => /\b(367|379)\b/.test(de(ece, id).question ?? de(ece, id).phrase)));
+  verifier('ch. 2 : la lettre écrite dans la définition n\'est pas une réponse (Z, A)', juge(c2, 'Z', 'at-t-z').resultat !== 'juste' && juge(c2, 'A', 'at-t-a').resultat !== 'juste');
 }
 
 // ── Les confusions prévues ──────────────────────────────────────────────────

@@ -118,7 +118,7 @@ export default {
           options: ['Fe³⁺ (fer III)', 'Fe²⁺ (fer II)', 'Cu²⁺'], attendu: 'Fe³⁺ (fer III)', explication: 'Rouille : l\'ion fer III, ferrique, Fe³⁺.',
         },
         {
-          id: 'id-c-blanc-soude', type: 'choix', consigne: BLOC, phrase: 'Avec la soude, un précipité blanc apparaît. Quel ion la solution peut-elle contenir ?',
+          id: 'id-c-blanc-soude', type: 'choix', consigne: BLOC, phrase: 'Avec la soude, un précipité blanc apparaît. Quel ion ce précipité met-il en évidence ?',
           options: ['Zn²⁺ (ou Al³⁺)', 'Cu²⁺', 'Cl⁻'], attendu: 'Zn²⁺ (ou Al³⁺)', explication: 'Blanc avec la soude : zinc ou aluminium. Cl⁻ se teste au nitrate d\'argent.',
         },
         {
@@ -180,7 +180,7 @@ export default {
           titre: 'La démarche',
           lignes: [
             'La **soude** dit le **cation** (cuivre, fer, zinc) ; le **nitrate d\'argent** dit s\'il y a des ions **chlorure** — sinon, c\'est un sulfate (à confirmer au chlorure de baryum).',
-            'Le nom de la solution : l\'**anion**, puis le **cation** (chlorure **de cuivre** = Cu²⁺ + Cl⁻).',
+            'Le nom de la solution : l\'**anion**, puis le **cation** (chlorure **de cuivre** = Cu²⁺ + 2 Cl⁻, neutre).',
           ],
         },
       ],
@@ -370,7 +370,7 @@ export default {
         { id: 'id-t-produits', type: 'terme', definition: 'Les espèces qui apparaissent pendant la réaction et sont là à la fin', attendu: 'produits', accepte: ['les produits', 'produit'] },
         {
           id: 'id-t-equation', type: 'terme', definition: 'L\'écriture d\'une réaction : réactifs → produits', attendu: 'équation bilan',
-          accepte: ['une équation bilan', 'l\'équation bilan', 'équation-bilan', 'équation de réaction', 'équation'],
+          accepte: ['une équation bilan', 'l\'équation bilan', 'équation-bilan', 'équation de réaction', 'équation chimique', 'équation'],
         },
         {
           id: 'id-c-chimique', type: 'choix', consigne: BLOC, phrase: 'Qu\'est-ce qui distingue une réaction chimique d\'une transformation physique ?',
@@ -421,7 +421,7 @@ export default {
         {
           id: 'id-c-aluminium', type: 'choix', consigne: BLOC, phrase: 'Laquelle de ces équations est équilibrée ?',
           options: ['2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂', 'Al + H⁺ → Al³⁺ + H₂', 'Al + 2 H⁺ → Al³⁺ + H₂'], attendu: '2 Al + 6 H⁺ → 2 Al³⁺ + 3 H₂',
-          explication: '2 Al, 6 H et 6 charges + de chaque côté. La troisième a les bons atomes, mais 2 charges à gauche et 3 à droite.',
+          explication: '2 Al, 6 H et 6 charges + de chaque côté. « Al + 2 H⁺ → Al³⁺ + H₂ » a les bons atomes, mais 2 charges + à gauche et 3 à droite.',
         },
       ],
     },

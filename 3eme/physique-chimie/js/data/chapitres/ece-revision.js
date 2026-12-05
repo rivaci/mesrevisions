@@ -23,7 +23,6 @@
 
 const BLOC = 'Choisis la bonne réponse :';
 const PARTHENON = 'Une colonne du Parthénon : un cylindre de pierre de rayon r = 2 m et de hauteur h = 10 m, de masse 60 tonnes.';
-const SEL = 'D\'après le tableau de la fiche (masse maximale de sel dans 1 L d\'eau).';
 const HCL = 'L\'acide chlorhydrique contient des ions H⁺ et des ions chlorure Cl⁻ (Z = 17, A = 35). Masse d\'un nucléon : 1,67 × 10⁻²⁷ kg ; masse d\'un électron : 9,109 × 10⁻³¹ kg.';
 
 export default {
@@ -42,7 +41,7 @@ export default {
     + 'à 80 °C, dans 750 mL : 379 × 0,75 = 284,25 g au maximum, donc 400 g ne se dissolvent pas tous : mélange hétérogène, '
     + 'solution saturée, 400 − 284,25 = 115,75 g restent au fond. III. L\'acide chlorhydrique : ions H⁺ et Cl⁻. Cl⁻ est un '
     + 'anion : 17 protons, 18 électrons, 18 neutrons. Masse des protons du chlore : 17 × 1,67 × 10⁻²⁷ = 2,839 × 10⁻²⁶ kg ; '
-    + 'des électrons de l\'atome : 17 × 9,109 × 10⁻³¹ = 1,549 × 10⁻²⁹ kg ; l\'atome pèse environ 35 × 1,67 × 10⁻²⁷ = '
+    + 'des électrons de l\'atome : 17 × 9,109 × 10⁻³¹ ≈ 1,549 × 10⁻²⁹ kg ; l\'atome pèse environ 35 × 1,67 × 10⁻²⁷ = '
     + '5,85 × 10⁻²⁶ kg : les électrons en font environ 0,03 %, presque toute la masse est dans le noyau.',
 
   seances: [
@@ -75,7 +74,7 @@ export default {
         },
       ],
       items: [
-        { id: 'ec-t-masse-volumique', type: 'terme', definition: 'La masse d\'une unité de volume d\'un matériau, notée ρ', attendu: 'masse volumique', accepte: ['la masse volumique', 'ρ'] },
+        { id: 'ec-t-masse-volumique', type: 'terme', definition: 'La masse d\'une unité de volume d\'un matériau, notée ρ', attendu: 'masse volumique', accepte: ['la masse volumique'] },
         {
           id: 'ec-c-formule', type: 'choix', consigne: BLOC, phrase: 'Le volume d\'un cylindre de rayon r et de hauteur h, c\'est…',
           options: ['π × r² × h', '2 × π × r × h', 'π × r × h'], attendu: 'π × r² × h',
@@ -83,7 +82,7 @@ export default {
         },
         {
           id: 'ec-r-volume', type: 'reponse', question: `${PARTHENON} Calcule son volume, en m³, arrondi à l'unité.`, attendu: '126 m³',
-          nombre: 125.66, ecart: 0.7, indice: 'V = π × r² × h = π × 2 × 2 × 10.',
+          nombre: 125.66, ecart: 0.5, indice: 'V = π × r² × h = π × 2 × 2 × 10.',
           pieges: [
             { nombre: 62.83, message: 'Tu as oublié le carré : r² = 2 × 2 = 4, donc V = π × 4 × 10 ≈ 125,7 m³.' },
             { nombre: 502.65, ecart: 1, message: '2 m, c\'est le rayon, pas le diamètre : V = π × 2² × 10 ≈ 125,7 m³.' },
@@ -99,7 +98,7 @@ export default {
         },
         {
           id: 'ec-r-rho', type: 'reponse', question: `${PARTHENON} Calcule la masse volumique de la pierre, en kg/m³, arrondie à l'unité.`, attendu: '477 kg/m³',
-          nombre: 477.5, ecart: 1, indice: 'ρ = m ÷ V, avec m en kg et V en m³.',
+          nombre: 477.5, ecart: 1.5, indice: 'ρ = m ÷ V, avec m en kg et V en m³.',
           pieges: [
             { nombre: 0.4775, ecart: 0.002, message: 'Tu as gardé les tonnes : 60 t = 60 000 kg, donc ρ = 60 000 ÷ 125,7 ≈ 477 kg/m³.' },
             { nombre: 0.0021, ecart: 0.0002, message: 'La division est à l\'envers : ρ = m ÷ V = 60 000 ÷ 125,7.' },
@@ -141,22 +140,23 @@ export default {
           explication: '« En fonction de la température » : la température en abscisse, la masse en ordonnée.',
         },
         {
-          id: 'ec-c-evolution', type: 'choix', consigne: BLOC, phrase: `${SEL} Quand la température augmente, la solubilité du sel…`,
+          id: 'ec-c-evolution', type: 'choix', consigne: BLOC, phrase: 'La masse maximale de sel qu\'on peut dissoudre dans 1 L d\'eau passe de 367 g à 50 °C à 390 g à 100 °C. Quand la température augmente, la solubilité du sel…',
           options: ['augmente', 'diminue', 'ne change pas'], attendu: 'augmente',
           explication: 'De 367 g à 50 °C jusqu\'à 390 g à 100 °C : elle augmente.',
         },
         {
-          id: 'ec-r-50', type: 'reponse', question: `${SEL} À 50 °C, quelle masse de sel peut-on dissoudre dans 3,5 L d'eau (en g) ?`, attendu: '1 284,5 g',
-          nombre: 1284.5, ecart: 0.06, indice: 'À 50 °C : 367 g dans 1 L.',
+          id: 'ec-r-50', type: 'reponse', question: 'À 50 °C, on peut dissoudre au maximum 367 g de sel dans 1 L d\'eau. Quelle masse de sel peut-on dissoudre dans 3,5 L d\'eau (en g) ?', attendu: '1 284,5 g',
+          nombre: 1284.5, ecart: 0.5, indice: '367 g pour 1 L : combien pour 3,5 L ?',
           pieges: [
             { nombre: 367, message: '367 g, c\'est pour 1 L. Pour 3,5 L : 367 × 3,5 = 1 284,5 g.' },
-            { nombre: 104.86, ecart: 0.01, message: 'On multiplie, on ne divise pas : plus d\'eau, plus de sel. 367 × 3,5 = 1 284,5 g.' },
+            { nombre: 104.86, ecart: 0.5, message: 'On multiplie, on ne divise pas : plus d\'eau, plus de sel. 367 × 3,5 = 1 284,5 g.' },
+            { nombre: 379, message: '379 g, c\'est pour 1 L à 80 °C. À 50 °C : 367 g par litre, donc 367 × 3,5 = 1 284,5 g.' },
           ],
           explication: '367 × 3,5 = 1 284,5 g.',
         },
         {
-          id: 'ec-r-80', type: 'reponse', question: `${SEL} À 80 °C, quelle masse de sel peut-on dissoudre au maximum dans 750 mL d'eau (en g) ?`, attendu: '284,25 g',
-          nombre: 284.25, ecart: 0.06, indice: 'À 80 °C : 379 g dans 1 L ; 750 mL = 0,75 L.',
+          id: 'ec-r-80', type: 'reponse', question: 'À 80 °C, on peut dissoudre au maximum 379 g de sel dans 1 L d\'eau. Quelle masse de sel peut-on dissoudre au maximum dans 750 mL d\'eau (en g) ?', attendu: '284,25 g',
+          nombre: 284.25, ecart: 0.5, indice: '750 mL = 0,75 L.',
           pieges: [
             { nombre: 284250, message: 'Convertis d\'abord : 750 mL = 0,75 L. 379 × 0,75 = 284,25 g.' },
             { nombre: 379, message: '379 g, c\'est pour 1 L. Pour 0,75 L : 379 × 0,75 = 284,25 g.' },
@@ -164,7 +164,7 @@ export default {
           explication: '379 × 0,75 = 284,25 g.',
         },
         {
-          id: 'ec-c-melange', type: 'choix', consigne: BLOC, phrase: 'À 80 °C, on essaie de dissoudre 400 g de sel dans 750 mL d\'eau. Le mélange sera…',
+          id: 'ec-c-melange', type: 'choix', consigne: BLOC, phrase: 'À 80 °C, on peut dissoudre au maximum 379 g de sel dans 1 L d\'eau. On essaie de dissoudre 400 g de sel dans 750 mL d\'eau. Le mélange sera…',
           options: ['hétérogène : du sel reste solide, la solution est saturée', 'homogène : tout le sel se dissout', 'homogène, mais la solution est saturée'],
           attendu: 'hétérogène : du sel reste solide, la solution est saturée',
           explication: '400 g > 284,25 g : le surplus reste au fond, la solution est saturée.',
@@ -174,8 +174,8 @@ export default {
           accepte: ['saturée', 'une solution saturée'],
         },
         {
-          id: 'ec-r-reste', type: 'reponse', question: `${SEL} Dans ce cas (400 g de sel, 750 mL d'eau, 80 °C), quelle masse de sel reste solide au fond (en g) ?`, attendu: '115,75 g',
-          nombre: 115.75, ecart: 0.06, indice: 'Ce qu\'on a mis, moins ce qui se dissout (284,25 g).',
+          id: 'ec-r-reste', type: 'reponse', question: 'À 80 °C, 379 g de sel au maximum dans 1 L d\'eau. On met 400 g de sel dans 750 mL d\'eau : quelle masse de sel reste solide au fond (en g) ?', attendu: '115,75 g',
+          nombre: 115.75, ecart: 0.5, indice: 'Ce qu\'on a mis, moins ce qui se dissout (379 × 0,75).',
           pieges: [
             { nombre: 284.25, message: '284,25 g, c\'est ce qui se dissout. Ce qui reste : 400 − 284,25 = 115,75 g.' },
             { nombre: 21, message: 'Avec 379 g, tu as pris la valeur pour 1 L. Pour 0,75 L : 284,25 g dissous, 400 − 284,25 = 115,75 g restent.' },
@@ -239,7 +239,7 @@ export default {
           lignes: [
             'On multiplie les nombres, on **garde la puissance de dix** : 17 × 1,67 × 10⁻²⁷ = **28,39 × 10⁻²⁷ kg**.',
             'Pour l\'écrire proprement (un seul chiffre avant la virgule), on décale la virgule et on ajoute 1 à la puissance : 28,39 × 10⁻²⁷ = **2,839 × 10⁻²⁶ kg**.',
-            'Les électrons de l\'**atome** de chlore (17, pas 18) : 17 × 9,109 × 10⁻³¹ = 154,853 × 10⁻³¹ = **1,549 × 10⁻²⁹ kg**.',
+            'Les électrons de l\'**atome** de chlore (17, pas 18) : 17 × 9,109 × 10⁻³¹ = 154,853 × 10⁻³¹ ≈ **1,549 × 10⁻²⁹ kg**. (Si ta copie parle de l\'ion Cl⁻, 18 électrons : 18 × 9,109 × 10⁻³¹ ≈ 1,640 × 10⁻²⁹ kg.)',
             'L\'atome pèse environ 35 × 1,67 × 10⁻²⁷ ≈ 5,85 × 10⁻²⁶ kg : les électrons n\'en font qu\'environ **0,03 %**. Presque toute la masse est dans le **noyau**.',
           ],
         },
@@ -273,7 +273,7 @@ export default {
           explication: '35 − 17 = 18 neutrons.',
         },
         {
-          id: 'ec-r-mp', type: 'reponse', question: `${HCL} La masse des protons du chlore : calcule 17 × 1,67 (le résultat sera en × 10⁻²⁷ kg).`, attendu: '28,39',
+          id: 'ec-r-mp', type: 'reponse', question: `${HCL} La masse des protons du chlore, en × 10⁻²⁷ kg : multiplie son nombre de protons par 1,67.`, attendu: '28,39',
           nombre: 28.39, ecart: 0.011, indice: 'Le chlore a 17 protons ; chacun pèse 1,67 × 10⁻²⁷ kg.',
           pieges: [
             { nombre: 30.06, ecart: 0.011, message: '18 × 1,67 ? Le chlore a 17 protons (Z = 17) : 17 × 1,67 = 28,39.' },
@@ -287,15 +287,15 @@ export default {
           explication: 'La virgule recule d\'un cran (28,39 devient 2,839, dix fois plus petit) : on compense en montant la puissance d\'un cran, de 10⁻²⁷ à 10⁻²⁶.',
         },
         {
-          id: 'ec-r-me', type: 'reponse', question: `${HCL} La masse des électrons de l'atome de chlore : calcule 17 × 9,109, arrondi au dixième (le résultat sera en × 10⁻³¹ kg).`, attendu: '154,9',
-          nombre: 154.853, ecart: 0.06, indice: 'L\'atome de chlore (neutre) a 17 électrons.',
+          id: 'ec-r-me', type: 'reponse', question: `${HCL} La masse des électrons de l'atome de chlore, en × 10⁻³¹ kg : multiplie son nombre d'électrons par 9,109, et arrondis au dixième.`, attendu: '154,9',
+          nombre: 154.853, ecart: 0.05, indice: 'L\'atome de chlore (neutre) a autant d\'électrons que de protons.',
           pieges: [
-            { nombre: 163.962, ecart: 0.06, message: '18 × 9,109, ce sont les électrons de l\'ion Cl⁻. L\'atome de chlore en a 17 : 17 × 9,109 ≈ 154,9.' },
+            { nombre: 163.962, ecart: 0.05, message: '18 × 9,109, ce sont les électrons de l\'ion Cl⁻. La question demande l\'atome de chlore, neutre : 17 électrons, 17 × 9,109 ≈ 154,9.' },
           ],
           explication: '17 × 9,109 = 154,853 ≈ 154,9 : 1,549 × 10⁻²⁹ kg.',
         },
         {
-          id: 'ec-c-me', type: 'choix', consigne: BLOC, phrase: '154,853 × 10⁻³¹ kg, en écriture scientifique, c\'est…',
+          id: 'ec-c-me', type: 'choix', consigne: BLOC, phrase: '154,853 × 10⁻³¹ kg, en écriture scientifique (arrondie), c\'est environ…',
           options: ['1,549 × 10⁻²⁹ kg', '1,549 × 10⁻³³ kg', '15,49 × 10⁻²⁹ kg'], attendu: '1,549 × 10⁻²⁹ kg',
           explication: 'La virgule recule de deux crans : −31 + 2 = −29.',
         },
@@ -303,7 +303,7 @@ export default {
           id: 'ec-c-part', type: 'choix', consigne: BLOC, phrase: 'Dans la masse de l\'atome de chlore, quelle part correspond aux électrons ?',
           options: ['Presque rien, environ 0,03 % : la masse est dans le noyau', 'Environ la moitié', 'Environ 10 %'],
           attendu: 'Presque rien, environ 0,03 % : la masse est dans le noyau',
-          explication: '1,5 × 10⁻²⁹ kg d\'électrons pour un atome d\'environ 5,85 × 10⁻²⁶ kg : quelques millièmes de pourcent.',
+          explication: '1,5 × 10⁻²⁹ kg d\'électrons pour un atome d\'environ 5,85 × 10⁻²⁶ kg : environ 0,03 %, soit 3 dix-millièmes de la masse.',
         },
       ],
     },
@@ -327,7 +327,7 @@ export default {
           indices: ['17 protons', '18 électrons', '18 neutrons', '17 × 1,67 × 10⁻²⁷', '2,839 × 10⁻²⁶ kg', '17 × 9,109 × 10⁻³¹', '1,549 × 10⁻²⁹ kg', 'presque toute la masse dans le noyau'],
           consigne: 'Rédige quelques lignes : la composition, les masses, la conclusion.',
           titreModele: 'Une réponse d\'exemple',
-          modele: 'L\'ion chlorure Cl⁻ a 17 protons, 18 électrons et 18 neutrons. La masse des protons du chlore vaut 17 × 1,67 × 10⁻²⁷ = 2,839 × 10⁻²⁶ kg ; celle des 17 électrons de l\'atome, 17 × 9,109 × 10⁻³¹ = 1,549 × 10⁻²⁹ kg, environ mille fois moins. L\'atome pèse environ 35 × 1,67 × 10⁻²⁷ ≈ 5,85 × 10⁻²⁶ kg : les électrons n\'en représentent qu\'environ 0,03 %. Presque toute la masse de l\'atome est dans son noyau.',
+          modele: 'L\'ion chlorure Cl⁻ a 17 protons, 18 électrons et 18 neutrons. La masse des protons du chlore vaut 17 × 1,67 × 10⁻²⁷ = 2,839 × 10⁻²⁶ kg ; celle des 17 électrons de l\'atome, 17 × 9,109 × 10⁻³¹ ≈ 1,549 × 10⁻²⁹ kg, près de 2 000 fois moins. L\'atome pèse environ 35 × 1,67 × 10⁻²⁷ ≈ 5,85 × 10⁻²⁶ kg : les électrons n\'en représentent qu\'environ 0,03 %. Presque toute la masse de l\'atome est dans son noyau.',
           criteres: [
             { id: 'composition', texte: 'La composition : 17 protons, 18 électrons, 18 neutrons' },
             { id: 'masses', texte: 'Les masses : protons ≈ 2,8 × 10⁻²⁶ kg, électrons de l\'atome ≈ 1,5 × 10⁻²⁹ kg' },
