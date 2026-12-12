@@ -31,7 +31,7 @@ export function normaliser(texte) {
   return String(texte ?? '')
     .toLowerCase()
     .replace(/[’`]/g, "'")
-    .replace(/[¿?¡!.,;:«»"()—–-]/g, ' ')
+    .replace(/[¿?¡!.,;:«»"()—–\/-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
     .split(' ')

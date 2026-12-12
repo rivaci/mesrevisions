@@ -219,6 +219,16 @@ verifier('effacer n\'est jamais suspect', !saisieSuspecte('Mi objeto favorito es
   verifier('u04 : « quería » est presque, avec les deux r', juge4('quería', 'cond-querer').resultat === 'presque' && /deux r/.test(juge4('quería', 'cond-querer').message ?? ''));
   verifier('u04 : l\'histoire de Hugo se remet dans l\'ordre', juge4(de4('hug-orden').mots.join(' '), 'hug-orden').resultat === 'juste');
   verifier('u04 : la proposition avec cuando, dans les deux sens', juge4('Llamaré a mis padres cuando salga del instituto.', 'cua-salga').resultat === 'juste');
+  verifier('u04 : les deux genres s\'écrivent de toutes les façons usuelles',
+    ['el peluquero(a)', 'el/la peluquero/a', 'el peluquero / la peluquera', 'la peluquera'].every((x) => juge4(x, 'pro-peluquero').resultat === 'juste')
+    && juge4('el técnico, la técnica de sonido', 'pro-sonido').resultat === 'juste' && juge4('el/la periodista', 'pro-periodista').resultat === 'juste');
+  verifier('u04 : « alto/a » reste juste pour un adjectif (la barre ne casse rien)', jugé('cómodo/a', 'cos-comodo').resultat === 'juste');
+  verifier('u04 : le narrateur est un frère ou une sœur', /hermano o una hermana/.test(de4('hug-narrador').es));
+  verifier('u04 : chaque trou du futur et du conditionnel dit son temps',
+    trous('fut-').every((i) => /au futur/.test(i.consigne)) && trous('cond-').every((i) => /au conditionnel/.test(i.consigne)));
+  const envers = Array.from({ length: 30 }, (_, k) => tirerInterro(u4, () => ((k * 7919) % 101) / 101)).flat().filter((q) => q.mode === 'reconnaitre');
+  const vocab = new Set(itemsDe(u4).filter((i) => i.type === 'mot' || i.type === 'adjectif').map((i) => i.fr));
+  verifier('u04 : le QCM à l\'envers ne propose que du vocabulaire', envers.length > 0 && envers.every((q) => q.options.every((o) => vocab.has(o))));
   verifier('u04 : le profil Merlin parle de l\'unité', /Trabajar ayer, hoy y mañana/.test(u4.profilMerlin) && /cuando \+ subjonctif/.test(u4.profilMerlin));
 }
 

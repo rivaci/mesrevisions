@@ -26,6 +26,18 @@ const ORDRE = 'Remets les mots dans l\'ordre :';
 const LECTURA = 'Yo no sirvo para estudiar (p. 65)';
 const DIRE = 'Comment dire… ?';
 
+// Un métier aux deux genres : « la peluquera », « el peluquero, la
+// peluquera », « el peluquero/la peluquera », « el peluquero(a) » ou
+// « el/la peluquero/a » sont justes ; « el, la periodista » aussi.
+const metier = (item, fem) => {
+  const nom = item.es.replace(/^el /, '');
+  const nomFem = fem.replace(/^la /, '');
+  const formes = [fem, `${item.es}, ${fem}`];
+  if (nomFem === `${nom.replace(/o$/, '')}a`) formes.push(`${item.es}(a)`, `el/la ${nom}/a`);
+  if (nomFem === nom) formes.push(`el, la ${nom}`);
+  return { ...item, accepte: [...formes, ...(item.accepte ?? [])] };
+};
+
 export default {
   id: 'u04',
   numero: 4,
@@ -99,33 +111,33 @@ export default {
         },
       ],
       items: [
-        { id: 'pro-peluquero', type: 'mot', fr: 'le coiffeur, la coiffeuse', emoji: '💇', es: 'el peluquero', accepte: ['la peluquera', 'el peluquero, la peluquera'] },
-        { id: 'pro-carpintero', type: 'mot', fr: 'le charpentier, la charpentière', es: 'el carpintero', accepte: ['la carpintera', 'el carpintero, la carpintera'] },
-        { id: 'pro-buceo', type: 'mot', fr: 'le moniteur, la monitrice de plongée', emoji: '🤿', es: 'el monitor de buceo', accepte: ['la monitora de buceo', 'el monitor, la monitora de buceo'] },
-        { id: 'pro-medico', type: 'mot', fr: 'le médecin', emoji: '🩺', es: 'el médico', accepte: ['la médica', 'el médico, la médica'] },
-        {
+        metier({ id: 'pro-peluquero', type: 'mot', fr: 'le coiffeur, la coiffeuse', emoji: '💇', es: 'el peluquero', accepte: ['la peluquera', 'el peluquero, la peluquera'] }, 'la peluquera'),
+        metier({ id: 'pro-carpintero', type: 'mot', fr: 'le charpentier, la charpentière', es: 'el carpintero', accepte: ['la carpintera', 'el carpintero, la carpintera'] }, 'la carpintera'),
+        metier({ id: 'pro-buceo', type: 'mot', fr: 'le moniteur, la monitrice de plongée', emoji: '🤿', es: 'el monitor de buceo', accepte: ['la monitora de buceo', 'el monitor, la monitora de buceo'] }, 'la monitora de buceo'),
+        metier({ id: 'pro-medico', type: 'mot', fr: 'le médecin', emoji: '🩺', es: 'el médico', accepte: ['la médica', 'el médico, la médica'] }, 'la médica'),
+        metier({
           id: 'pro-abogado', type: 'mot', fr: 'l\'avocat, l\'avocate', emoji: '⚖️', es: 'el abogado', accepte: ['la abogada', 'el abogado, la abogada'],
           pieges: [{ si: 'el aguacate', message: 'El aguacate, c\'est l\'avocat… qui se mange ! Le métier : el abogado.' }],
-        },
-        {
+        }, 'la abogada'),
+        metier({
           id: 'pro-periodista', type: 'mot', fr: 'le, la journaliste', emoji: '📰', es: 'el periodista', accepte: ['la periodista', 'el periodista, la periodista', 'el, la periodista'],
           pieges: [{ si: 'el periodisto', message: 'Les métiers en -ista ne changent pas : el periodista, la periodista.' }],
-        },
-        { id: 'pro-fontanero', type: 'mot', fr: 'le plombier, la plombière', emoji: '🔧', es: 'el fontanero', accepte: ['la fontanera', 'el fontanero, la fontanera'] },
-        { id: 'pro-fotografo', type: 'mot', fr: 'le, la photographe', emoji: '📷', es: 'el fotógrafo', accepte: ['la fotógrafa', 'el fotógrafo, la fotógrafa'] },
-        { id: 'pro-sonido', type: 'mot', fr: 'le technicien, la technicienne du son', emoji: '🎚️', es: 'el técnico de sonido', accepte: ['la técnica de sonido', 'el técnico, la técnica de sonido'] },
-        { id: 'pro-mecanico', type: 'mot', fr: 'le mécanicien, la mécanicienne', emoji: '🔩', es: 'el mecánico', accepte: ['la mecánica', 'el mecánico, la mecánica'] },
-        { id: 'pro-policia', type: 'mot', fr: 'le policier, la policière', emoji: '👮', es: 'el policía', accepte: ['la policía', 'el policía, la policía', 'el, la policía'] },
-        { id: 'pro-enfermero', type: 'mot', fr: 'l\'infirmier, l\'infirmière', es: 'el enfermero', accepte: ['la enfermera', 'el enfermero, la enfermera'] },
-        { id: 'pro-administrativo', type: 'mot', fr: 'l\'employé, l\'employée de bureau', es: 'el administrativo', accepte: ['la administrativa', 'el administrativo, la administrativa'] },
-        {
+        }, 'la periodista'),
+        metier({ id: 'pro-fontanero', type: 'mot', fr: 'le plombier, la plombière', emoji: '🔧', es: 'el fontanero', accepte: ['la fontanera', 'el fontanero, la fontanera'] }, 'la fontanera'),
+        metier({ id: 'pro-fotografo', type: 'mot', fr: 'le, la photographe', emoji: '📷', es: 'el fotógrafo', accepte: ['la fotógrafa', 'el fotógrafo, la fotógrafa'] }, 'la fotógrafa'),
+        metier({ id: 'pro-sonido', type: 'mot', fr: 'le technicien, la technicienne du son', emoji: '🎚️', es: 'el técnico de sonido', accepte: ['la técnica de sonido', 'el técnico, la técnica de sonido'] }, 'la técnica de sonido'),
+        metier({ id: 'pro-mecanico', type: 'mot', fr: 'le mécanicien, la mécanicienne', emoji: '🔩', es: 'el mecánico', accepte: ['la mecánica', 'el mecánico, la mecánica'] }, 'la mecánica'),
+        metier({ id: 'pro-policia', type: 'mot', fr: 'le policier, la policière', emoji: '👮', es: 'el policía', accepte: ['la policía', 'el policía, la policía', 'el, la policía'] }, 'la policía'),
+        metier({ id: 'pro-enfermero', type: 'mot', fr: 'l\'infirmier, l\'infirmière', es: 'el enfermero', accepte: ['la enfermera', 'el enfermero, la enfermera'] }, 'la enfermera'),
+        metier({ id: 'pro-administrativo', type: 'mot', fr: 'l\'employé, l\'employée de bureau', es: 'el administrativo', accepte: ['la administrativa', 'el administrativo, la administrativa'] }, 'la administrativa'),
+        metier({
           id: 'pro-cocinero', type: 'mot', fr: 'le cuisinier, la cuisinière', emoji: '🧑‍🍳', es: 'el cocinero', accepte: ['la cocinera', 'el cocinero, la cocinera'],
           pieges: [{ si: 'la cocina', message: 'La cocina, c\'est la cuisine (la pièce, ou l\'art de cuisiner). Le métier : el cocinero, la cocinera.' }],
-        },
-        { id: 'pro-maquillador', type: 'mot', fr: 'le maquilleur, la maquilleuse', emoji: '💄', es: 'el maquillador', accepte: ['la maquilladora', 'el maquillador, la maquilladora'] },
-        { id: 'pro-ingeniero', type: 'mot', fr: 'l\'ingénieur, l\'ingénieure', es: 'el ingeniero', accepte: ['la ingeniera', 'el ingeniero, la ingeniera'] },
-        { id: 'pro-psicologo', type: 'mot', fr: 'le, la psychologue', es: 'el psicólogo', accepte: ['la psicóloga', 'el psicólogo, la psicóloga'] },
-        { id: 'pro-arquitecto', type: 'mot', fr: 'l\'architecte', emoji: '📐', es: 'el arquitecto', accepte: ['la arquitecta', 'el arquitecto, la arquitecta'] },
+        }, 'la cocinera'),
+        metier({ id: 'pro-maquillador', type: 'mot', fr: 'le maquilleur, la maquilleuse', emoji: '💄', es: 'el maquillador', accepte: ['la maquilladora', 'el maquillador, la maquilladora'] }, 'la maquilladora'),
+        metier({ id: 'pro-ingeniero', type: 'mot', fr: 'l\'ingénieur, l\'ingénieure', es: 'el ingeniero', accepte: ['la ingeniera', 'el ingeniero, la ingeniera'] }, 'la ingeniera'),
+        metier({ id: 'pro-psicologo', type: 'mot', fr: 'le, la psychologue', es: 'el psicólogo', accepte: ['la psicóloga', 'el psicólogo, la psicóloga'] }, 'la psicóloga'),
+        metier({ id: 'pro-arquitecto', type: 'mot', fr: 'l\'architecte', emoji: '📐', es: 'el arquitecto', accepte: ['la arquitecta', 'el arquitecto, la arquitecta'] }, 'la arquitecta'),
       ],
     },
 
@@ -178,8 +190,8 @@ export default {
         },
         {
           id: 'est-despues', type: 'choix', consigne: '¿Somos diferentes?', phrase: 'En España, después de la ESO, se puede…',
-          options: ['hacer dos años de bachillerato y después ir a la universidad, o hacer un ciclo de formación profesional', 'ir directamente a la universidad', 'dejar de estudiar a los doce años'],
-          es: 'hacer dos años de bachillerato y después ir a la universidad, o hacer un ciclo de formación profesional',
+          options: ['hacer el bachillerato y luego ir a la universidad, o hacer un ciclo de FP', 'hacer el bachillerato, pero nunca un ciclo de formación profesional', 'ir directamente a la universidad, sin bachillerato ni FP'],
+          es: 'hacer el bachillerato y luego ir a la universidad, o hacer un ciclo de FP',
           explication: 'Deux chemins : le bachillerato puis l\'université, ou un cycle de formation professionnelle.',
         },
         {
@@ -190,20 +202,21 @@ export default {
         { id: 'est-fp', type: 'mot', fr: 'la formation professionnelle', es: 'la formación profesional', accepte: ['la FP'] },
         { id: 'est-universidad', type: 'mot', fr: 'l\'université', emoji: '🎓', es: 'la universidad' },
         {
-          id: 'est-carrera', type: 'mot', fr: 'les études (supérieures)', es: 'la carrera', note: 'Hacer una carrera : faire des études.',
-          pieges: [{ si: 'los estudios', resultat: 'presque', message: 'Los estudios se dit aussi ; le mot de l\'unité, au singulier : la carrera.' }],
+          id: 'est-carrera', type: 'trou', consigne: 'Complète avec le mot du texte de Hugo pour « les études » :',
+          phrase: 'Quiere ir a la universidad y hacer una ___ de medicina.', es: 'carrera',
+          explication: 'Hacer una carrera : faire des études (supérieures).',
         },
         { id: 'est-asignatura', type: 'mot', fr: 'la matière (scolaire)', es: 'la asignatura', accepte: ['la materia'] },
         { id: 'est-boletin', type: 'mot', fr: 'le bulletin de notes', emoji: '📋', es: 'el boletín de notas', accepte: ['el boletín'] },
         {
           id: 'est-buenas', type: 'mot', fr: 'avoir de bonnes notes', es: 'sacar buenas notas',
-          pieges: [{ si: 'tener buenas notas', resultat: 'presque', message: 'Se comprend, mais on dit sacar buenas notas.' }],
+          pieges: [{ si: 'tener buenas notas', resultat: 'presque', message: 'Tener buenas notas se dit aussi ; l\'expression du livre : sacar buenas notas.' }],
         },
         {
           id: 'est-malas', type: 'mot', fr: 'avoir de mauvaises notes', es: 'sacar malas notas',
-          pieges: [{ si: 'tener malas notas', resultat: 'presque', message: 'Se comprend, mais on dit sacar malas notas.' }],
+          pieges: [{ si: 'tener malas notas', resultat: 'presque', message: 'Tener malas notas se dit aussi ; l\'expression du livre : sacar malas notas.' }],
         },
-        { id: 'est-orientador', type: 'mot', fr: 'le conseiller, la conseillère d\'orientation', es: 'el orientador', accepte: ['la orientadora', 'el orientador, la orientadora'] },
+        metier({ id: 'est-orientador', type: 'mot', fr: 'le conseiller, la conseillère d\'orientation', es: 'el orientador', accepte: ['la orientadora', 'el orientador, la orientadora'] }, 'la orientadora'),
         { id: 'est-aconsejar', type: 'mot', fr: 'conseiller (donner un conseil)', es: 'aconsejar' },
         {
           id: 'est-cuestan', type: 'trou', verbe: 'costar', phrase: 'Las ciencias me ___ un poco: prefiero las lenguas.', es: 'cuestan',
@@ -233,9 +246,9 @@ export default {
           type: 'regle',
           titre: 'Ya / todavía no (p. 64 et 69)',
           lignes: [
-            '**ya** = déjà : l\'action attendue a eu lieu. *Ya sé qué quiero estudiar.*',
-            '**todavía no** = pas encore : elle n\'a pas encore eu lieu. *Todavía no sé qué quiero estudiar.*',
-            'Pour en parler : *¿Ya sabes qué quieres hacer? — Todavía no, no tengo ni idea.*',
+            '**ya** = déjà : l\'action attendue a eu lieu. *Ya sé lo que voy a estudiar.*',
+            '**todavía no** = pas encore : elle n\'a pas encore eu lieu. *Todavía no sé lo que voy a estudiar.*',
+            'Pour en parler : *¿Ya has elegido? — Todavía no, no tengo ni idea.*',
             'Avec le passé composé : *Germán ya ha desayunado, pero todavía no ha salido de casa.*',
           ],
         },
@@ -251,7 +264,7 @@ export default {
       ],
       items: [
         {
-          id: 'ya-sabes', type: 'trou', consigne: YA, phrase: '— ¿___ sabes qué quieres hacer? — Sí, quiero ser enfermera.', es: 'ya',
+          id: 'ya-sabes', type: 'trou', consigne: YA, phrase: '— ¿___ sabes qué vas a estudiar? — Sí: enfermería.', es: 'ya',
           explication: 'Elle le sait déjà : ¿ya sabes…?',
         },
         {
@@ -260,7 +273,7 @@ export default {
           pieges: [{ si: 'ya no', message: 'Ya no = ne… plus. Pas encore : todavía no.' }],
         },
         {
-          id: 'ya-desayuno', type: 'trou', consigne: YA, phrase: 'Son las ocho: Germán ___ ha desayunado y sale de casa.', es: 'ya',
+          id: 'ya-desayuno', type: 'trou', consigne: YA, phrase: 'Germán ___ ha desayunado: ¡qué rico estaba el chocolate!', es: 'ya',
           explication: 'Le petit-déjeuner a eu lieu : ya ha desayunado.',
         },
         {
@@ -278,9 +291,9 @@ export default {
           explication: 'Alguna vez : déjà, au moins une fois.',
         },
         {
-          id: 'ya-sens', type: 'choix', consigne: 'Que veut dire… ?', phrase: 'Todavía no sé qué quiero estudiar.',
-          options: ['Je ne sais pas encore ce que je veux étudier.', 'Je ne sais plus ce que je veux étudier.', 'Je sais déjà ce que je veux étudier.'],
-          es: 'Je ne sais pas encore ce que je veux étudier.', explication: 'Todavía no : pas encore.',
+          id: 'ya-sens', type: 'choix', consigne: 'Que veut dire… ?', phrase: 'Todavía no he decidido mi futuro.',
+          options: ['Je n\'ai pas encore décidé de mon avenir.', 'Je ne décide plus de mon avenir.', 'J\'ai déjà décidé de mon avenir.'],
+          es: 'Je n\'ai pas encore décidé de mon avenir.', explication: 'Todavía no : pas encore.',
         },
         {
           id: 'ya-churros', type: 'choix', consigne: DIRE, phrase: '« Tu as déjà mangé des churros ? »',
@@ -288,12 +301,14 @@ export default {
           es: '¿Has comido churros alguna vez?', explication: 'Déjà, une fois dans ta vie : alguna vez.',
         },
         {
-          id: 'ya-ordre', type: 'ordre', consigne: ORDRE, fr: 'Moi, je ne sais pas encore ce que je veux faire.',
-          mots: ['yo', 'todavía', 'no', 'sé', 'lo', 'que', 'quiero', 'hacer'], es: 'Yo todavía no sé lo que quiero hacer.',
+          id: 'ya-ordre', type: 'ordre', consigne: ORDRE, fr: 'Moi, je ne sais pas encore ce que je veux devenir.',
+          mots: ['yo', 'todavía', 'no', 'sé', 'qué', 'quiero', 'ser'], es: 'Yo todavía no sé qué quiero ser.',
+          accepte: ['Yo no sé todavía qué quiero ser.'],
         },
         {
-          id: 'ya-trans', type: 'transformer', consigne: 'Réponds « pas encore », avec todavía no :', de: '¿Ya has elegido tu profesión?',
-          es: 'Todavía no he elegido mi profesión.', accepte: ['No, todavía no he elegido mi profesión.', 'Todavía no la he elegido.', 'No, todavía no la he elegido.'],
+          id: 'ya-trans', type: 'transformer', consigne: 'Réponds « pas encore » par une phrase complète, avec todavía no :', de: '¿Ya has elegido tu profesión?',
+          es: 'Todavía no he elegido mi profesión.',
+          accepte: ['No, todavía no he elegido mi profesión.', 'Todavía no la he elegido.', 'No, todavía no la he elegido.', 'No he elegido todavía mi profesión.', 'No, no he elegido todavía mi profesión.'],
           explication: 'Todavía no + le verbe : todavía no he elegido.',
         },
       ],
@@ -312,7 +327,7 @@ export default {
           type: 'regle',
           titre: 'L\'histoire, en cinq temps',
           lignes: [
-            'Celui qui raconte : **le frère** de Hugo (*mi hermano*). Un extrait du roman d\'Emili Teixidor *Un aire que mata* (1991) : relis-le dans ton livre.',
+            'Celui qui raconte : **un frère ou une sœur** de Hugo, qui l\'appelle *mi hermano*. Un extrait du roman d\'Emili Teixidor *Un aire que mata* (1991) : relis-le dans ton livre.',
             '1. Le **boletín de notas** de Hugo : un **zéro en langue**, un **deux en maths**. Le **père** est hors de lui (*lo saca de quicio*).',
             '2. La **mère**, **conciliante** : *a lo mejor*, Hugo ne veut pas faire d\'études longues (*una carrera*) ; tout le monde n\'a pas à être médecin ou avocat.',
             '3. Hugo, **triste**, réfléchit : il n\'est **pas fait pour les études** (*no sirvo para estudiar*).',
@@ -339,8 +354,8 @@ export default {
       items: [
         {
           id: 'hug-narrador', type: 'choix', consigne: LECTURA, phrase: '¿Quién cuenta la historia?',
-          options: ['el hermano de Hugo', 'Hugo', 'la madre de Hugo'], es: 'el hermano de Hugo',
-          explication: 'Le narrateur dit « mi hermano » : c\'est le frère de Hugo.',
+          options: ['un hermano o una hermana de Hugo', 'Hugo', 'la madre de Hugo'], es: 'un hermano o una hermana de Hugo',
+          explication: 'Le narrateur appelle Hugo « mi hermano » : c\'est son frère ou sa sœur, le texte ne dit pas lequel.',
         },
         {
           id: 'hug-notas', type: 'choix', consigne: LECTURA, phrase: '¿Qué notas saca Hugo?',
@@ -354,8 +369,8 @@ export default {
         },
         {
           id: 'hug-madre', type: 'choix', consigne: LECTURA, phrase: '¿Qué dice la madre?',
-          options: ['que a lo mejor Hugo no quiere hacer una carrera', 'que Hugo tiene que ser médico', 'que Hugo no sirve para nada'],
-          es: 'que a lo mejor Hugo no quiere hacer una carrera',
+          options: ['que quizás a Hugo no le interesan los estudios largos', 'que Hugo tiene que ser médico', 'que Hugo no sirve para nada'],
+          es: 'que quizás a Hugo no le interesan los estudios largos',
           explication: 'Elle est conciliante : tout le monde n\'a pas à être médecin ou avocat.',
         },
         {
@@ -373,12 +388,12 @@ export default {
           es: 'que tendrá que estudiar un poco para llegar a ser un buen mecánico', explication: 'Même pour être mécanicien, il faudra étudier un peu.',
         },
         {
-          id: 'hug-orden', type: 'ordre', consigne: 'Remets l\'histoire dans l\'ordre :', fr: 'L\'histoire de Hugo, en quatre phrases',
+          id: 'hug-orden', type: 'ordre', consigne: 'Remets l\'histoire de Hugo dans l\'ordre :',
           mots: ['El padre ve las notas y se enfada.', 'La madre defiende a Hugo.', 'Hugo dice que no sirve para estudiar.', 'Quiere ser mecánico, pero tendrá que estudiar un poco.'],
           es: 'El padre ve las notas y se enfada. La madre defiende a Hugo. Hugo dice que no sirve para estudiar. Quiere ser mecánico, pero tendrá que estudiar un poco.',
         },
         {
-          id: 'hug-sirvo', type: 'trou', verbe: 'servir', phrase: 'Me parece que no ___ para estudiar.', es: 'sirvo',
+          id: 'hug-sirvo', type: 'trou', verbe: 'servir', phrase: 'Hugo piensa: «(Yo) no ___ para estudiar».', es: 'sirvo',
           explication: 'No sirvo para estudiar : je ne suis pas fait pour les études.',
           pieges: [
             { si: 'servo', message: 'Servir change de voyelle : sirvo, sirves, sirve…' },
@@ -415,7 +430,7 @@ export default {
       ],
       items: [
         {
-          id: 'dev-a', type: 'trou', consigne: 'Complète avec le petit mot qui manque :', phrase: 'Hugo quiere llegar ___ ser un buen mecánico.', es: 'a',
+          id: 'dev-a', type: 'trou', consigne: 'Complète avec le petit mot qui manque :', phrase: 'Mi hermana estudia mucho: quiere llegar ___ ser ingeniera.', es: 'a',
           explication: 'Llegar a ser.',
         },
         {
@@ -423,7 +438,7 @@ export default {
           explication: 'Convertirse en.',
         },
         {
-          id: 'dev-convierte', type: 'trou', verbe: 'convertirse', phrase: 'Poco a poco, el pequeño taller se ___ en una gran empresa.', es: 'convierte',
+          id: 'dev-convierte', type: 'trou', verbe: 'convertirse', consigne: 'Complète avec convertirse au présent :', phrase: 'Poco a poco, el pequeño taller se ___ en una gran empresa.', es: 'convierte',
           explication: 'Convertirse diphtongue : se convierte.',
           pieges: [{ si: 'converte', message: 'Convertirse diphtongue : e → ie. Se convierte.' }],
         },
@@ -504,35 +519,35 @@ export default {
         },
       ],
       items: [
-        { id: 'fut-trabajar', type: 'trou', verbe: 'trabajar', phrase: 'El año que viene, mi hermano ___ en un taller.', es: 'trabajará', explication: 'Trabajar + á : trabajará.' },
-        { id: 'fut-ser', type: 'trou', verbe: 'ser', phrase: 'De mayor, (yo) ___ cocinero.', es: 'seré', explication: 'Ser + é : seré.' },
-        { id: 'fut-vivir', type: 'trou', verbe: 'vivir', phrase: 'En el futuro, (nosotros) ___ en España.', es: 'viviremos', explication: 'Vivir + emos : viviremos.' },
+        { id: 'fut-trabajar', type: 'trou', verbe: 'trabajar', consigne: 'Complète avec trabajar au futur :', phrase: 'El año que viene, mi hermano ___ en un taller.', es: 'trabajará', explication: 'Trabajar + á : trabajará.' },
+        { id: 'fut-ser', type: 'trou', verbe: 'ser', consigne: 'Complète avec ser au futur :', phrase: 'De mayor, (yo) ___ cocinero.', es: 'seré', explication: 'Ser + é : seré.' },
+        { id: 'fut-vivir', type: 'trou', verbe: 'vivir', consigne: 'Complète avec vivir au futur :', phrase: 'En el futuro, (nosotros) ___ en España.', es: 'viviremos', explication: 'Vivir + emos : viviremos.' },
         {
-          id: 'fut-hacer', type: 'trou', verbe: 'hacer', phrase: 'Después del collège, (yo) ___ un ciclo de formación profesional.', es: 'haré',
+          id: 'fut-hacer', type: 'trou', verbe: 'hacer', consigne: 'Complète avec hacer au futur :', phrase: 'Después del collège, (yo) ___ un ciclo de formación profesional.', es: 'haré',
           explication: 'Hacer → har- : haré.', pieges: [{ si: 'haceré', message: 'Hacer est irrégulier au futur : har-. Haré.' }],
         },
         {
-          id: 'fut-tener', type: 'trou', verbe: 'tener', phrase: 'Con este trabajo, (tú) ___ tu propio dinero.', es: 'tendrás',
+          id: 'fut-tener', type: 'trou', verbe: 'tener', consigne: 'Complète avec tener au futur :', phrase: 'Con este trabajo, (tú) ___ tu propio dinero.', es: 'tendrás',
           explication: 'Tener → tendr- : tendrás.', pieges: [{ si: 'tenerás', message: 'Tener est irrégulier au futur : tendr-. Tendrás.' }],
         },
         {
-          id: 'fut-poder', type: 'trou', verbe: 'poder', phrase: 'Con un buen diploma, (vosotros) ___ trabajar en el extranjero.', es: 'podréis',
+          id: 'fut-poder', type: 'trou', verbe: 'poder', consigne: 'Complète avec poder au futur :', phrase: 'Con un buen diploma, (vosotros) ___ trabajar en el extranjero.', es: 'podréis',
           explication: 'Poder → podr- : podréis.', pieges: [{ si: 'poderéis', message: 'Poder est irrégulier au futur : podr-. Podréis.' }],
         },
         {
-          id: 'fut-salir', type: 'trou', verbe: 'salir', phrase: 'Mañana (nosotros) ___ de casa a las ocho.', es: 'saldremos',
+          id: 'fut-salir', type: 'trou', verbe: 'salir', consigne: 'Complète avec salir au futur :', phrase: 'Mañana (nosotros) ___ de casa a las ocho.', es: 'saldremos',
           explication: 'Salir → saldr- : saldremos.', pieges: [{ si: 'saliremos', message: 'Salir est irrégulier au futur : saldr-. Saldremos.' }],
         },
         {
-          id: 'fut-decir', type: 'trou', verbe: 'decir', phrase: 'Esta noche, Hugo les ___ la verdad a sus padres.', es: 'dirá',
+          id: 'fut-decir', type: 'trou', verbe: 'decir', consigne: 'Complète avec decir au futur :', phrase: 'Esta noche, Hugo les ___ la verdad a sus padres.', es: 'dirá',
           explication: 'Decir → dir- : dirá.', pieges: [{ si: 'decirá', message: 'Decir est irrégulier au futur : dir-. Dirá.' }],
         },
         {
-          id: 'fut-venir', type: 'trou', verbe: 'venir', phrase: 'Mis primos ___ a vernos en verano.', es: 'vendrán',
+          id: 'fut-venir', type: 'trou', verbe: 'venir', consigne: 'Complète avec venir au futur :', phrase: 'El verano que viene, mis primos ___ a vernos.', es: 'vendrán',
           explication: 'Venir → vendr- : vendrán.', pieges: [{ si: 'venirán', message: 'Venir est irrégulier au futur : vendr-. Vendrán.' }],
         },
         {
-          id: 'fut-saber', type: 'trou', verbe: 'saber', phrase: 'Pronto (tú) ___ lo que quieres hacer.', es: 'sabrás',
+          id: 'fut-saber', type: 'trou', verbe: 'saber', consigne: 'Complète avec saber au futur :', phrase: 'Pronto (tú) ___ lo que quieres hacer.', es: 'sabrás',
           explication: 'Saber → sabr- : sabrás.', pieges: [{ si: 'saberás', message: 'Saber est irrégulier au futur : sabr-. Sabrás.' }],
         },
       ],
@@ -550,7 +565,7 @@ export default {
           titre: 'Cuando + subjonctif (p. 68)',
           lignes: [
             'Pour parler de l\'**avenir** : **cuando** + **subjonctif présent** ; le verbe principal est au **futur**.',
-            '*Cuando sea mayor, seré cocinero.* : Quand je serai grand, je serai cuisinier.',
+            '*Cuando sea mayor, seré fotógrafo.* : Quand je serai grand, je serai photographe.',
           ],
         },
         {
@@ -563,7 +578,8 @@ export default {
           lignes: [
             '**-ar** → e : *termine, termines, termine…* · **-er, -ir** → a : *coma, comas… · viva, vivas…*',
             'Le radical vient du « yo » du présent : *tener* (tengo) → **tenga** · *hacer* (hago) → **haga** · *salir* (salgo) → **salga**.',
-            'Irréguliers : **ser** → sea · **ir** → vaya · **llegar** → llegue (le **u** garde le son [g]).',
+            'Irréguliers : **ser** → sea · **ir** → vaya.',
+            'Orthographe : **llegar** → llegue ; devant **e**, le **g** devient **gu** pour garder le son [g].',
           ],
         },
       ],
@@ -642,6 +658,7 @@ export default {
             '**Demander poliment** : *¿Podrías ayudarme?*',
             '**Nuancer** : *Yo diría que es una buena idea.*',
             '**Si fuera** + conditionnel, pour une situation imaginaire : *Si fuera fotógrafo, viajaría mucho.*',
+            '**Réagir à un conseil** : *Me parece una buena idea porque… · No me parece una buena idea porque…*',
           ],
         },
         {
@@ -654,40 +671,40 @@ export default {
       ],
       items: [
         {
-          id: 'cond-gustar', type: 'trou', verbe: 'gustar', phrase: 'De mayor, me ___ ser periodista.', es: 'gustaría',
+          id: 'cond-gustar', type: 'trou', verbe: 'gustar', consigne: 'Complète avec gustar au conditionnel :', phrase: 'De mayor, me ___ ser periodista.', es: 'gustaría',
           explication: 'Un souhait : me gustaría.', pieges: [{ si: 'gustará', message: 'Gustará, c\'est le futur. Pour un souhait : me gustaría.' }],
         },
         {
-          id: 'cond-estudiar', type: 'trou', verbe: 'estudiar', phrase: 'Yo, en tu lugar, ___ un poco más.', es: 'estudiaría',
+          id: 'cond-estudiar', type: 'trou', verbe: 'estudiar', consigne: 'Complète avec estudiar au conditionnel :', phrase: 'Yo, en tu lugar, ___ un poco más.', es: 'estudiaría',
           explication: 'Un conseil : le conditionnel.', pieges: [{ si: 'estudiaré', message: 'C\'est le futur. Pour conseiller : le conditionnel, estudiaría.' }],
         },
         {
-          id: 'cond-hacer', type: 'trou', verbe: 'hacer', phrase: 'Yo, en tu lugar, ___ un ciclo de formación profesional.', es: 'haría',
+          id: 'cond-hacer', type: 'trou', verbe: 'hacer', consigne: 'Complète avec hacer au conditionnel :', phrase: 'Yo, en tu lugar, ___ un ciclo de formación profesional.', es: 'haría',
           explication: 'Hacer → har- : haría.', pieges: [{ si: 'hacería', message: 'Hacer est irrégulier : har-. Haría.' }],
         },
         {
-          id: 'cond-poder', type: 'trou', verbe: 'poder', phrase: '¿___ (tú) ayudarme con los deberes, por favor?', es: 'podrías',
+          id: 'cond-poder', type: 'trou', verbe: 'poder', consigne: 'Complète avec poder au conditionnel :', phrase: '¿___ (tú) ayudarme con los deberes, por favor?', es: 'podrías',
           explication: 'Demander poliment : ¿podrías…?', pieges: [{ si: 'poderías', message: 'Poder est irrégulier : podr-. Podrías.' }],
         },
         {
-          id: 'cond-decir', type: 'trou', verbe: 'decir', phrase: 'Yo ___ que es una buena idea.', es: 'diría',
+          id: 'cond-decir', type: 'trou', verbe: 'decir', consigne: 'Complète avec decir au conditionnel :', phrase: 'Yo ___ que es una buena idea.', es: 'diría',
           explication: 'Decir → dir- : diría.', pieges: [{ si: 'deciría', message: 'Decir est irrégulier : dir-. Diría.' }],
         },
         {
-          id: 'cond-tener', type: 'trou', verbe: 'tener', phrase: 'Con más tiempo, (nosotros) ___ mejores notas.', es: 'tendríamos',
+          id: 'cond-tener', type: 'trou', verbe: 'tener', consigne: 'Complète avec tener au conditionnel :', phrase: 'Con más tiempo, (nosotros) ___ mejores notas.', es: 'tendríamos',
           explication: 'Tener → tendr- : tendríamos.', pieges: [{ si: 'teneríamos', message: 'Tener est irrégulier : tendr-. Tendríamos.' }],
         },
         {
-          id: 'cond-querer', type: 'trou', verbe: 'querer', phrase: '(Yo) ___ ir a tu fiesta, pero tengo un examen.', es: 'querría',
+          id: 'cond-querer', type: 'trou', verbe: 'querer', consigne: 'Complète avec querer au conditionnel :', phrase: '(Yo) ___ ir a tu fiesta, pero tengo un examen.', es: 'querría',
           explication: 'Querer → querr- : querría, avec deux r.',
           pieges: [{ si: 'quería', resultat: 'presque', message: 'Quería (l\'imparfait) se dit aussi, mais on demande le conditionnel : querría, avec deux r.' }],
         },
         {
-          id: 'cond-salir', type: 'trou', verbe: 'salir', phrase: 'Con este frío, yo no ___ de casa.', es: 'saldría',
+          id: 'cond-salir', type: 'trou', verbe: 'salir', consigne: 'Complète avec salir au conditionnel :', phrase: 'Con este frío, yo no ___ de casa.', es: 'saldría',
           explication: 'Salir → saldr- : saldría.', pieges: [{ si: 'saliría', message: 'Salir est irrégulier : saldr-. Saldría.' }],
         },
         {
-          id: 'cond-si', type: 'trou', verbe: 'trabajar', phrase: 'Si fuera fotógrafo, ___ para una revista.', es: 'trabajaría',
+          id: 'cond-si', type: 'trou', verbe: 'trabajar', consigne: 'Complète avec trabajar au conditionnel :', phrase: 'Si fuera fotógrafo, ___ para una revista.', es: 'trabajaría',
           explication: 'Si fuera…, puis le conditionnel.', pieges: [{ si: 'trabajaré', message: 'Après si fuera : le conditionnel, trabajaría.' }],
         },
         {
@@ -706,6 +723,11 @@ export default {
         {
           id: 'cond-ordre', type: 'ordre', consigne: ORDRE, fr: 'Après le collège, tu pourrais être cuisinier.',
           mots: ['después', 'del', 'collège', 'podrías', 'ser', 'cocinero'], es: 'Después del collège, podrías ser cocinero.',
+          accepte: ['Podrías ser cocinero después del collège.'],
+        },
+        {
+          id: 'cond-reaccion', type: 'ordre', consigne: ORDRE, fr: 'Ça me paraît une bonne idée, parce que j\'aime cuisiner.',
+          mots: ['me', 'parece', 'una', 'buena', 'idea', 'porque', 'me', 'gusta', 'cocinar'], es: 'Me parece una buena idea porque me gusta cocinar.',
         },
       ],
     },
@@ -737,7 +759,7 @@ export default {
           modele: 'Yo ya lo sé: me gustaría ser periodista, porque me gusta escribir, leer y hablar de la actualidad. Cuando termine el collège, iré al lycée y después estudiaré en la universidad. Las lenguas me van bien, y cuando sea mayor, viajaré por todo el mundo para escribir artículos. Es una carrera larga, pero quiero llegar a ser un buen periodista.',
           criteres: [
             { id: 'yatodavia', texte: 'Où il en est, avec ya ou todavía no : Yo ya lo sé, Todavía no lo sé…' },
-            { id: 'cuando', texte: 'Cuando + subjonctif, puis un futur dans la principale : Cuando termine el collège, iré…' },
+            { id: 'cuando', texte: 'Cuando + subjonctif, suivi d\'un futur (iré, haré…) ou d\'un conditionnel (me gustaría…) : Cuando termine el collège, iré…' },
             { id: 'condicional', texte: 'Le métier souhaité au conditionnel (me gustaría ser…), avec une raison (porque…)' },
             { id: 'devenir', texte: 'Llegar a ser ou convertirse en' },
           ],

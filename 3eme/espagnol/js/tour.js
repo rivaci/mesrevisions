@@ -94,7 +94,7 @@ export function tirerInterro(unite, alea = Math.random) {
     for (const item of tires) {
       if (!aLEnvers && (item.type === 'mot' || item.type === 'adjectif')) {
         aLEnvers = true;
-        const autres = melanger(e.items.filter((i) => i.fr && i.id !== item.id), alea).slice(0, 2);
+        const autres = melanger(e.items.filter((i) => (i.type === 'mot' || i.type === 'adjectif') && i.id !== item.id), alea).slice(0, 2);
         questions.push({ id: item.id, mode: 'reconnaitre', options: melanger([item.fr, ...autres.map((a) => a.fr)], alea) });
       } else {
         questions.push({ id: item.id });

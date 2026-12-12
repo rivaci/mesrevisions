@@ -103,7 +103,7 @@ for (const u of UNIDADES) {
       }
 
       // 7. Une question de vocabulaire doit pouvoir servir de QCM à l'envers.
-      if ((i.type === 'mot' || i.type === 'adjectif') && e.items.filter((x) => x.fr && x.id !== i.id).length < 2) {
+      if ((i.type === 'mot' || i.type === 'adjectif') && e.items.filter((x) => (x.type === 'mot' || x.type === 'adjectif') && x.id !== i.id).length < 2) {
         signaler(ou, 'pas assez de voisins pour un QCM à l\'envers');
       }
     }
