@@ -68,12 +68,18 @@ politique » (p. 426-427) et « Je retiens l'essentiel », avec sa carte mentale
 | Séance | Étapes | Durée |
 |---|---|---|
 | 1 · *Participer à la vie politique* | Le vocabulaire des élections · Les élections en France (le tableau des mandats, quatre façons de s'engager, l'abstention) · Rédiger : *pourquoi voter est un engagement* | ~15 min |
-| 2 · *Les formes d'engagement* | Le vocabulaire (association, syndicat, grève, pétition, RIP…) · Les acteurs, les motivations, l'individuel et le collectif · Rédiger : *les formes d'engagement* | ~14 min |
+| 2 · *Les formes d'engagement* | Le vocabulaire (association, syndicat, grève, pétition, RIP…) · Les acteurs, les motivations, l'individuel et le collectif · Rédiger : *les formes d'engagement* · Débattre : *individuel ou collectif, lequel est le plus efficace ?* | ~19 min |
 | Contrôle blanc | 15 questions, sans indice | ~8 min |
 
 Les quatre portraits du manuel sont de vraies personnes citées par la presse :
 l'appli ne donne pas leurs noms, seulement leur forme d'engagement (électrice,
 assesseure, militant, candidat), qui est ce que demande l'exercice du manuel.
+
+Le débat de la classe (« Engagement collectif ou individuel : lequel est le
+plus efficace pour améliorer la société ? », manuel p. 434-435), noté sur la
+feuille d'Evan le 12 décembre 2026, devient une argumentation corrigée par
+Merlin. Les pages du débat n'ont pas été transmises : les arguments sont ceux
+du cours, et toute réponse argumentée est recevable.
 
 ## Ce qui sert à ces trois disciplines
 

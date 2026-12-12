@@ -43,7 +43,9 @@ export default {
     + 'environnement, éducation, santé ; participer à la démocratie, promouvoir les valeurs républicaines, défendre une cause. '
     + 'L\'engagement individuel (le bénévolat) favorise une prise de conscience ; l\'action collective (grèves, pétitions, RIP) '
     + 'donne plus de force et de visibilité. Ensemble, elles permettent à chacun de trouver sa place et de construire une '
-    + 'nation plus juste et solidaire.',
+    + 'nation plus juste et solidaire. Débat de la classe (manuel p. 434-435) : engagement collectif ou individuel, lequel est '
+    + 'le plus efficace pour améliorer la société ? Toute réponse argumentée est recevable (l\'un, l\'autre, ou les deux qui '
+    + 'se complètent), si elle s\'appuie sur le cours.',
 
   seances: [
     { numero: 1, partie: 'Explorons', titre: 'Participer à la vie politique : les élections' },
@@ -495,6 +497,43 @@ export default {
             { id: 'acteurs', texte: 'Au moins deux lieux d\'engagement, avec un exemple : association, syndicat, politique, armée ou État, éco-délégué, service civique, élections' },
             { id: 'motivations', texte: 'Au moins une motivation : entraide, défense des droits, environnement, participer à la démocratie, valeurs républicaines' },
             { id: 'modes', texte: 'La différence entre l\'engagement individuel (bénévolat) et l\'action collective (grève, pétition), qui donne plus de force' },
+          ],
+        },
+      ],
+    },
+
+    // Le débat de la classe (manuel p. 434-435), noté sur la feuille d'Evan :
+    // les pages du débat n'ont pas été transmises ; les arguments viennent du
+    // cours (C. Engagement individuel, engagement collectif).
+    {
+      id: 'e2-debat',
+      seance: 2,
+      titre: 'Débattre : individuel ou collectif ?',
+      sousTitre: 'Le débat de la classe',
+      duree: 5,
+      fiche: [
+        {
+          type: 'regle',
+          titre: 'Les arguments du cours',
+          lignes: [
+            '**L\'engagement individuel** (le bénévolat, être éco-délégué…) est à la portée de chacun et **favorise une prise de conscience**.',
+            '**L\'action collective** (les grèves, les pétitions, le RIP ; les associations, les syndicats) donne **plus de force et de visibilité**.',
+            '**Ensemble**, ces formes d\'action permettent à chacun de **trouver sa place** et de construire **une nation plus juste et solidaire**.',
+            'Pour débattre : donne **ton avis**, appuie-le sur **deux arguments avec un exemple chacun**, puis **conclus** (on peut conclure qu\'ils se complètent).',
+          ],
+        },
+      ],
+      items: [
+        {
+          id: 'emc-w-debat', type: 'decrire', sujet: 'Engagement collectif ou individuel : lequel est le plus efficace pour améliorer la société ?', emoji: '🗣️',
+          indices: ['bénévolat', 'prise de conscience', 'éco-délégué', 'grève', 'pétition', 'RIP', 'force et visibilité', 'association', 'se complètent', 'nation plus juste et solidaire'],
+          consigne: 'Rédige ton argumentation : ce que permet l\'engagement individuel, ce que permet l\'action collective (avec un exemple chacun), puis ton avis justifié.',
+          titreModele: 'Une réponse d\'exemple',
+          modele: 'L\'engagement individuel est utile : en étant bénévole dans une association ou éco-délégué dans son collège, chacun peut agir à son niveau, et cet engagement favorise une prise de conscience autour de soi. Mais l\'action collective est souvent plus efficace pour faire changer les choses : une grève, une pétition signée par des milliers de personnes ou un RIP donnent beaucoup plus de force et de visibilité à une cause. À mon avis, les deux se complètent : l\'engagement individuel fait naître la prise de conscience, et l\'action collective lui donne la force de transformer la société, pour construire une nation plus juste et solidaire.',
+          criteres: [
+            { id: 'individuel', texte: 'L\'engagement individuel, avec un exemple (bénévolat, éco-délégué…) : il favorise une prise de conscience' },
+            { id: 'collectif', texte: 'L\'action collective, avec un exemple (grève, pétition, RIP, association, syndicat) : elle donne plus de force et de visibilité' },
+            { id: 'avis', texte: 'Un avis justifié, qui répond à la question (l\'un, l\'autre, ou les deux qui se complètent)' },
           ],
         },
       ],
