@@ -27,6 +27,7 @@ const MATIERES = {
   svt: 'SVT',
   'physique-chimie': 'Physique-chimie',
   technologie: 'Technologie',
+  musique: 'Éducation musicale',
 };
 
 // Quand le nom générique ne dit pas tout.

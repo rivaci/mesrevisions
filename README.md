@@ -24,6 +24,7 @@ son `js/app.js`). Ses tests : `node commun/tester-fil.mjs`.
 | SVT | [`3eme/svt/`](3eme/svt/) | Chaque chapitre repris au fil des cours : les définitions, les expériences, les tableaux, des réponses rédigées corrigées par Merlin, un contrôle blanc |
 | Physique-chimie | [`3eme/physique-chimie/`](3eme/physique-chimie/) | Chaque chapitre repris au fil des cours : les définitions, les calculs jugés à la virgule près, les TP, des réponses rédigées corrigées |
 | Technologie | [`3eme/technologie/`](3eme/technologie/) | Les fiches du cours à réviser avant le contrôle, et des réponses rédigées corrigées |
+| Éducation musicale | [`3eme/musique/`](3eme/musique/) | Les cours de musique et d'histoire des arts à bachoter avant l'interro, en QCM, vocabulaire et réponses rédigées corrigées par Merlin |
 
 ## 5<sup>e</sup>
 
