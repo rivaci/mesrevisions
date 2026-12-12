@@ -59,8 +59,8 @@ verifier('ostinato pour répétition : presque, expliqué', jugé('ostinato', 'd
     === JSON.stringify(['America – Before the War', 'Europe – During the War', 'After the War'])
     && item('dt-o-mouvements').elements.every((m) => oeuvre.includes(m)));
   const contexte = ficheTexte('d1-contexte');
-  verifier('le contexte : 1939 à 1942, New York et Los Angeles, six millions, Rachella, Paul et Rachel',
-    ['1939 à 1942', 'New York et Los Angeles', 'six millions', 'Rachella, Paul et Rachel'].every((x) => contexte.includes(x))
+  verifier('le contexte : 1939-1942, New York et Los Angeles, six millions, Rachella, Paul et Rachel',
+    ['1939-1942', 'New York et Los Angeles', 'six millions', 'Rachella, Paul, Rachel'].every((x) => contexte.includes(x))
     && /six millions/i.test(item('dt-c-victimes').attendu) && /Rachella, Paul et Rachel/.test(item('dt-c-voix').attendu));
   const materiel = ficheTexte('d2-materiel');
   verifier('le matériel : deux violons, un alto, un violoncelle ; trois autres quatuors ; seize parties',

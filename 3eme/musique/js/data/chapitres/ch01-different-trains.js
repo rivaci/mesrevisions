@@ -34,7 +34,7 @@ export default {
     + 'Different Trains : musique contemporaine, musique mixte, composée en 1988, créée à Londres le 2 novembre 1988 par le Kronos '
     + 'Quartet ; trois mouvements enchaînés (America – Before the War, Europe – During the War, environ 7 min 30, After the War). '
     + 'Contexte : de 1939 à 1942, enfant, Reich voyage en train entre New York et Los Angeles entre ses parents séparés ; juif, il '
-    + 'aurait pu être déporté s\'il avait vécu en Europe nazie. La Shoah (1939-1945) : persécution et assassinat systématique des '
+    + 'aurait pu être déporté s\'il avait vécu en Europe nazie. La Shoah, pendant la Seconde Guerre mondiale (1939-1945) : persécution et assassinat systématique des '
     + 'Juifs d\'Europe par le régime nazi et ses collaborateurs, environ six millions de victimes ; des trains déportent vers les '
     + 'camps et les centres de mise à mort. Le titre oppose les trains de son enfance aux convois de déportation. Témoignages réels '
     + 'de survivants : Rachella, Paul et Rachel (dimension documentaire). Matériel : sur scène un quatuor à cordes (deux violons, '
@@ -46,7 +46,7 @@ export default {
     + 'modèle musical sans être chantée ; superposition des motifs, synchronisation avec la bande ; notes aiguës et tendues, '
     + 'sifflements et sirènes contre la pulsation régulière. Déroulement : début, témoignages sur la guerre et l\'exclusion, cordes '
     + 'qui rappellent un train ; suite, la déportation, tempo variable, tension ; fin, flammes et fumée, le motif du train '
-    + 's\'interrompt, suspension. Œuvre de mémoire : la parole des survivants au centre, la répétition renforce leur présence dans '
+    + 's\'interrompt, suspension. Œuvre de mémoire : la parole des survivants au centre, la répétition peut renforcer leur présence dans '
     + 'notre mémoire, le contraste des trains américains et européens fait réfléchir à la persécution et à la responsabilité de '
     + 'transmettre (devoir de mémoire).',
 
@@ -89,7 +89,8 @@ export default {
       items: [
         {
           id: 'dt-t-minimaliste', type: 'terme', definition: 'Le courant de Steve Reich : des motifs courts, répétés, qui évoluent peu à peu', attendu: 'musique minimaliste',
-          accepte: ['minimaliste', 'musique minimaliste et répétitive', 'minimaliste et répétitive', 'musique répétitive', 'répétitive'],
+          accepte: ['minimaliste', 'musique minimaliste et répétitive', 'minimaliste et répétitive', 'musique répétitive', 'répétitive',
+            'minimalisme', 'le minimalisme', 'courant minimaliste', 'le courant minimaliste', 'musique répétitive et minimaliste', 'répétitive et minimaliste'],
         },
         {
           id: 'dt-c-reich', type: 'choix', consigne: BLOC, phrase: 'Qui est Steve Reich ?',
@@ -147,16 +148,16 @@ export default {
           type: 'regle',
           titre: 'Les trains de son enfance',
           lignes: [
-            'De **1939 à 1942**, enfant, Steve Reich voyage en train entre **New York et Los Angeles**, pour rejoindre ses **parents séparés**.',
-            'Bien plus tard, il comprend que, **juif**, il aurait pu être **déporté** s\'il avait vécu en Europe sous les nazis.',
+            '**1939-1942** : Reich enfant, en train entre **New York** et **Los Angeles**, d\'un **parent** à l\'autre (ils sont **séparés**).',
+            'Plus tard, il le comprend : **juif**, en Europe nazie, il aurait pu être **déporté**.',
           ],
         },
         {
           type: 'regle',
           titre: 'Les trains de la Shoah',
           lignes: [
-            'Pendant la Seconde Guerre mondiale (1939-1945), le régime nazi et ses collaborateurs persécutent et assassinent systématiquement les Juifs d\'Europe : c\'est la **Shoah**. Environ **six millions** de Juifs sont assassinés.',
-            'Des **trains** déportent les victimes vers les **camps** et les **centres de mise à mort**.',
+            'La **Shoah** : les **Juifs d\'Europe** persécutés et assassinés par les nazis et leurs collaborateurs, pendant la Seconde Guerre mondiale (1939-1945). Environ **six millions** de victimes.',
+            'Les **trains** de déportation : vers les **camps** et les **centres de mise à mort**.',
           ],
         },
         {
@@ -164,14 +165,14 @@ export default {
           titre: 'Le titre et les voix',
           lignes: [
             '*Different Trains*, « **trains différents** » : les voyages de son enfance **contre** les convois de déportation.',
-            'Reich recueille les **témoignages** de survivants : **Rachella, Paul et Rachel**. Leurs **voix réelles** donnent à l\'œuvre une dimension **documentaire**.',
+            'Des **témoignages** de survivants : **Rachella, Paul, Rachel**. Des **voix réelles** → une dimension **documentaire**.',
           ],
         },
       ],
       items: [
         {
           id: 'dt-t-shoah', type: 'terme', definition: 'La persécution et l\'assassinat systématique des Juifs d\'Europe par le régime nazi et ses collaborateurs', attendu: 'Shoah',
-          accepte: ['la Shoah', 'génocide des Juifs', 'le génocide des Juifs'],
+          accepte: ['la Shoah', 'génocide des Juifs', 'le génocide des Juifs', 'génocide des Juifs d\'Europe', 'le génocide des Juifs d\'Europe', 'Holocauste', 'l\'Holocauste'],
         },
         {
           id: 'dt-t-temoignage', type: 'terme', definition: 'Le récit d\'une personne qui a vécu un événement et qui le raconte', attendu: 'témoignage',
@@ -205,7 +206,7 @@ export default {
         },
         {
           id: 'dt-c-documentaire', type: 'choix', consigne: BLOC, phrase: 'Les voix réelles des survivants donnent à l\'œuvre une dimension…',
-          options: ['documentaire', 'imaginaire', 'dansante'], attendu: 'documentaire',
+          options: ['documentaire', 'imaginaire', 'décorative'], attendu: 'documentaire',
           explication: 'Ce sont de vrais témoignages : l\'œuvre documente ce qu\'ils ont vécu.',
         },
       ],
@@ -243,7 +244,7 @@ export default {
           pieges: [{ si: ['musique électronique', 'électronique'], resultat: 'presque', message: 'Pas seulement électronique : elle mêle des instruments en direct et des sons enregistrés. C\'est une musique mixte.' }],
         },
         {
-          id: 'dt-t-echantillonnage', type: 'terme', definition: 'Sélectionner, découper et assembler des sons enregistrés', attendu: 'échantillonnage',
+          id: 'dt-t-echantillonnage', type: 'terme', definition: 'Le fait de sélectionner, découper et assembler des sons enregistrés', attendu: 'échantillonnage',
           accepte: ['l\'échantillonnage', 'sampling', 'le sampling'],
         },
         {
@@ -289,7 +290,7 @@ export default {
         {
           type: 'regle',
           titre: 'Les contrastes',
-          lignes: ['Des **notes aiguës et tendues**, des **sifflements** et des **sirènes** contrastent avec la **pulsation régulière** : l\'alarme, la tension.'],
+          lignes: ['Contre la **pulsation régulière** : notes **aiguës et tendues**, **sifflements**, **sirènes** → l\'alarme, la tension.'],
         },
         {
           type: 'piege',
@@ -300,15 +301,18 @@ export default {
         {
           id: 'dt-t-ostinato', type: 'terme', definition: 'Une cellule courte, répétée sans cesse pendant tout un passage', attendu: 'ostinato',
           accepte: ['un ostinato', 'ostinato rythmique', 'ostinatos', 'ostinati'],
-          pieges: [{ si: ['mélodie de la parole', 'speech melody'], message: 'La mélodie de la parole imite une voix. La cellule répétée sans cesse : un ostinato.' }],
+          pieges: [
+            { si: ['mélodie de la parole', 'speech melody'], message: 'La mélodie de la parole imite une voix. La cellule répétée sans cesse : un ostinato.' },
+            { si: ['répétition', 'la répétition'], resultat: 'presque', message: 'C\'est bien une répétition, mais le mot précis pour une cellule répétée sans cesse : un ostinato.' },
+          ],
         },
         {
           id: 'dt-t-parole', type: 'terme', definition: 'Les instruments rejouent les hauteurs, les durées et les inflexions d\'une voix parlée', attendu: 'mélodie de la parole',
-          accepte: ['la mélodie de la parole', 'speech melody'],
+          accepte: ['la mélodie de la parole', 'speech melody', 'mélodies de la parole', 'speech melodies'],
           pieges: [{ si: ['ostinato', 'un ostinato'], message: 'L\'ostinato répète une cellule (le train). Imiter l\'intonation d\'une voix : la mélodie de la parole.' }],
         },
-        { id: 'dt-t-superposition', type: 'terme', definition: 'Plusieurs motifs joués en même temps, qui passent d\'une partie à l\'autre', attendu: 'superposition', accepte: ['la superposition'] },
-        { id: 'dt-t-pulsation', type: 'terme', definition: 'Le battement régulier sur lequel repose la musique', attendu: 'pulsation', accepte: ['la pulsation'] },
+        { id: 'dt-t-superposition', type: 'terme', definition: 'Plusieurs motifs joués en même temps, qui passent d\'une partie à l\'autre', attendu: 'superposition', accepte: ['la superposition', 'superposition des motifs', 'la superposition des motifs'] },
+        { id: 'dt-t-pulsation', type: 'terme', definition: 'Le battement régulier sur lequel repose la musique', attendu: 'pulsation', accepte: ['la pulsation', 'pulsation régulière', 'la pulsation régulière'] },
         {
           id: 'dt-c-train', type: 'choix', consigne: BLOC, phrase: 'Qu\'évoque l\'ostinato des cordes ?',
           options: ['Le roulement des roues d\'un train sur les rails', 'Une berceuse', 'Le chant des oiseaux'], attendu: 'Le roulement des roues d\'un train sur les rails',
@@ -347,14 +351,14 @@ export default {
         {
           type: 'regle',
           titre: 'Pour bien répondre',
-          lignes: ['Nomme le **procédé**, dis **ce qu\'on entend**, puis **ce qu\'il évoque** — pour le train, puis pour la voix.'],
+          lignes: ['Nomme le **procédé**, dis **ce qu\'on entend**, puis **ce qu\'il évoque** — pour le train, puis pour la voix ; termine par **ce que joue la bande**.'],
         },
       ],
       items: [
         {
           id: 'dt-w-procedes', type: 'decrire', sujet: 'Comment les musiciens font-ils entendre le train et les voix des témoins ? Explique les procédés.', emoji: '🎻',
           indices: ['quatuor à cordes', 'ostinato', 'cellules répétées', 'roues sur les rails', 'mélodie de la parole', 'alto et violoncelle', 'bande enregistrée', 'sirènes'],
-          consigne: 'Rédige quelques lignes : les procédés, ce qu\'on entend, ce qu\'ils évoquent.',
+          consigne: 'Rédige quelques lignes : les procédés, ce qu\'on entend, ce qu\'ils évoquent, puis ce que joue la bande.',
           titreModele: 'Une réponse d\'exemple',
           modele: 'Le quatuor à cordes joue un ostinato rythmique : des cellules brèves répétées à l\'archet, avec des attaques régulières, qui évoquent le roulement des roues du train sur les rails. Pour les voix, Reich utilise la mélodie de la parole : l\'alto et le violoncelle rejouent les hauteurs et les inflexions des témoins enregistrés, sans que la voix soit chantée. Le tout est synchronisé avec une bande où l\'on entend les voix, des bruits de trains et des sirènes : c\'est une musique mixte.',
           criteres: [
@@ -412,7 +416,7 @@ export default {
         },
         {
           id: 'dt-c-debut', type: 'choix', consigne: BLOC, phrase: 'De quoi parlent les témoignages au début de l\'extrait ?',
-          options: ['De la guerre et de l\'exclusion', 'De la fin de la guerre', 'De leurs vacances en train'], attendu: 'De la guerre et de l\'exclusion',
+          options: ['De la guerre et de l\'exclusion', 'De la fin de la guerre', 'Des voyages de Steve Reich enfant, en Amérique'], attendu: 'De la guerre et de l\'exclusion',
           explication: 'Le début évoque la guerre et l\'exclusion ; la déportation vient ensuite.',
         },
       ],
@@ -430,8 +434,8 @@ export default {
           titre: 'Pourquoi c\'est une œuvre de mémoire',
           lignes: [
             'Reich ne fait pas qu\'**imiter un train** : il met la **parole des survivants** au **centre** de l\'œuvre.',
-            'La **répétition** renforce la présence de leurs voix dans **notre mémoire**.',
-            'Le **contraste** entre ses voyages américains et les déportations européennes fait réfléchir à la **persécution** et à la **responsabilité de transmettre** cette histoire : le **devoir de mémoire**.',
+            'La **répétition** peut renforcer la présence de leurs voix dans **notre mémoire**.',
+            '**Contraste** : voyages en Amérique / déportations en Europe → réfléchir à la **persécution** ; **transmettre** cette histoire : le **devoir de mémoire**.',
           ],
         },
         {
@@ -446,14 +450,14 @@ export default {
           accepte: ['le devoir de mémoire'],
         },
         {
-          id: 'dt-t-repetition', type: 'terme', definition: 'Le procédé qui reprend sans cesse un motif ou une voix, et renforce leur présence dans la mémoire', attendu: 'répétition',
-          accepte: ['la répétition'],
+          id: 'dt-t-repetition', type: 'terme', definition: 'Le procédé qui reprend sans cesse un motif ou une voix, et peut renforcer leur présence dans la mémoire', attendu: 'répétition',
+          accepte: ['la répétition', 'répétitions', 'les répétitions'],
           pieges: [{ si: ['ostinato', 'un ostinato'], resultat: 'presque', message: 'Un ostinato est une répétition, mais le mot à retenir ici est plus large : la répétition.' }],
         },
         {
-          id: 'dt-c-imiter', type: 'choix', consigne: BLOC, phrase: 'Reich cherche-t-il seulement à imiter un train ?',
-          options: ['Non : il met la parole des survivants au centre de l\'œuvre', 'Oui : c\'est une musique descriptive de train', 'Oui : pour faire danser le public'],
-          attendu: 'Non : il met la parole des survivants au centre de l\'œuvre', explication: 'Le train est là, mais ce sont les voix des survivants qui comptent.',
+          id: 'dt-c-imiter', type: 'choix', consigne: BLOC, phrase: 'Au-delà d\'imiter un train, que fait Reich ?',
+          options: ['Il met la parole des survivants au centre de l\'œuvre', 'Il étudie le bruit des machines', 'Il raconte l\'histoire des chemins de fer'],
+          attendu: 'Il met la parole des survivants au centre de l\'œuvre', explication: 'Le train est là, mais ce sont les voix des survivants qui comptent.',
         },
         {
           id: 'dt-c-repetition', type: 'choix', consigne: BLOC, phrase: 'À quoi sert la répétition des fragments de voix ?',
@@ -462,7 +466,7 @@ export default {
         },
         {
           id: 'dt-c-reflexion', type: 'choix', consigne: BLOC, phrase: 'À quoi le contraste entre les trains américains et européens fait-il réfléchir ?',
-          options: ['À la persécution, et à la responsabilité de transmettre cette histoire', 'Aux progrès des chemins de fer', 'Aux différences de confort entre les trains'],
+          options: ['À la persécution, et à la responsabilité de transmettre cette histoire', 'Aux progrès des chemins de fer', 'À la vitesse des trains de l\'époque'],
           attendu: 'À la persécution, et à la responsabilité de transmettre cette histoire', explication: 'Les mêmes années, des enfants voyagent en Amérique, d\'autres sont déportés en Europe.',
         },
         {
@@ -493,9 +497,9 @@ export default {
           indices: ['Rachella, Paul et Rachel', 'voix réelles', 'échantillonnage', 'ostinato du train', 'mélodie de la parole', 'sirènes', 'deux sortes de trains', 'répétition', 'devoir de mémoire'],
           consigne: 'Rédige un paragraphe : les témoignages, la musique, la mémoire.',
           titreModele: 'Une réponse d\'exemple',
-          modele: 'Dans Different Trains, Steve Reich fait entendre les voix réelles de survivants de la Shoah, Rachella, Paul et Rachel, enregistrées puis découpées par échantillonnage : leurs témoignages donnent à l\'œuvre une dimension documentaire. La musique les accompagne : l\'ostinato des cordes évoque les trains de la déportation, la mélodie de la parole fait rejouer leurs phrases par l\'alto et le violoncelle, et les sirènes créent la tension. Le titre oppose les trains de son enfance en Amérique à ceux qui déportaient les Juifs d\'Europe, et la répétition des voix les fixe dans notre mémoire : l\'œuvre participe au devoir de mémoire.',
+          modele: 'Dans Different Trains, Steve Reich fait entendre les voix réelles de survivants de la Shoah, Rachella, Paul et Rachel, enregistrées puis découpées par échantillonnage : leurs voix sont au centre de l\'œuvre, et leurs témoignages donnent à l\'œuvre une dimension documentaire. La musique les accompagne : l\'ostinato des cordes évoque les trains de la déportation, la mélodie de la parole fait rejouer leurs phrases par l\'alto et le violoncelle, et les sirènes créent la tension. Le titre oppose les trains de son enfance en Amérique à ceux qui déportaient les Juifs d\'Europe, et la répétition des voix les fixe dans notre mémoire : l\'œuvre participe au devoir de mémoire.',
           criteres: [
-            { id: 'temoignages', texte: 'Les témoignages : les voix réelles de survivants (Rachella, Paul, Rachel), enregistrées et échantillonnées, au centre de l\'œuvre' },
+            { id: 'temoignages', texte: 'Les témoignages : les voix réelles de survivants (par exemple Rachella, Paul et Rachel), enregistrées, au centre de l\'œuvre' },
             { id: 'musique', texte: 'La musique : au moins deux procédés expliqués (ostinato du train, mélodie de la parole, sirènes et tension)' },
             { id: 'memoire', texte: 'La mémoire : le contraste des deux sortes de trains, ou la répétition qui fixe les voix, et le devoir de mémoire' },
           ],
