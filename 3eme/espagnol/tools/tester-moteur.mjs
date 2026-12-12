@@ -194,6 +194,34 @@ verifier('effacer n\'est jamais suspect', !saisieSuspecte('Mi objeto favorito es
   verifier('rien écrit : rien envoyé', (await evaluerEcrit({ item: ecrit, texte: '  ', profil: '' }, { appeler })).vide);
 }
 
+// ── Unité 4 : le futur et le conditionnel, recalculés ─────────────────────
+{
+  const u4 = UNIDADES.find((x) => x.id === 'u04');
+  const de4 = (id) => itemParId(u4, id);
+  const juge4 = (saisie, id) => comparer(saisie, de4(id));
+  // Les radicaux de la page 68, communs au futur et au conditionnel.
+  const RADICAUX = { decir: 'dir', hacer: 'har', poder: 'podr', poner: 'pondr', querer: 'querr', saber: 'sabr', venir: 'vendr', haber: 'habr', tener: 'tendr', salir: 'saldr' };
+  const formes = (verbe, fins) => fins.map((f) => (RADICAUX[verbe] ?? verbe) + f);
+  const FUTUR = ['é', 'ás', 'á', 'emos', 'éis', 'án'];
+  const CONDITIONNEL = ['ía', 'ías', 'ía', 'íamos', 'íais', 'ían'];
+  const trous = (prefixe) => itemsDe(u4).filter((i) => i.type === 'trou' && i.id.startsWith(prefixe));
+  verifier('u04 : chaque futur attendu = le radical + une terminaison du futur', trous('fut-').every((i) => formes(i.verbe, FUTUR).includes(i.es)));
+  verifier('u04 : chaque conditionnel attendu = le radical + une terminaison du conditionnel',
+    trous('cond-').every((i) => formes(i.verbe, CONDITIONNEL).includes(i.es)));
+  verifier('u04 : les fiches du futur et du conditionnel donnent les dix radicaux',
+    Object.values(RADICAUX).every((r) => u4.etapes.find((e) => e.id === 'u04-futuro').fiche.some((b) => b.lignes?.some((l) => l.includes(`${r}-`)))));
+  verifier('u04 : « la peluquera » et « el, la periodista » sont justes', juge4('la peluquera', 'pro-peluquero').resultat === 'juste'
+    && juge4('el, la periodista', 'pro-periodista').resultat === 'juste');
+  verifier('u04 : « el aguacate » déclenche le message du fruit', /se mange/.test(juge4('el aguacate', 'pro-abogado').message ?? ''));
+  verifier('u04 : « ya no » pour « pas encore » : le message de ne… plus', /ne… plus/.test(juge4('ya no', 'ya-idea').message ?? ''));
+  verifier('u04 : « Todavía no », avec sa majuscule, est juste', juge4('Todavía no', 'ya-idea').resultat === 'juste');
+  verifier('u04 : « seré » après cuando : le message du subjonctif', /subjonctif/.test(juge4('seré', 'cua-sea').message ?? ''));
+  verifier('u04 : « quería » est presque, avec les deux r', juge4('quería', 'cond-querer').resultat === 'presque' && /deux r/.test(juge4('quería', 'cond-querer').message ?? ''));
+  verifier('u04 : l\'histoire de Hugo se remet dans l\'ordre', juge4(de4('hug-orden').mots.join(' '), 'hug-orden').resultat === 'juste');
+  verifier('u04 : la proposition avec cuando, dans les deux sens', juge4('Llamaré a mis padres cuando salga del instituto.', 'cua-salga').resultat === 'juste');
+  verifier('u04 : le profil Merlin parle de l\'unité', /Trabajar ayer, hoy y mañana/.test(u4.profilMerlin) && /cuando \+ subjonctif/.test(u4.profilMerlin));
+}
+
 // ── Bilan ───────────────────────────────────────────────────────────────────
 
 if (echecs.length) {

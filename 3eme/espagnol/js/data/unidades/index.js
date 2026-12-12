@@ -2,8 +2,9 @@
 // Une unité s'ajoute ici quand elle vient d'être faite.
 
 import u01 from './u01-gente-creativa.js';
+import u04 from './u04-trabajar.js';
 
-export const UNIDADES = [u01];
+export const UNIDADES = [u01, u04];
 
 export const uniteParId = (id) => UNIDADES.find((u) => u.id === id);
 

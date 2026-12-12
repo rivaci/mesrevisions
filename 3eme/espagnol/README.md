@@ -26,6 +26,26 @@ L'artisanat (« La Ventana », p. 22-23) n'est pas dans la liste de l'évaluatio
 il n'est pas repris. Les démonstratifs s'arrêtent à *este* et *ese*, comme la
 première leçon du manuel (« Les démonstratifs (I) »).
 
+## L'unité 4 : « Trabajar ayer, hoy y mañana »
+
+D'après les pages 64, 65, 68 et 69 du manuel (lección 2 « ¿Qué te gustaría
+ser? », le texte « Yo no sirvo para estudiar », « Mi gramática »), et la liste
+des objectifs du cours sur Pronote, qui fait le périmètre. Les unités 2 et 3
+n'ont pas été transmises.
+
+| Séance | Étapes | Durée |
+|---|---|---|
+| 1 · Lección 2, *¿Qué te gustaría ser?* | Las profesiones · Los estudios (la ESO, el bachillerato, la FP, la fiche d'Adrián) · *Ya, todavía no* (et *alguna vez*) | ~14 min |
+| 2 · *Yo no sirvo para estudiar* | Lire l'histoire de Hugo (sa trame, le vocabulaire « ¡Ayuda! ») · *Llegar a ser, convertirse en* · Écrire : Hugo y sus padres | ~12 min |
+| 3 · Mi gramática, *El futuro y el condicional* | Le futur et ses dix radicaux irréguliers · *Cuando sea mayor…* (cuando + subjonctif) · Le conditionnel et *si fuera* · Écrire : mi proyecto | ~18 min |
+| Contrôle blanc | 16 questions tirées de toute l'unité, sans indice | ~8 min |
+
+La traduction de « on » (p. 69, E) n'est pas dans la liste des objectifs : elle
+n'est pas reprise. Le futur n'a pas sa page dans les photos : ses terminaisons
+sont celles de la grammaire, ses radicaux ceux du conditionnel (p. 68) ; les
+tests recalculent chaque futur et chaque conditionnel attendu. L'extrait de
+roman d'Emili Teixidor n'est pas recopié : la fiche le résume.
+
 ## Ce qui change par rapport à la 5e
 
 - **Des séances.** Chaque étape porte sa séance ; l'écran de l'unité les
