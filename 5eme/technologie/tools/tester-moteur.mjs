@@ -42,6 +42,11 @@ verifier('l\'apostrophe ne compte pas (fonction d usage, fonction d’usage)', j
   && jugé('fonction d’usage', 'usa-t-usage').resultat === 'juste');
 verifier('le pluriel du cours est accepté (fonctions techniques, principes techniques)', jugé('fonctions techniques', 'fon-t-technique').resultat === 'juste'
   && jugé('principes techniques', 'pri-t-principe').resultat === 'juste');
+verifier('le possessif du cours est accepté (sa fonction d\'usage, ses fonctions techniques, son principe technique)',
+  jugé('sa fonction d\'usage', 'usa-t-usage').resultat === 'juste' && jugé('ses fonctions techniques', 'fon-t-technique').resultat === 'juste'
+  && jugé('sa fonction technique', 'fon-t-technique').resultat === 'juste' && jugé('son principe technique', 'pri-t-principe').resultat === 'juste');
+verifier('le pluriel est accepté partout (objets techniques, systèmes techniques, objets naturels)', jugé('objets techniques', 'ost-t-objet').resultat === 'juste'
+  && jugé('systèmes techniques', 'ost-t-systeme').resultat === 'juste' && jugé('objets naturels', 'nat-t-naturel').resultat === 'juste');
 verifier('les formes longues sont acceptées (famille d\'objets, lignée d\'objets, frise)', jugé('une famille d\'objets', 'fam-t-famille').resultat === 'juste'
   && jugé('lignée d\'objets techniques', 'lig-t-lignee').resultat === 'juste' && jugé('frise', 'lig-t-frise').resultat === 'juste');
 
@@ -62,6 +67,9 @@ verifier('fonction d\'usage, fonction technique, principe technique : chacune re
   && piege('fonction technique', 'pri-t-principe') && piege('fonction d\'usage', 'pri-t-principe'));
 verifier('famille et lignée : dans les deux sens, expliqué', piege('lignée', 'fam-t-famille') && piege('famille', 'lig-t-lignee')
   && piege('la même lignée', 'fam-t-famille') && piege('la même famille', 'lig-t-lignee'));
+verifier('« OST » pour le marteau ou le vélo : presque, expliqué', jugé('OST', 'ost-t-objet').resultat === 'presque' && piege('OST', 'ost-t-objet')
+  && jugé('objet ou système technique', 'ost-t-systeme').resultat === 'presque');
+verifier('« besoin » pour la fonction d\'usage : expliqué', piege('besoin', 'usa-t-usage'));
 verifier('une confusion est fausse, avec son message', jugé('système technique', 'ost-t-objet').resultat === 'faux' && /vélo/.test(jugé('système technique', 'ost-t-objet').message));
 
 // ── Chaque question dit la même chose que sa fiche ─────────────────────────
@@ -109,7 +117,12 @@ verifier('une confusion est fausse, avec son message', jugé('système technique
     && anneeDe(choix('aut-1972').replace(/^la /, '')) === 1972
     && choix('aut-ancienne').includes(String(frise[0].annee)) && choix('aut-ancienne').includes('Daimler')
     && choix('aut-recente').includes(String(frise.at(-1).annee)) && choix('aut-recente').includes('Auris'));
-  verifier('chaque QCM d\'année ne propose que des années de la frise', ['aut-ford', 'aut-2cv'].every((id) => item(id).options.every((o) => frise.some((f) => String(f.annee) === o))));
+  verifier('1895 et 2010 sont interrogées seules', Number(choix('aut-daimler')) === anneeDe('Daimler') && anneeDe(choix('aut-2010').replace(/^la /, '')) === 2010);
+  verifier('chaque QCM d\'année ne propose que des années de la frise', ['aut-ford', 'aut-2cv', 'aut-daimler'].every((id) => item(id).options.every((o) => frise.some((f) => String(f.annee) === o))));
+  verifier('famille et système ne se confondent pas : la famille, c\'est « chacun »', /chacun/.test(item('fam-t-famille').definition)
+    && /ensemble/.test(item('ost-t-systeme').definition) && !/famille/.test(JSON.stringify([item('ost-velo').options, item('cla-ordinateur').options, item('cla-ensemble').options])));
+  verifier('la question « même famille, pas même lignée » vient après la leçon sur la lignée', ost.etapes.find((e) => e.id === 't3-lignee').items.some((i) => i.id === 'fam-eclairer'));
+  verifier('aucune définition ne contient le mot d\'un autre terme qu\'elle trahirait (lignée dans la frise)', !/lignée/.test(item('lig-t-frise').definition));
   verifier('le modèle inventé de la frise du cours n\'est jamais repris', !/Benzomemwagen/.test(JSON.stringify(ost.etapes)));
 }
 

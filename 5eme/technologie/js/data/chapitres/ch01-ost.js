@@ -16,7 +16,8 @@
 // Ceux qui sont ajoutés pour les questions de classement ne prêtent pas à
 // discussion : la cuillère, la fourchette, la voiture, l'ordinateur, la
 // bougie et la lampe de poche, le moteur électrique contre le moteur à
-// explosion.
+// explosion pour faire tourner les roues (plutôt que « faire avancer la
+// voiture », trop proche de sa fonction d'usage, se déplacer).
 //
 // La frise du cours nomme la première voiture « Daimler Benzomemwagen
 // (1895) » : ce modèle n'existe pas — un mélange de Daimler et du Benz
@@ -35,17 +36,14 @@ export default {
   detail: 'Qu\'est-ce qu\'un OST ? · Fonctions et principes techniques · Familles et lignées d\'objets',
 
   // Ce que Merlin saurait du chapitre s'il avait une réponse rédigée à corriger.
-  profilMerlin: 'Élève de 5e. Technologie, les OST. Un objet ou système technique (OST) est fabriqué par l\'être humain '
-    + 'pour répondre à un besoin. Objet technique : objet fabriqué par l\'être humain qui répond à un besoin et qui a une '
-    + 'utilité (le marteau). Système technique : ensemble d\'objets techniques qui fonctionnent ensemble pour répondre à un '
-    + 'même besoin (le vélo). Les premiers objets utilisés par les humains étaient des objets naturels non transformés '
-    + '(pierre, bois) ; ils les ont ensuite adaptés, ou ont créé des objets techniques. Chaque objet technique répond à un '
-    + 'besoin car il a une utilité : sa fonction d\'usage. Pour fonctionner, il a plusieurs fonctions techniques (se diriger, '
-    + 'freiner). La manière dont il fonctionne est son principe technique ; pour une même fonction technique, il existe '
-    + 'différents principes techniques. Famille : objets qui répondent au même besoin. Lignée : évolution d\'objets qui '
-    + 'répondent au même besoin avec le même principe technique, représentée par une frise chronologique du plus ancien au '
-    + 'plus récent. Lignée des automobiles à moteur à explosion : Daimler 1895, Ford T 1908, Citroën 2CV 1949, Renault 5 '
-    + '1972, Toyota Auris hybride 2010.',
+  profilMerlin: 'Élève de 5e. Technologie, les OST. OST = objet ou système technique, fabriqué par l\'être humain pour '
+    + 'un besoin. Objet technique : un seul objet fabriqué, qui a une utilité (marteau). Système technique : plusieurs objets '
+    + 'techniques qui marchent ensemble pour un même besoin (vélo). Avant : objets naturels pris tels quels (pierre, bois), '
+    + 'puis adaptés ou remplacés par des objets techniques. Fonction d\'usage : à quoi sert l\'objet. Fonctions techniques : '
+    + 'ce qu\'il réalise pour fonctionner (se diriger, freiner). Principe technique : comment il fonctionne ; une même '
+    + 'fonction technique peut avoir plusieurs principes. Famille : même besoin. Lignée : même besoin et même principe, sur '
+    + 'une frise du plus ancien au plus récent. Frise des automobiles à moteur à explosion : Daimler 1895, Ford T 1908, '
+    + 'Citroën 2CV 1949, Renault 5 1972, Toyota Auris hybride 2010.',
 
   seances: [
     { numero: 1, partie: 'Partie 1 du cours', titre: 'Qu\'est-ce qu\'un OST ?' },
@@ -100,16 +98,20 @@ export default {
         },
         {
           id: 'ost-t-objet', type: 'terme', definition: 'Un objet fabriqué par l\'être humain, qui répond à un besoin et qui a une utilité, comme le marteau',
-          attendu: 'objet technique',
+          attendu: 'objet technique', accepte: ['objets techniques'],
           pieges: [
-            { si: ['système technique'], message: 'Un système technique, c\'est plusieurs objets techniques qui fonctionnent ensemble, comme le vélo. Le marteau est un objet technique.' },
+            { si: ['OST', 'objet ou système technique'], resultat: 'presque', message: 'Le marteau est bien un OST, mais OST veut dire objet OU système. Un seul objet, comme le marteau : un objet technique.' },
+            { si: ['système technique', 'systèmes techniques'], message: 'Un système technique, c\'est plusieurs objets techniques qui fonctionnent ensemble, comme le vélo. Le marteau est un objet technique.' },
             { si: ['objet naturel'], message: 'Un objet naturel n\'est pas fabriqué : on le trouve dans la nature. Le marteau est fabriqué par l\'être humain : un objet technique.' },
           ],
         },
         {
           id: 'ost-t-systeme', type: 'terme', definition: 'Un ensemble d\'objets techniques qui fonctionnent ensemble pour répondre à un même besoin, comme le vélo',
-          attendu: 'système technique',
-          pieges: [{ si: ['objet technique'], message: 'Plusieurs objets techniques qui fonctionnent ensemble : c\'est un système technique.' }],
+          attendu: 'système technique', accepte: ['systèmes techniques'],
+          pieges: [
+            { si: ['objet technique', 'objets techniques'], message: 'Plusieurs objets techniques qui fonctionnent ensemble : c\'est un système technique.' },
+            { si: ['OST', 'objet ou système technique'], resultat: 'presque', message: 'Le vélo est bien un OST ; plusieurs objets techniques qui fonctionnent ensemble : un système technique.' },
+          ],
         },
         {
           id: 'ost-marteau', type: 'choix', consigne: BLOC, phrase: 'Le marteau est…',
@@ -118,7 +120,7 @@ export default {
         },
         {
           id: 'ost-velo', type: 'choix', consigne: BLOC, phrase: 'Le vélo est…',
-          options: ['un système technique', 'un objet naturel', 'une famille d\'objets'], attendu: 'un système technique',
+          options: ['un système technique', 'un objet naturel', 'une fonction d\'usage'], attendu: 'un système technique',
           explication: 'Un ensemble d\'objets techniques (roues, guidon, freins…) qui fonctionnent ensemble.',
         },
         {
@@ -194,12 +196,12 @@ export default {
         },
         {
           id: 'cla-ordinateur', type: 'choix', consigne: BLOC, phrase: 'Un ordinateur, avec son écran, son clavier et sa souris, est…',
-          options: ['un système technique', 'un objet naturel', 'une famille d\'objets'], attendu: 'un système technique',
+          options: ['un système technique', 'un objet naturel', 'une lignée'], attendu: 'un système technique',
           explication: 'Écran, clavier, souris : des objets techniques qui fonctionnent ensemble.',
         },
         {
           id: 'cla-ensemble', type: 'choix', consigne: BLOC, phrase: 'Les roues, le guidon et les freins d\'un vélo sont…',
-          options: ['des objets techniques qui fonctionnent ensemble', 'des objets naturels', 'des familles d\'objets'],
+          options: ['des objets techniques qui fonctionnent ensemble', 'des objets naturels', 'des lignées'],
           attendu: 'des objets techniques qui fonctionnent ensemble',
           explication: 'Ensemble, ils forment un système technique : le vélo.',
         },
@@ -231,8 +233,8 @@ export default {
       items: [
         {
           id: 'nat-t-naturel', type: 'terme', definition: 'Un objet trouvé dans la nature et utilisé sans être transformé, comme une pierre ou un morceau de bois',
-          attendu: 'objet naturel', accepte: ['objet naturel non transformé'],
-          pieges: [{ si: ['objet technique'], message: 'Un objet technique est fabriqué par l\'être humain. Une pierre ramassée, non transformée : un objet naturel.' }],
+          attendu: 'objet naturel', accepte: ['objet naturel non transformé', 'objets naturels'],
+          pieges: [{ si: ['objet technique', 'objets techniques'], message: 'Un objet technique est fabriqué par l\'être humain. Une pierre ramassée, non transformée : un objet naturel.' }],
         },
         {
           id: 'nat-premiers', type: 'choix', consigne: BLOC, phrase: 'Les premiers objets utilisés par les humains étaient…',
@@ -291,15 +293,16 @@ export default {
       items: [
         {
           id: 'usa-t-usage', type: 'terme', definition: 'L\'utilité d\'un objet technique : ce à quoi il sert',
-          attendu: 'fonction d\'usage',
+          attendu: 'fonction d\'usage', accepte: ['sa fonction d\'usage'],
           pieges: [
+            { si: ['besoin', 'un besoin'], message: 'L\'objet répond à un besoin grâce à son utilité. Cette utilité, ce à quoi il sert : sa fonction d\'usage.' },
             { si: ['fonction technique', 'fonctions techniques'], message: 'Une fonction technique, c\'est ce que l\'objet doit réaliser pour fonctionner (freiner, se diriger). Ce à quoi il sert : sa fonction d\'usage.' },
             { si: ['principe technique'], message: 'Le principe technique, c\'est la manière dont l\'objet fonctionne. Ce à quoi il sert : sa fonction d\'usage.' },
           ],
         },
         {
           id: 'usa-toujours', type: 'choix', consigne: BLOC, phrase: 'Chaque objet technique répond à un besoin, car il a toujours…',
-          options: ['une utilité', 'un moteur', 'plusieurs pièces'], attendu: 'une utilité',
+          options: ['une utilité', 'un écran', 'plusieurs pièces'], attendu: 'une utilité',
           explication: 'Il a toujours une utilité : sa fonction d\'usage.',
         },
         {
@@ -348,7 +351,7 @@ export default {
       items: [
         {
           id: 'fon-t-technique', type: 'terme', definition: 'Ce qu\'un objet technique doit réaliser pour fonctionner, comme « se diriger » ou « freiner » pour le vélo',
-          attendu: 'fonction technique', accepte: ['fonctions techniques'],
+          attendu: 'fonction technique', accepte: ['fonctions techniques', 'sa fonction technique', 'ses fonctions techniques'],
           pieges: [
             { si: ['fonction d\'usage'], message: 'La fonction d\'usage, c\'est à quoi sert l\'objet : se déplacer, pour le vélo. Se diriger, freiner : des fonctions techniques.' },
             { si: ['principe technique'], message: 'Le principe technique, c\'est la manière dont l\'objet fonctionne. Se diriger, freiner : des fonctions techniques.' },
@@ -395,7 +398,7 @@ export default {
           lignes: [
             'Le **principe technique**, c\'est **la manière dont fonctionne** l\'objet : **comment** ça marche ?',
             'Pour **une même fonction technique**, il existe **différents principes techniques**.',
-            'Par exemple, pour **faire avancer une voiture** : un **moteur à explosion** (il brûle de l\'essence) ou un **moteur électrique** (il utilise l\'électricité d\'une batterie).',
+            'Par exemple, pour **faire tourner les roues d\'une voiture** : un **moteur à explosion** (il brûle de l\'essence) ou un **moteur électrique** (il utilise l\'électricité d\'une batterie).',
           ],
         },
         {
@@ -412,7 +415,7 @@ export default {
       items: [
         {
           id: 'pri-t-principe', type: 'terme', definition: 'La manière dont fonctionne un objet technique',
-          attendu: 'principe technique', accepte: ['principes techniques'],
+          attendu: 'principe technique', accepte: ['principes techniques', 'son principe technique'],
           pieges: [
             { si: ['fonction technique', 'fonctions techniques'], message: 'Une fonction technique, c\'est ce que l\'objet doit réaliser (freiner). La manière dont il fonctionne : son principe technique.' },
             { si: ['fonction d\'usage'], message: 'La fonction d\'usage, c\'est à quoi sert l\'objet. La manière dont il fonctionne : son principe technique.' },
@@ -427,18 +430,18 @@ export default {
           id: 'pri-plusieurs', type: 'choix', consigne: BLOC, phrase: 'Pour une même fonction technique…',
           options: ['il existe différents principes techniques', 'il n\'existe qu\'un seul principe technique', 'il n\'y a jamais de principe technique'],
           attendu: 'il existe différents principes techniques',
-          explication: 'Par exemple, un moteur à explosion ou un moteur électrique pour faire avancer une voiture.',
+          explication: 'Par exemple, un moteur à explosion ou un moteur électrique pour faire tourner les roues d\'une voiture.',
         },
         {
-          id: 'pri-moteurs', type: 'choix', consigne: BLOC, phrase: 'Pour faire avancer une voiture : un moteur à explosion, ou un moteur électrique. Ce sont…',
+          id: 'pri-moteurs', type: 'choix', consigne: BLOC, phrase: 'Pour faire tourner les roues d\'une voiture : un moteur à explosion, ou un moteur électrique. Ce sont…',
           options: ['deux principes techniques pour la même fonction technique', 'deux fonctions d\'usage différentes', 'deux objets naturels'],
           attendu: 'deux principes techniques pour la même fonction technique',
-          explication: 'La même fonction (faire avancer la voiture), deux manières de fonctionner.',
+          explication: 'La même fonction technique (faire tourner les roues), deux manières de fonctionner.',
         },
         {
-          id: 'pri-explosion', type: 'choix', consigne: BLOC, phrase: 'Faire avancer une voiture avec un moteur à explosion, c\'est…',
-          options: ['un principe technique', 'sa fonction d\'usage', 'sa famille'], attendu: 'un principe technique',
-          explication: 'C\'est la manière dont la voiture fonctionne.',
+          id: 'pri-explosion', type: 'choix', consigne: BLOC, phrase: 'Le moteur à explosion, qui fait tourner les roues de la voiture, c\'est…',
+          options: ['son principe technique', 'sa fonction d\'usage', 'sa famille'], attendu: 'son principe technique',
+          explication: 'C\'est la manière dont la voiture fonctionne ; elle sert à se déplacer : sa fonction d\'usage.',
         },
         {
           id: 'pri-question', type: 'choix', consigne: BLOC, phrase: 'Quelle question pose-t-on pour trouver le principe technique d\'un objet ?',
@@ -465,10 +468,14 @@ export default {
             'Le **vélo**, la **voiture**, la **trottinette** : la famille des objets pour **se déplacer**.',
           ],
         },
+        {
+          type: 'piege',
+          lignes: ['**Système** : des objets qui fonctionnent **ensemble** (les roues et le guidon du vélo). **Famille** : des objets qui répondent **chacun** au même besoin (on prend le vélo **ou** la trottinette).'],
+        },
       ],
       items: [
         {
-          id: 'fam-t-famille', type: 'terme', definition: 'Des objets qui répondent au même besoin, comme le vélo, la voiture et la trottinette',
+          id: 'fam-t-famille', type: 'terme', definition: 'Des objets qui répondent chacun au même besoin, comme le vélo, la voiture et la trottinette',
           attendu: 'famille', accepte: ['famille d\'objets', 'famille d\'objets techniques', 'même famille'],
           pieges: [{ si: ['lignée', 'lignée d\'objets', 'même lignée'], message: 'Une lignée, c\'est en plus le même principe technique. Le vélo et la voiture ne fonctionnent pas de la même manière : la même famille seulement.' }],
         },
@@ -481,12 +488,6 @@ export default {
           id: 'fam-deplacer', type: 'choix', consigne: BLOC, phrase: 'Le vélo, la voiture et la trottinette servent tous à se déplacer. Ils sont…',
           options: ['de la même famille', 'de la même lignée', 'un seul système technique'], attendu: 'de la même famille',
           explication: 'Même besoin : même famille. Mais ils ne fonctionnent pas de la même manière : pas la même lignée.',
-        },
-        {
-          id: 'fam-eclairer', type: 'choix', consigne: BLOC, phrase: 'Une bougie et une lampe de poche servent toutes les deux à s\'éclairer. Elles sont…',
-          options: ['de la même famille, mais pas de la même lignée', 'de la même lignée', 'des objets naturels'],
-          attendu: 'de la même famille, mais pas de la même lignée',
-          explication: 'Même besoin, mais pas le même principe technique : une flamme, ou l\'électricité d\'une pile.',
         },
         {
           id: 'fam-intrus', type: 'choix', consigne: BLOC, phrase: 'Lequel n\'est pas de la famille des objets pour se déplacer ?',
@@ -526,7 +527,7 @@ export default {
           pieges: [{ si: ['famille', 'famille d\'objets', 'même famille'], message: 'Une famille : seulement le même besoin. Avec en plus le même principe technique, et l\'évolution dans le temps : une lignée.' }],
         },
         {
-          id: 'lig-t-frise', type: 'terme', definition: 'Ce qui représente une lignée, du plus ancien au plus récent',
+          id: 'lig-t-frise', type: 'terme', definition: 'Le schéma qui range des objets dans le temps, du plus ancien au plus récent',
           attendu: 'frise chronologique', accepte: ['frise'],
         },
         {
@@ -552,6 +553,12 @@ export default {
           explication: 'Même besoin (se déplacer), mais pas le même principe technique.',
         },
         {
+          id: 'fam-eclairer', type: 'choix', consigne: BLOC, phrase: 'Une bougie et une lampe de poche servent toutes les deux à s\'éclairer. Elles sont…',
+          options: ['de la même famille, mais pas de la même lignée', 'de la même lignée', 'des objets naturels'],
+          attendu: 'de la même famille, mais pas de la même lignée',
+          explication: 'Même besoin, mais pas le même principe technique : une flamme, ou l\'électricité d\'une pile.',
+        },
+        {
           id: 'lig-pourquoi', type: 'choix', consigne: BLOC, phrase: 'Pourquoi la voiture électrique n\'est-elle pas dans la lignée des voitures à moteur à explosion ?',
           options: ['Son principe technique est différent', 'Elle ne répond pas au même besoin', 'Elle n\'est pas fabriquée par l\'être humain'],
           attendu: 'Son principe technique est différent',
@@ -565,7 +572,7 @@ export default {
       seance: 3,
       titre: 'La lignée des automobiles',
       sousTitre: 'La frise du cours',
-      duree: 4,
+      duree: 5,
       fiche: [
         {
           type: 'tableau',
@@ -602,6 +609,16 @@ export default {
           id: 'aut-2cv', type: 'choix', consigne: BLOC, phrase: 'Sur la frise, quelle année pour la Citroën 2CV ?',
           options: ['1949', '1908', '2010'], attendu: '1949',
           explication: 'La Citroën 2CV : 1949.',
+        },
+        {
+          id: 'aut-daimler', type: 'choix', consigne: BLOC, phrase: 'Sur la frise, quelle année pour la Daimler ?',
+          options: ['1895', '1908', '1949'], attendu: '1895',
+          explication: 'La Daimler : 1895, au début de la frise.',
+        },
+        {
+          id: 'aut-2010', type: 'choix', consigne: BLOC, phrase: 'Quelle automobile de la frise date de 2010 ?',
+          options: ['la Toyota Auris hybride', 'la Renault 5', 'la Citroën 2CV'], attendu: 'la Toyota Auris hybride',
+          explication: 'La Toyota Auris hybride : 2010, à la fin de la frise.',
         },
         {
           id: 'aut-1972', type: 'choix', consigne: BLOC, phrase: 'Quelle automobile de la frise date de 1972 ?',

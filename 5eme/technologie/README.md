@@ -19,7 +19,7 @@ D'après la fiche de cours d'une page transmise par Denis, « Les OST ».
 |---|---|---|
 | 1 · *Qu'est-ce qu'un OST ?* | Objet ou système technique : le marteau, le vélo · Classer des objets | ~7 min |
 | 2 · *Fonctions et principes techniques* | Des objets naturels aux objets techniques · La fonction d'usage · Les fonctions techniques · Les principes techniques | ~12 min |
-| 3 · *Familles et lignées d'objets* | Les familles · Les lignées · La lignée des automobiles, la frise du cours | ~10 min |
+| 3 · *Familles et lignées d'objets* | Les familles · Les lignées · La lignée des automobiles, la frise du cours | ~11 min |
 | Contrôle blanc | 15 questions, sans indice | ~7 min |
 
 La frise du cours nomme la première voiture « Daimler Benzomemwagen
@@ -37,11 +37,14 @@ voiture, l'ordinateur, la bougie et la lampe de poche, le moteur électrique).
 ## Ce que le moteur juge
 
 - Les articles, la casse et les accents ne comptent pas (un accent manquant
-  vaut « presque ») ; le pluriel du cours et les formes longues sont acceptés
-  (*fonctions techniques*, *famille d'objets*, *frise*).
+  vaut « presque ») ; le pluriel, le possessif et les formes longues sont
+  acceptés (*fonctions techniques*, *sa fonction d'usage*, *famille d'objets*,
+  *frise*) ; « OST » pour le marteau vaut « presque », avec l'explication.
 - Les notions qui se confondent sont reconnues et expliquées : objet et
   système technique, objet naturel et objet technique, fonction d'usage,
   fonction technique et principe technique, famille et lignée.
+  La famille se distingue du système : des objets qui répondent **chacun**
+  au même besoin, contre des objets qui fonctionnent **ensemble**.
 - Les tests vérifient que chaque QCM dit la même chose que sa fiche : les
   objets classés, les fonctions du vélo, les trois questions, la frise et ses
   années.
