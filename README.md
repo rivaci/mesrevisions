@@ -36,6 +36,7 @@ son `js/app.js`). Ses tests : `node commun/tester-fil.mjs`.
 | Histoire, section internationale | [`5eme/histoire-si/`](5eme/histoire-si/) | Chaque chapitre du cours d'histoire de la section internationale : les faits, les rois sans les confondre, les dates dans l'ordre, des écrits courts corrigés par Merlin, un contrôle blanc |
 | Espagnol LV2 | [`5eme/espagnol/`](5eme/espagnol/) | Chaque unité du livre reprise au fil des cours, en trente minutes de révision au plus |
 | SVT | [`5eme/svt/`](5eme/svt/) | Chaque chapitre repris au fil des cours : les définitions, les schémas à remettre dans l'ordre, des réponses rédigées corrigées |
+| Technologie | [`5eme/technologie/`](5eme/technologie/) | Chaque cours à réviser avant le contrôle, en QCM : le vocabulaire, les objets à classer, les frises à remettre dans l'ordre |
 
 ## 4<sup>e</sup> · l'été avant la 3<sup>e</sup>
 
